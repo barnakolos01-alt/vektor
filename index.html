@@ -650,7 +650,7 @@
       <button type="button" data-modal="impresszum" class="hover:text-white">Impresszum</button>
       <button type="button" data-modal="privacy" class="hover:text-white">Adatkezelési tájékoztató</button>
     </nav>
-    <p>© <span id="year">2026</span> <span data-brand>VillámVálasz AI</span>. Minden jog fenntartva.</p>
+    <p>© <span id="year">2026</span> <span data-brand>VillámVálasz AI</span> · Barna Kolos e.v.</p>
   </div>
 </footer>
 
@@ -692,10 +692,10 @@
     UPLIFT: 0.20,
     REQUEST_TIMEOUT_MS: 90000,
     LEGAL: {
-      PROVIDER_NAME: 'Barna Kolos (egyéni vállalkozó)',
-      ADDRESS: '[Székhely címe – pl. 1138 Budapest, ...]',
-      REG_NUMBER: '[Nyilvántartási szám / Cégjegyzékszám]',
-      TAX_ID: '[Adószám]',
+      PROVIDER_NAME: 'Barna Kolos e.v.',
+      ADDRESS: '2192 Hévízgyörk, Vörösmarty utca 82.',
+      REG_NUMBER: '62729194',
+      TAX_ID: '92317882-1-33',
       EMAIL: 'barnakolos01@gmail.com',
       HOSTING: 'GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – GitHub Pages)'
     }
@@ -724,17 +724,17 @@
     if (type === 'impresszum') {
       legalTitle.textContent = 'Impresszum';
       legalBody.innerHTML =
-        '<p><strong>Szolgáltató / Üzemeltető neve:</strong> ' + esc(L.PROVIDER_NAME) + '</p>' +
+        '<p><strong>Szolgáltató / Üzemeltető:</strong> ' + esc(L.PROVIDER_NAME) + '</p>' +
         '<p><strong>Székhely:</strong> ' + esc(L.ADDRESS) + '</p>' +
-        '<p><strong>Nyilvántartási szám:</strong> ' + esc(L.REG_NUMBER) + '</p>' +
         '<p><strong>Adószám:</strong> ' + esc(L.TAX_ID) + '</p>' +
-        '<p><strong>Elektronikus elérhetőség:</strong> ' + esc(L.EMAIL) + '</p>' +
+        '<p><strong>Nyilvántartási szám:</strong> ' + esc(L.REG_NUMBER) + '</p>' +
+        '<p><strong>E-mail:</strong> ' + esc(L.EMAIL) + '</p>' +
         '<p><strong>Tárhelyszolgáltató adatai:</strong> ' + esc(L.HOSTING) + '</p>' +
         '<p class="pt-2 text-xs text-slate-500">A weboldalon feltüntetett kalkulátorok és demóeredmények tájékoztató jellegűek.</p>';
     } else {
       legalTitle.textContent = 'Adatkezelési tájékoztató';
       legalBody.innerHTML =
-        '<p><strong>1. Adatkezelő adatai:</strong> ' + esc(L.PROVIDER_NAME) + ' (Székhely: ' + esc(L.ADDRESS) + ', Adószám: ' + esc(L.TAX_ID) + ', E-mail: ' + esc(L.EMAIL) + ').</p>' +
+        '<p><strong>1. Adatkezelő adatai:</strong> ' + esc(L.PROVIDER_NAME) + ' (' + esc(L.ADDRESS) + ', adószám: ' + esc(L.TAX_ID) + ', nyilvántartási szám: ' + esc(L.REG_NUMBER) + ', e-mail: ' + esc(L.EMAIL) + ').</p>' +
         '<p><strong>2. Kezelt adatok köre:</strong> Az élő demó űrlapon vagy időpontfoglaláskor megadott név, cégnév, iparág, e-mail cím, telefonszám, valamint a tesztüzenet szövege.</p>' +
         '<p><strong>3. Az adatkezelés célja és jogalapja:</strong> A rendszer élő kipróbálásának (demó válaszüzenet generálása és kézbesítése) biztosítása, valamint üzleti megkeresés megválaszolása az érintett önkéntes hozzájárulása alapján (GDPR 6. cikk (1) bekezdés a) pont).</p>' +
         '<p><strong>4. Adatfeldolgozók (technikai háttér):</strong><br>• Make (Celonis, Inc. / Make.com – EU1 adatközpont): automatizált munkafolyamat-vezérlés<br>• Anthropic, PBC: AI szövegelemzés és válaszgenerálás<br>• Google Ireland Limited (Google Workspace / Gmail): demóüzenetek kézbesítése és nyilvántartása<br>• Cal.com, Inc.: online időpontfoglalás kezelése<br>• ' + esc(L.HOSTING) + ': weboldal tárhelyszolgáltatás</p>' +
