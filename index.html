@@ -35,11 +35,11 @@
   body { font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   .tabular { font-variant-numeric: tabular-nums; }
 
-  /* Scroll reveal (csak ha fut a JS) */
+  /* Scroll reveal */
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
 
-  /* Háttér rács a sötét szekciókhoz */
+  /* Háttér rács */
   .grid-bg {
     background-image:
       linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
@@ -78,7 +78,7 @@
   [data-acc] .chev { transition: transform .25s ease; }
   [data-acc][aria-expanded=true] .chev { transform: rotate(180deg); }
 
-  /* Eredménykártyák animációja */
+  /* Animációk */
   @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
   .pop { animation: popIn .55s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
@@ -112,6 +112,7 @@
         <a href="#hogyan" class="transition hover:text-white">Hogyan működik</a>
         <a href="#roi" class="transition hover:text-white">ROI Kalkulátor</a>
         <a href="#demo" class="transition hover:text-white">Élő Demó</a>
+        <a href="#arazas" class="transition hover:text-white">Árazás</a>
         <a href="#gyik" class="transition hover:text-white">GYIK</a>
       </nav>
 
@@ -132,6 +133,7 @@
       <a href="#hogyan" class="rounded-lg px-3 py-3 hover:bg-white/5">Hogyan működik</a>
       <a href="#roi" class="rounded-lg px-3 py-3 hover:bg-white/5">ROI Kalkulátor</a>
       <a href="#demo" class="rounded-lg px-3 py-3 hover:bg-white/5">Élő Demó</a>
+      <a href="#arazas" class="rounded-lg px-3 py-3 hover:bg-white/5">Árazás</a>
       <a href="#gyik" class="rounded-lg px-3 py-3 hover:bg-white/5">GYIK</a>
       <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
          class="mt-2 rounded-xl bg-emerald-500 px-4 py-3 text-center font-bold text-ink-950">15 perces bemutató</a>
@@ -342,7 +344,7 @@
         </div>
 
         <form id="demoForm" novalidate autocomplete="on" class="space-y-5">
-          <!-- honeypot (botok ellen) -->
+          <!-- honeypot -->
           <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
             <label>Ne töltsd ki <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off"></label>
           </div>
@@ -410,7 +412,9 @@
               <svg id="btnBolt" viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
               <span id="btnLabel">AI Válasz Generálása Élőben</span>
             </button>
-            <p class="mt-3 text-xs leading-relaxed text-slate-500">A gombra kattintva hozzájárulsz, hogy a megadott email címre egyszeri demóüzenetet küldjünk. A demó a megadott adatokat kizárólag a teszt lefuttatásához használja.</p>
+            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+              A gombra kattintva hozzájárulsz, hogy az <button type="button" data-modal="privacy" class="underline decoration-slate-500 hover:text-white">Adatkezelési tájékoztatóban</button> foglaltak szerint a megadott email címre egyszeri élő demóüzenetet küldjünk.
+            </p>
           </div>
         </form>
       </div>
@@ -564,15 +568,14 @@
       <p class="mt-4 text-lg text-slate-600">Egyszeri bevezetési díj + havi üzemeltetés. Minden csomag 14 napos elégedettségi garanciával indul.</p>
     </div>
 
-    <!-- ÁRAK: szerkeszthetők közvetlenül itt -->
     <div class="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
       <!-- Starter -->
       <div class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-8">
         <h3 class="text-xl font-extrabold text-slate-900">Starter – Visszahívós Asszisztens</h3>
         <p class="mt-1 text-slate-600">Terepi szakiknak, akik maguk hívják vissza a vevőket.</p>
         <div class="mt-6">
-          <div class="flex items-baseline gap-2"><span class="text-4xl font-extrabold text-slate-900 tabular">49&nbsp;000&nbsp;Ft</span><span class="text-slate-500">/ hó + ÁFA</span></div>
-          <p class="mt-1 text-sm font-semibold text-slate-600">+ 190&nbsp;000&nbsp;Ft egyszeri bevezetési díj + ÁFA</p>
+          <div class="flex items-baseline gap-2"><span class="text-4xl font-extrabold text-slate-900 tabular">29&nbsp;900&nbsp;Ft</span><span class="text-slate-500">/ hó + ÁFA</span></div>
+          <p class="mt-1 text-sm font-semibold text-slate-600">+ 79&nbsp;000&nbsp;Ft egyszeri bevezetési díj + ÁFA</p>
         </div>
         <ul class="mt-6 flex-1 space-y-3 text-slate-700">
           <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Válasz 60 másodpercen belül, emberi hangú emailben</li>
@@ -591,8 +594,8 @@
         <h3 class="text-xl font-extrabold text-slate-900">Pro – Teljes Automatizáció + Naptár + SMS</h3>
         <p class="mt-1 text-slate-600">Rendelőknek, irodáknak és gyorsan növekvő cégeknek.</p>
         <div class="mt-6">
-          <div class="flex items-baseline gap-2"><span class="text-4xl font-extrabold text-slate-900 tabular">99&nbsp;000&nbsp;Ft</span><span class="text-slate-500">/ hó + ÁFA</span></div>
-          <p class="mt-1 text-sm font-semibold text-slate-600">+ 390&nbsp;000&nbsp;Ft egyszeri bevezetési díj + ÁFA</p>
+          <div class="flex items-baseline gap-2"><span class="text-4xl font-extrabold text-slate-900 tabular">49&nbsp;900&nbsp;Ft</span><span class="text-slate-500">/ hó + ÁFA</span></div>
+          <p class="mt-1 text-sm font-semibold text-slate-600">+ 149&nbsp;000&nbsp;Ft egyszeri bevezetési díj + ÁFA</p>
         </div>
         <ul class="mt-6 flex-1 space-y-3 text-slate-700">
           <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span><strong>Minden a Starterből</strong>, plusz:</span></li>
@@ -644,10 +647,28 @@
       <a href="#demo" class="hover:text-white">Élő Demó</a>
       <a href="#arazas" class="hover:text-white">Árazás</a>
       <a href="#gyik" class="hover:text-white">GYIK</a>
+      <button type="button" data-modal="impresszum" class="hover:text-white">Impresszum</button>
+      <button type="button" data-modal="privacy" class="hover:text-white">Adatkezelési tájékoztató</button>
     </nav>
     <p>© <span id="year">2026</span> <span data-brand>VillámVálasz AI</span>. Minden jog fenntartva.</p>
   </div>
 </footer>
+
+<!-- Jogi felugró ablak (Impresszum & Adatkezelési tájékoztató) -->
+<div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="relative flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <h3 id="legalTitle" class="text-lg font-extrabold text-slate-900">Jogi tájékoztató</h3>
+      <button type="button" id="closeLegal" aria-label="Bezárás" class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="legalBody" class="space-y-4 overflow-y-auto px-6 py-5 text-sm leading-relaxed text-slate-700"></div>
+    <div class="border-t border-slate-200 px-6 py-3.5 text-right">
+      <button type="button" id="okLegal" class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800">Rendben</button>
+    </div>
+  </div>
+</div>
 
 <!-- Mobil ragadós CTA -->
 <div id="mobileBar" class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-white/10 bg-ink-900/95 px-3 pt-3 backdrop-blur transition-transform duration-300 md:hidden" style="padding-bottom:max(.75rem, env(safe-area-inset-bottom))">
@@ -661,15 +682,23 @@
   'use strict';
 
   /* =====================================================================
-     KONFIGURÁCIÓ – itt átírható minden fontos érték
+     KONFIGURÁCIÓ – itt átírható minden fontos érték és cégadat
      ===================================================================== */
   var CONFIG = {
-    BRAND: 'VillámVálasz AI',                                           // márkanév (munkacím)
-    CAL_URL: 'https://cal.com/barna-kolos-4slqzx/15min',                // bemutató foglaló link
+    BRAND: 'VillámVálasz AI',
+    CAL_URL: 'https://cal.com/barna-kolos-4slqzx/15min',
     WEBHOOK_URL: 'https://hook.eu1.make.com/v2lwxpiaec6gbh91oni4v66q5qcttixi',
-    EXAMPLE_CAL_URL: 'https://cal.com/pelda-ceg/15min',                 // Naptáras mód alapértelmezett linkje
-    UPLIFT: 0.20,                                                       // ROI: relatív konverziójavulás (+20%)
-    REQUEST_TIMEOUT_MS: 90000                                           // webhook időkorlát
+    EXAMPLE_CAL_URL: 'https://cal.com/pelda-ceg/15min',
+    UPLIFT: 0.20,
+    REQUEST_TIMEOUT_MS: 90000,
+    LEGAL: {
+      PROVIDER_NAME: 'Barna Kolos (egyéni vállalkozó)',
+      ADDRESS: '[Székhely címe – pl. 1138 Budapest, ...]',
+      REG_NUMBER: '[Nyilvántartási szám / Cégjegyzékszám]',
+      TAX_ID: '[Adószám]',
+      EMAIL: 'barnakolos01@gmail.com',
+      HOSTING: 'GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – GitHub Pages)'
+    }
   };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -687,6 +716,47 @@
   $$('[data-cal]').forEach(function (a) { a.setAttribute('href', CONFIG.CAL_URL); });
   document.title = document.title.replace('VillámVálasz AI', CONFIG.BRAND);
   $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- Jogi felugró ablak (Impresszum & Adatkezelés) ---------- */
+  var legalModal = $('#legalModal'), legalTitle = $('#legalTitle'), legalBody = $('#legalBody');
+  function openLegal(type) {
+    var L = CONFIG.LEGAL;
+    if (type === 'impresszum') {
+      legalTitle.textContent = 'Impresszum';
+      legalBody.innerHTML =
+        '<p><strong>Szolgáltató / Üzemeltető neve:</strong> ' + esc(L.PROVIDER_NAME) + '</p>' +
+        '<p><strong>Székhely:</strong> ' + esc(L.ADDRESS) + '</p>' +
+        '<p><strong>Nyilvántartási szám:</strong> ' + esc(L.REG_NUMBER) + '</p>' +
+        '<p><strong>Adószám:</strong> ' + esc(L.TAX_ID) + '</p>' +
+        '<p><strong>Elektronikus elérhetőség:</strong> ' + esc(L.EMAIL) + '</p>' +
+        '<p><strong>Tárhelyszolgáltató adatai:</strong> ' + esc(L.HOSTING) + '</p>' +
+        '<p class="pt-2 text-xs text-slate-500">A weboldalon feltüntetett kalkulátorok és demóeredmények tájékoztató jellegűek.</p>';
+    } else {
+      legalTitle.textContent = 'Adatkezelési tájékoztató';
+      legalBody.innerHTML =
+        '<p><strong>1. Adatkezelő adatai:</strong> ' + esc(L.PROVIDER_NAME) + ' (Székhely: ' + esc(L.ADDRESS) + ', Adószám: ' + esc(L.TAX_ID) + ', E-mail: ' + esc(L.EMAIL) + ').</p>' +
+        '<p><strong>2. Kezelt adatok köre:</strong> Az élő demó űrlapon vagy időpontfoglaláskor megadott név, cégnév, iparág, e-mail cím, telefonszám, valamint a tesztüzenet szövege.</p>' +
+        '<p><strong>3. Az adatkezelés célja és jogalapja:</strong> A rendszer élő kipróbálásának (demó válaszüzenet generálása és kézbesítése) biztosítása, valamint üzleti megkeresés megválaszolása az érintett önkéntes hozzájárulása alapján (GDPR 6. cikk (1) bekezdés a) pont).</p>' +
+        '<p><strong>4. Adatfeldolgozók (technikai háttér):</strong><br>• Make (Celonis, Inc. / Make.com – EU1 adatközpont): automatizált munkafolyamat-vezérlés<br>• Anthropic, PBC: AI szövegelemzés és válaszgenerálás<br>• Google Ireland Limited (Google Workspace / Gmail): demóüzenetek kézbesítése és nyilvántartása<br>• Cal.com, Inc.: online időpontfoglalás kezelése<br>• ' + esc(L.HOSTING) + ': weboldal tárhelyszolgáltatás</p>' +
+        '<p><strong>5. Adatmegőrzés ideje:</strong> A demó tesztadatokat legfeljebb 30 napig, üzleti megkeresés esetén a kapcsolatfelvétel lezárásáig kezeljük, illetve az érintett kérésére haladéktalanul töröljük.</p>' +
+        '<p><strong>6. Érintetti jogok és jogorvoslat:</strong> Hozzáférést, helyesbítést, törlést vagy adatkezelés-korlátozást bármikor kérhetsz a <strong>' + esc(L.EMAIL) + '</strong> címen. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9–11., ugyfelszolgalat@naih.hu) fordulhatsz.</p>';
+    }
+    legalModal.classList.remove('hidden');
+    legalModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLegal() {
+    legalModal.classList.add('hidden');
+    legalModal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  $$('[data-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openLegal(btn.getAttribute('data-modal')); });
+  });
+  $('#closeLegal').addEventListener('click', closeLegal);
+  $('#okLegal').addEventListener('click', closeLegal);
+  legalModal.addEventListener('click', function (e) { if (e.target === legalModal) closeLegal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !legalModal.classList.contains('hidden')) closeLegal(); });
 
   /* ---------- Mobil menü ---------- */
   var menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
@@ -708,7 +778,7 @@
     $$('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- Mobil ragadós CTA (a demónál és a záró CTA-nál elrejtve) ---------- */
+  /* ---------- Mobil ragadós CTA ---------- */
   (function () {
     var bar = $('#mobileBar'), hiddenBy = {};
     function update() {
@@ -738,8 +808,8 @@
   /* =====================================================================
      ROI KALKULÁTOR
      ===================================================================== */
-  function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-  function fmtHuf(n) { return fmtNum(n) + ' Ft'; }
+  function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function fmtHuf(n) { return fmtNum(n) + ' Ft'; }
   function fmtDec(n) { return (Math.round(n * 10) / 10).toFixed(1).replace('.', ','); }
 
   var roiEls = { leads: $('#r_leads'), value: $('#r_value'), rate: $('#r_rate') };
@@ -808,7 +878,6 @@
   var statusPill = $('#statusPill');
   var mode = 'callback', loading = false;
 
-  /* --- Iparági chipek --- */
   PRESETS.forEach(function (p, i) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = p.industry;
@@ -830,7 +899,6 @@
   }
   F.industry.addEventListener('input', markChip);
 
-  /* --- Működési mód --- */
   var HINTS = {
     callback: 'Nincs naptárlink: az AI a műszaki alapokat és a visszahívási időablakot kéri be a vevőtől.',
     calendar: 'Az AI közvetlen időpontfoglaló linket küld a vevőnek – a link alább szerkeszthető.'
@@ -845,7 +913,6 @@
   }
   $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
 
-  /* --- Validáció --- */
   function showErr(k, msg) {
     var p = $('[data-err="' + k + '"]'); if (!p) return;
     p.textContent = msg; p.classList.remove('hidden'); F[k].classList.add('invalid');
@@ -872,7 +939,6 @@
     return !first;
   }
 
-  /* --- Eredmény megjelenítés --- */
   var TIERS = {
     hot:  { ring: '#F97316', badge: 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg shadow-orange-500/30', def: 'FORRÓ LEAD' },
     warm: { ring: '#F59E0B', badge: 'bg-amber-100 text-amber-800 ring-1 ring-amber-300', def: 'MELEG LEAD' },
@@ -963,7 +1029,6 @@
     }); });
   }
 
-  /* --- Minta-előnézet (placeholder) --- */
   var SAMPLE = {
     score: 8, status: 'FORRÓ LEAD', value: '320 000 - 450 000 Ft',
     summary: 'Konkrét, jól körülírt igény (52 nm-es panellakás, hűtő-fűtő klíma szereléssel), az érdeklődő időzítésről is kérdez. Magas vásárlási szándék – érdemes még ma felvenni vele a kapcsolatot.',
@@ -1014,7 +1079,6 @@
     scrollToResults();
   }
 
-  /* --- Betöltés állapot --- */
   var STEPS = ['Üzenet beolvasása…', 'Lead pontozása és értékbecslés…', 'Előszűrő kérdések összeállítása…', 'Személyre szabott email és SMS megírása…', 'Email kiküldése…'];
   var stepTimer = null;
   function setLoading(on) {
@@ -1038,7 +1102,6 @@
     } else { bar.style.width = '0%'; }
   }
 
-  /* --- Válasz értelmezése --- */
   function parseResult(text) {
     var o = null;
     try { o = JSON.parse(text); } catch (e) {
@@ -1060,11 +1123,10 @@
              questions: q, subject: s(o.email_subject), body: s(o.email_body), sms: s(o.sms_text) };
   }
 
-  /* --- Küldés --- */
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (loading) return;
-    if ($('#hp_website').value) return;           // honeypot: bot
+    if ($('#hp_website').value) return;
     if (!validate()) return;
 
     var payload = {
@@ -1095,7 +1157,6 @@
       if (!data) { showNotice('soft'); return; }
       showResults(data, ctx);
     }).catch(function () {
-      // hálózati / CORS / időtúllépési hiba – a kérés valószínűleg így is elment
       showNotice('soft');
     }).then(function () {
       clearTimeout(timer);
@@ -1103,7 +1164,6 @@
     });
   });
 
-  /* --- Indítás --- */
   setMode('callback');
   showPlaceholder();
 })();
