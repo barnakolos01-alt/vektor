@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VillámVálasz AI – AI értékesítési asszisztens, aki 60 másodpercen belül válaszol</title>
+<meta name="description" content="Ne hagyd kihűlni a fizetett érdeklődőidet. A VillámVálasz AI 60 másodpercen belül elemzi, pontozza és megválaszolja az ajánlatkéréseket a céged nevében – emberi hangú emaillel és SMS-sel.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="VillámVálasz AI – válasz 60 másodpercen belül">
+<meta property="og:description" content="AI értékesítési asszisztens magyar KKV-knak: lead pontozás, előszűrés, személyre szabott email + SMS.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%230B1220'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+
+<script>document.documentElement.classList.add('js');</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
+        colors: {
+          ink: { 950: '#070C18', 900: '#0B1220', 800: '#101A2E', 700: '#17233B', 600: '#22304C' }
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Scroll reveal (csak ha fut a JS) */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* Háttér rács a sötét szekciókhoz */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+  }
+
+  /* Csúszkák */
+  input[type=range].rng { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; outline: none; cursor: pointer; --p: 50%; }
+  input[type=range].rng::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #10B981 0%, #2563EB var(--p), #E2E8F0 var(--p), #E2E8F0 100%); }
+  input[type=range].rng::-moz-range-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #10B981 0%, #2563EB var(--p), #E2E8F0 var(--p), #E2E8F0 100%); }
+  input[type=range].rng::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: #fff; border: 3px solid #10B981; box-shadow: 0 4px 12px rgba(15,23,42,.28); transition: transform .15s; }
+  input[type=range].rng::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #10B981; box-shadow: 0 4px 12px rgba(15,23,42,.28); }
+  input[type=range].rng:active::-webkit-slider-thumb { transform: scale(1.12); }
+  input[type=range].rng:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(16,185,129,.30); }
+  input[type=range].rng:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgba(16,185,129,.30); }
+
+  /* Demó űrlap */
+  .field { width: 100%; background: rgba(7,12,24,.55); border: 1px solid rgba(255,255,255,.14); color: #fff; border-radius: .75rem; padding: .7rem .9rem; font-size: 16px; line-height: 1.4; transition: border-color .15s, box-shadow .15s; }
+  .field::placeholder { color: #64748b; }
+  .field:focus { outline: none; border-color: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,.25); }
+  .field.invalid { border-color: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,.2); }
+  .chip { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #cbd5e1; border-radius: 999px; padding: .45rem .85rem; font-size: 13px; font-weight: 600; transition: all .15s; cursor: pointer; }
+  .chip:hover { border-color: rgba(16,185,129,.6); color: #fff; }
+  .chip[aria-pressed=true] { background: #10B981; border-color: #10B981; color: #04140d; }
+  .seg button { flex: 1; padding: .6rem .75rem; border-radius: .6rem; font-size: 13px; font-weight: 700; color: #cbd5e1; transition: all .15s; line-height: 1.25; }
+  .seg button:hover { color: #fff; }
+  .seg button[aria-checked=true] { background: #10B981; color: #04140d; box-shadow: 0 4px 14px rgba(16,185,129,.35); }
+
+  /* GYIK harmonika */
+  .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .acc-panel.open { grid-template-rows: 1fr; }
+  .acc-panel > div { overflow: hidden; min-height: 0; }
+  [data-acc] .chev { transition: transform .25s ease; }
+  [data-acc][aria-expanded=true] .chev { transform: rotate(180deg); }
+
+  /* Eredménykártyák animációja */
+  @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+  .pop { animation: popIn .55s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .floaty { animation: floaty 6s ease-in-out infinite; }
+  @keyframes grow { from { width: 0; } }
+  .grow-bar { animation: grow 1.4s .3s cubic-bezier(.2,.8,.2,1) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .pop, .floaty, .grow-bar { animation: none; }
+    * { transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+
+<body class="bg-white text-slate-800 antialiased">
+
+<!-- ============ 1. NAVIGÁCIÓ ============ -->
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink-900/85 backdrop-blur-md">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 text-white" aria-label="Főoldal">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-ink-900">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight" data-brand>VillámVálasz AI</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-300 md:flex" aria-label="Fő navigáció">
+        <a href="#hogyan" class="transition hover:text-white">Hogyan működik</a>
+        <a href="#roi" class="transition hover:text-white">ROI Kalkulátor</a>
+        <a href="#demo" class="transition hover:text-white">Élő Demó</a>
+        <a href="#gyik" class="transition hover:text-white">GYIK</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
+           class="hidden items-center rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-bold text-ink-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:inline-flex">
+          15 perces bemutató
+        </a>
+        <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menü megnyitása"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-200 hover:bg-white/10 md:hidden">
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden border-t border-white/10 bg-ink-900 md:hidden">
+    <div class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 text-base font-semibold text-slate-200">
+      <a href="#hogyan" class="rounded-lg px-3 py-3 hover:bg-white/5">Hogyan működik</a>
+      <a href="#roi" class="rounded-lg px-3 py-3 hover:bg-white/5">ROI Kalkulátor</a>
+      <a href="#demo" class="rounded-lg px-3 py-3 hover:bg-white/5">Élő Demó</a>
+      <a href="#gyik" class="rounded-lg px-3 py-3 hover:bg-white/5">GYIK</a>
+      <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
+         class="mt-2 rounded-xl bg-emerald-500 px-4 py-3 text-center font-bold text-ink-950">15 perces bemutató</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 2. HERO ============ -->
+<section class="relative overflow-hidden bg-ink-900 pb-20 pt-28 text-white sm:pt-32 lg:pb-28 lg:pt-36">
+  <div class="grid-bg pointer-events-none absolute inset-0"></div>
+  <div class="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-emerald-500/20 blur-[120px]"></div>
+  <div class="pointer-events-none absolute -right-24 top-40 h-96 w-96 rounded-full bg-blue-600/25 blur-[120px]"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <div class="lg:col-span-7">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Lead-to-Booked AI Asszisztens magyar KKV-knak
+      </span>
+
+      <h1 class="mt-6 break-words text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
+        Ne hagyd <span class="bg-gradient-to-r from-emerald-300 via-emerald-400 to-blue-400 bg-clip-text text-transparent">kihűlni</span> a fizetett érdeklődőidet
+      </h1>
+      <p class="mt-5 max-w-2xl text-xl font-semibold leading-snug text-slate-100 sm:text-2xl">
+        AI értékesítési asszisztens, aki 60 másodpercen belül válaszol a céged nevében.
+      </p>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        Havi százezreket költesz Meta és Google hirdetésekre, az ajánlatkérésekre mégis 4–24 óra múlva válaszolsz – addigra a vevő már a konkurenciánál vásárol. A rendszer azonnal elemzi az érdeklődést, pontozza, előszűri, és kiküldi a személyre szabott, emberi hangú emailt és SMS-t.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="#demo"
+           class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-4 text-base font-extrabold text-ink-950 shadow-xl shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300/50">
+          Próbáld ki élőben a saját céged nevével
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>
+        </a>
+        <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-4 text-base font-bold text-white transition hover:border-white/40 hover:bg-white/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
+          Ingyenes 15 perces konzultáció
+        </a>
+      </div>
+
+      <dl class="mt-12 grid max-w-2xl grid-cols-3 gap-3 sm:gap-5">
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 sm:p-4">
+          <dt class="sr-only">Válaszidő</dt>
+          <dd class="text-2xl font-extrabold text-emerald-400 sm:text-3xl">&lt; 60 mp</dd>
+          <dd class="mt-1 text-xs leading-snug text-slate-300 sm:text-sm">válaszidő a lead beérkezésétől</dd>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 sm:p-4">
+          <dt class="sr-only">Látatlanban ígért ár</dt>
+          <dd class="text-2xl font-extrabold text-emerald-400 sm:text-3xl">0 Ft</dd>
+          <dd class="mt-1 text-xs leading-snug text-slate-300 sm:text-sm">látatlanban ígért ár</dd>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 sm:p-4">
+          <dt class="sr-only">Beüzemelés</dt>
+          <dd class="text-2xl font-extrabold text-emerald-400 sm:text-3xl">48 óra</dd>
+          <dd class="mt-1 text-xs leading-snug text-slate-300 sm:text-sm">alatti beüzemelés</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Hero vizuál -->
+    <div class="lg:col-span-5">
+      <div class="relative floaty">
+        <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-emerald-500/20 via-blue-600/10 to-transparent blur-2xl"></div>
+        <div class="relative rounded-2xl border border-white/10 bg-ink-800/90 p-5 shadow-2xl backdrop-blur sm:p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Így fut le egy érdeklődés</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
+              <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
+              ÉLŐ
+            </span>
+          </div>
+
+          <ol class="mt-5 space-y-5">
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 rounded-md bg-white/10 px-2 py-1 text-[11px] font-bold tabular text-slate-300">14:02:11</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white">Új ajánlatkérés érkezik</div>
+                <div class="mt-0.5 text-sm leading-snug text-slate-400">Meta űrlap: „52 nm-es panellakásba hűtő-fűtő klímát szeretnék…”</div>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 rounded-md bg-white/10 px-2 py-1 text-[11px] font-bold tabular text-slate-300">14:02:24</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white">AI elemzés és pontozás</div>
+                <div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-400">
+                  <span class="rounded-full bg-gradient-to-r from-red-500 to-orange-500 px-2.5 py-0.5 text-[11px] font-extrabold text-white">FORRÓ LEAD</span>
+                  <span>8/10 pont</span>
+                </div>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 rounded-md bg-emerald-500/20 px-2 py-1 text-[11px] font-bold tabular text-emerald-300">14:02:49</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white">Email + SMS kiment</div>
+                <div class="mt-0.5 text-sm leading-snug text-slate-400">Emberi hangú válasz, ár nélkül, 2 szakmai kérdéssel.</div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="mt-6 space-y-3 rounded-xl bg-ink-900/70 p-4">
+            <div>
+              <div class="mb-1.5 flex justify-between text-xs font-semibold"><span class="text-slate-400">Átlagos KKV válaszidő</span><span class="text-red-400">4–24 óra</span></div>
+              <div class="h-2 overflow-hidden rounded-full bg-white/10"><div class="grow-bar h-full w-full rounded-full bg-gradient-to-r from-red-500 to-orange-400"></div></div>
+            </div>
+            <div>
+              <div class="mb-1.5 flex justify-between text-xs font-semibold"><span class="text-slate-400"><span data-brand>VillámVálasz AI</span></span><span class="text-emerald-400">&lt; 60 mp</span></div>
+              <div class="h-2 overflow-hidden rounded-full bg-white/10"><div class="grow-bar h-full w-[3%] rounded-full bg-emerald-400"></div></div>
+            </div>
+            <p class="text-[11px] text-slate-500">Illusztráció – a vevők többsége annál a cégnél vásárol, amelyik előbb válaszol.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ROI KALKULÁTOR ============ -->
+<section id="roi" class="bg-white py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">ROI Kalkulátor</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Mennyi pénzt hagysz most az asztalon?</h2>
+      <p class="mt-4 text-lg text-slate-600">Állítsd be a saját számaidat – megmutatjuk, mennyit hoz már egy konzervatív +20%-os konverziójavulás is az azonnali visszajelzésnek köszönhetően.</p>
+    </div>
+
+    <div class="reveal mt-12 grid gap-6 lg:grid-cols-5 lg:gap-8">
+      <!-- Csúszkák -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 lg:col-span-3">
+        <div class="space-y-9">
+          <div>
+            <div class="flex items-end justify-between gap-4">
+              <label for="r_leads" class="text-base font-bold text-slate-900">Havi beérkező ajánlatkérések száma</label>
+              <output for="r_leads" id="o_leads" class="whitespace-nowrap text-2xl font-extrabold text-blue-700 tabular">40 db</output>
+            </div>
+            <input id="r_leads" class="rng mt-3" type="range" min="10" max="200" step="1" value="40">
+            <div class="flex justify-between text-xs font-medium text-slate-500"><span>10 db</span><span>200 db</span></div>
+          </div>
+          <div>
+            <div class="flex items-end justify-between gap-4">
+              <label for="r_value" class="text-base font-bold text-slate-900">Átlagos megbízási / kosárérték</label>
+              <output for="r_value" id="o_value" class="whitespace-nowrap text-2xl font-extrabold text-blue-700 tabular">350&nbsp;000&nbsp;Ft</output>
+            </div>
+            <input id="r_value" class="rng mt-3" type="range" min="50000" max="2000000" step="10000" value="350000">
+            <div class="flex justify-between text-xs font-medium text-slate-500"><span>50&nbsp;000&nbsp;Ft</span><span>2&nbsp;000&nbsp;000&nbsp;Ft</span></div>
+          </div>
+          <div>
+            <div class="flex items-end justify-between gap-4">
+              <label for="r_rate" class="text-base font-bold text-slate-900">Jelenlegi zárási arány</label>
+              <output for="r_rate" id="o_rate" class="whitespace-nowrap text-2xl font-extrabold text-blue-700 tabular">15%</output>
+            </div>
+            <input id="r_rate" class="rng mt-3" type="range" min="5" max="50" step="1" value="15">
+            <div class="flex justify-between text-xs font-medium text-slate-500"><span>5%</span><span>50%</span></div>
+          </div>
+        </div>
+        <p class="mt-8 border-t border-slate-200 pt-5 text-sm leading-relaxed text-slate-500">
+          Feltevés: az azonnali (60 mp-en belüli) válasz a zárási arányodat relatíve +20%-kal javítja (pl. 15% → 18%). A számítás tájékoztató jellegű bevételi becslés, nem ígéret – a tényleges eredmény iparágtól és a hirdetések minőségétől függ.
+        </p>
+      </div>
+
+      <!-- Eredmény -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-ink-900 to-ink-700 p-6 text-white shadow-2xl shadow-slate-900/20 sm:p-8 lg:col-span-2">
+        <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-500/25 blur-3xl"></div>
+        <div class="relative">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">Konzervatív +20%-kal</p>
+          <p class="mt-5 text-sm font-semibold text-slate-300">Plusz havi bevétel</p>
+          <p id="res_month" class="mt-1 break-words text-4xl font-extrabold tracking-tight text-emerald-400 tabular sm:text-5xl">0&nbsp;Ft</p>
+
+          <p class="mt-6 text-sm font-semibold text-slate-300">Plusz éves bevétel</p>
+          <p id="res_year" class="mt-1 break-words bg-gradient-to-r from-emerald-300 to-blue-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent tabular sm:text-5xl">0&nbsp;Ft</p>
+
+          <dl class="mt-7 space-y-3 border-t border-white/10 pt-5 text-sm">
+            <div class="flex justify-between gap-4"><dt class="text-slate-400">Zárási arány</dt><dd id="res_rate" class="font-bold tabular text-white">15% → 18%</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-400">Extra megbízás havonta</dt><dd id="res_deals" class="font-bold tabular text-white">+1,2 db</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-400">Jelenlegi becsült havi bevétel</dt><dd id="res_now" class="font-bold tabular text-white">0&nbsp;Ft</dd></div>
+          </dl>
+
+          <div class="mt-7 flex flex-col gap-3">
+            <a href="#demo" class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-base font-extrabold text-ink-950 transition hover:bg-emerald-400">Nézd meg élőben, hogyan működik</a>
+            <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-white/20 px-5 py-3.5 text-base font-bold text-white transition hover:bg-white/10">Beszéljük át a számaidat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. ÉLŐ KAMÉLEON AI DEMÓ ============ -->
+<section id="demo" class="relative overflow-hidden bg-ink-900 py-20 text-white sm:py-24">
+  <div class="grid-bg pointer-events-none absolute inset-0 opacity-60"></div>
+  <div class="pointer-events-none absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[120px]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-widest text-emerald-400">Élő Demó</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Próbáld ki élőben – a saját céged nevével</h2>
+      <p class="mt-4 text-lg text-slate-300">Válassz iparágat, add meg a saját email címed, és az AI 10 másodpercen belül kiküldi neked a valódi tesztválaszt – pontosan úgy, ahogy a vevőid kapnák.</p>
+    </div>
+
+    <div class="mt-12 grid items-start gap-8 lg:grid-cols-2">
+
+      <!-- BAL: tesztelő űrlap -->
+      <div class="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-2xl backdrop-blur sm:p-7">
+        <div class="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-white">1</span> Tesztelő űrlap
+        </div>
+
+        <form id="demoForm" novalidate autocomplete="on" class="space-y-5">
+          <!-- honeypot (botok ellen) -->
+          <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+            <label>Ne töltsd ki <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div>
+            <label for="company_name" class="mb-1.5 block text-sm font-bold text-slate-200">Cégnév</label>
+            <input id="company_name" name="company_name" type="text" class="field" value="BudaKlíma Kft." autocomplete="organization" maxlength="80">
+            <p class="err mt-1 hidden text-sm font-medium text-red-400" data-err="company_name"></p>
+          </div>
+
+          <div>
+            <span class="mb-1.5 block text-sm font-bold text-slate-200">Iparág / Tevékenység</span>
+            <div id="chips" class="mb-2.5 flex flex-wrap gap-2" role="group" aria-label="Iparági minták"></div>
+            <input id="industry" name="industry" type="text" class="field" value="Klímatechnika" maxlength="80" aria-label="Iparág / Tevékenység">
+            <p class="err mt-1 hidden text-sm font-medium text-red-400" data-err="industry"></p>
+          </div>
+
+          <div>
+            <span id="modeLabel" class="mb-1.5 block text-sm font-bold text-slate-200">Működési mód</span>
+            <div class="seg flex gap-1 rounded-xl border border-white/10 bg-ink-950/60 p-1" role="radiogroup" aria-labelledby="modeLabel">
+              <button type="button" role="radio" aria-checked="true" data-mode="callback">Visszahívós mód<span class="block text-[11px] font-medium opacity-80">terepi szakiknak</span></button>
+              <button type="button" role="radio" aria-checked="false" data-mode="calendar">Naptáras mód<span class="block text-[11px] font-medium opacity-80">rendelőknek / irodáknak</span></button>
+            </div>
+            <p id="modeHint" class="mt-2 text-sm leading-snug text-slate-400">Nincs naptárlink: az AI a műszaki alapokat és a visszahívási időablakot kéri be a vevőtől.</p>
+            <div id="calWrap" class="mt-3 hidden">
+              <label for="calendar_link" class="mb-1.5 block text-sm font-bold text-slate-200">Időpontfoglaló link</label>
+              <input id="calendar_link" name="calendar_link" type="url" class="field" value="https://cal.com/pelda-ceg/15min" inputmode="url" autocomplete="off">
+              <p class="err mt-1 hidden text-sm font-medium text-red-400" data-err="calendar_link"></p>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="lead_name" class="mb-1.5 block text-sm font-bold text-slate-200">Érdeklődő neve</label>
+              <input id="lead_name" name="lead_name" type="text" class="field" value="Kovács Péter" autocomplete="name" maxlength="80">
+              <p class="err mt-1 hidden text-sm font-medium text-red-400" data-err="lead_name"></p>
+            </div>
+            <div>
+              <label for="lead_phone" class="mb-1.5 block text-sm font-bold text-slate-200">Érdeklődő telefonszáma</label>
+              <input id="lead_phone" name="lead_phone" type="tel" class="field" value="+36301234567" inputmode="tel" autocomplete="tel" maxlength="30">
+              <p class="err mt-1 hidden text-sm font-medium text-red-400" data-err="lead_phone"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="lead_email" class="mb-1.5 block text-sm font-bold text-slate-200">Érdeklődő email címe <span class="text-emerald-400">*</span></label>
+            <input id="lead_email" name="lead_email" type="email" class="field" placeholder="pelda@sajatcimed.hu" required inputmode="email" autocomplete="email" maxlength="120">
+            <p class="mt-1.5 flex items-start gap-1.5 text-sm font-medium leading-snug text-emerald-400">
+              <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              Add meg a saját email címed – ide küldi ki az AI az élő tesztválaszt 10 másodpercen belül!
+            </p>
+            <p class="err mt-1 hidden text-sm font-medium text-red-400" data-err="lead_email"></p>
+          </div>
+
+          <div>
+            <label for="lead_message" class="mb-1.5 block text-sm font-bold text-slate-200">Vevői üzenet</label>
+            <textarea id="lead_message" name="lead_message" rows="4" class="field resize-y" maxlength="1200">Szia! Egy 52 nm-es panellakásba szeretnék hűtő-fűtő klímát szereléssel együtt. Mennyibe kerülne és mikor tudnátok jönni?</textarea>
+            <p class="err mt-1 hidden text-sm font-medium text-red-400" data-err="lead_message"></p>
+          </div>
+
+          <div>
+            <button id="submitBtn" type="submit"
+                    class="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-emerald-500 px-6 py-4 text-base font-extrabold text-ink-950 shadow-xl shadow-emerald-500/25 transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300/50 disabled:cursor-wait disabled:opacity-80">
+              <svg id="btnSpinner" class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".25" stroke-width="4"/><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+              <svg id="btnBolt" viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+              <span id="btnLabel">AI Válasz Generálása Élőben</span>
+            </button>
+            <p class="mt-3 text-xs leading-relaxed text-slate-500">A gombra kattintva hozzájárulsz, hogy a megadott email címre egyszeri demóüzenetet küldjünk. A demó a megadott adatokat kizárólag a teszt lefuttatásához használja.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- JOBB: élő AI válasz dashboard -->
+      <div class="reveal" id="resultPanel">
+        <div class="mb-5 flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+          <span class="flex items-center gap-2"><span class="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500 text-ink-950">2</span> Élő AI válasz</span>
+          <span id="statusPill" class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] normal-case tracking-normal text-slate-300">Minta-előnézet</span>
+        </div>
+        <div class="relative">
+          <div id="stage" aria-live="polite"></div>
+          <div id="loadingOverlay" class="absolute inset-0 z-10 hidden items-start justify-center rounded-2xl bg-ink-900/75 p-4 pt-24 backdrop-blur-sm" role="status">
+            <div class="w-full max-w-sm rounded-2xl border border-white/10 bg-ink-800 p-6 text-center shadow-2xl">
+              <svg class="mx-auto h-10 w-10 animate-spin text-emerald-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".2" stroke-width="3"/><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              <p class="mt-4 text-base font-bold text-white">Claude elemzi az üzenetet és küldi az emailt…</p>
+              <p id="loadingStep" class="mt-1.5 text-sm text-slate-400">Üzenet beolvasása…</p>
+              <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div id="loadingBar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 to-blue-500 transition-all duration-[1800ms] ease-out"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. HOGYAN MŰKÖDIK ============ -->
+<section id="hogyan" class="bg-slate-50 py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">Hogyan működik</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">3 lépés a kihűlt érdeklődőtől a lefoglalt időpontig</h2>
+    </div>
+
+    <ol class="mt-12 grid gap-6 md:grid-cols-3">
+      <li class="reveal relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-extrabold text-white">1</span>
+        <h3 class="mt-5 text-xl font-extrabold text-slate-900">Bekötjük az érdeklődési csatornáidat</h3>
+        <p class="mt-2 leading-relaxed text-slate-600">A weboldalad űrlapját és a Meta Lead Ads űrlapjaidat összekötjük a rendszerrel. Új weboldal nem kell, az éles működés 48 órán belül indul.</p>
+      </li>
+      <li class="reveal relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-extrabold text-white">2</span>
+        <h3 class="mt-5 text-xl font-extrabold text-slate-900">Az AI 60 másodperc alatt elemez és pontoz</h3>
+        <p class="mt-2 leading-relaxed text-slate-600">Értelmezi a vevő üzenetét, 1–10-es pontszámot és becsült üzleti értéket ad, vezetői kivonatot ír neked, és összeállítja a 2 előszűrő kérdést.</p>
+      </li>
+      <li class="reveal relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-lg font-extrabold text-ink-950">3</span>
+        <h3 class="mt-5 text-xl font-extrabold text-slate-900">Kimegy a válasz, a vevő továbbterelve</h3>
+        <p class="mt-2 leading-relaxed text-slate-600">Személyre szabott, emberi hangú email és SMS indul a céged nevében. A vevő megadja a visszahívási idejét, vagy közvetlenül időpontot foglal.</p>
+      </li>
+    </ol>
+
+    <!-- Két üzemmód -->
+    <div class="mt-14 grid gap-6 lg:grid-cols-2">
+      <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <span class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-blue-700">Visszahívós mód</span>
+        <h3 class="mt-3 text-xl font-extrabold text-slate-900">Terepi szakiknak – naptár nélkül</h3>
+        <p class="mt-2 text-slate-600">Klíma- és hőszivattyú-szerelőknek, napelemes cégeknek, kivitelezőknek, akik maguk hívják vissza az ügyfeleket.</p>
+        <ul class="mt-4 space-y-2 text-slate-700">
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Bekéri a műszaki alapokat (méret, helyszín, típus)</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Megkérdezi, mikor hívható a vevő</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Te előkészített, pontozott leadet hívsz vissza</li>
+        </ul>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <span class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-700">Naptáras mód</span>
+        <h3 class="mt-3 text-xl font-extrabold text-slate-900">Rendelőknek és irodáknak – közvetlen foglalással</h3>
+        <p class="mt-2 text-slate-600">Magánfogászatoknak, esztétikai klinikáknak, B2B szolgáltatóknak, akiknek van online időpontfoglalójuk.</p>
+        <ul class="mt-4 space-y-2 text-slate-700">
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>A válaszba beépíti a saját időpontfoglaló linkedet</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>A vevő még a levél elolvasása közben lefoglalhatja a helyét</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Email + SMS egyszerre, hogy ne vesszen el a levélben</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Korlátok -->
+    <div class="reveal mt-6 rounded-2xl bg-ink-900 p-6 text-white sm:p-8">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <h3 class="text-xl font-extrabold">Szigorú korlátok – amiket az AI soha nem lép át</h3>
+      </div>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-slate-200"><strong class="block text-white">Nincs látatlanban ár</strong>Soha nem mond árat vagy árkategóriát a vevő pontos adatai nélkül.</div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-slate-200"><strong class="block text-white">Csak 2 szakmai adat</strong>Csak azt kéri be, ami a pontosításhoz kell – nem faggatja a vevőt.</div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-slate-200"><strong class="block text-white">Nincs találgatás</strong>Ha valamit nem tud, nem talál ki semmit: továbbterel a következő lépés felé.</div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-slate-200"><strong class="block text-white">Te adod az ajánlatot</strong>Az árajánlat és a döntés mindig nálad marad.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GYIK ============ -->
+<section id="gyik" class="bg-white py-20 sm:py-24">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal text-center">
+      <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">GYIK</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">A leggyakoribb kérdések és kifogások</h2>
+    </div>
+
+    <div class="reveal mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+      <div>
+        <h3><button type="button" data-acc aria-expanded="true" aria-controls="faq1" id="faq1b" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold text-slate-900 hover:bg-slate-50 sm:px-6 sm:text-lg">
+          <span>Nem fog az AI hülyeséget vagy fix árat ígérni a nevemben?</span>
+          <svg class="chev h-5 w-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div id="faq1" role="region" aria-labelledby="faq1b" class="acc-panel open"><div><p class="px-5 pb-5 leading-relaxed text-slate-600 sm:px-6">Nem. Az asszisztens szigorú korlátok között működik: látatlanban soha nem mond árat vagy árkategóriát. Helyette bekéri a pontosításhoz szükséges 2 szakmai adatot (klímánál például a helyiség méretét és a szerelés helyét), majd továbbtereli a vevőt a következő lépés felé – visszahívásra vagy időpontfoglalásra. Az árajánlatot továbbra is te adod, a megfelelő információk birtokában. A beüzemeléskor közösen rögzítjük a hangnemet és azokat a témákat is, amelyekről az AI nem nyilatkozhat.</p></div></div>
+      </div>
+      <div>
+        <h3><button type="button" data-acc aria-expanded="false" aria-controls="faq2" id="faq2b" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold text-slate-900 hover:bg-slate-50 sm:px-6 sm:text-lg">
+          <span>Mi nem használunk online naptárat, csak visszahívjuk az ügyfeleket. Nekünk is jó?</span>
+          <svg class="chev h-5 w-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div id="faq2" role="region" aria-labelledby="faq2b" class="acc-panel"><div><p class="px-5 pb-5 leading-relaxed text-slate-600 sm:px-6">Igen, pont erre van a Visszahívós mód. Terepi szakiknak készült: nincs naptárlink, az AI a műszaki alapadatokat és azt kéri be, hogy mikor hívhatja a vevőt. Rendelőknek és irodáknak ott a Naptáras mód, amely közvetlen időpontfoglaló linket küld. A két mód között bármikor válthatsz, az élő demóban mindkettőt kipróbálhatod.</p></div></div>
+      </div>
+      <div>
+        <h3><button type="button" data-acc aria-expanded="false" aria-controls="faq3" id="faq3b" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold text-slate-900 hover:bg-slate-50 sm:px-6 sm:text-lg">
+          <span>Be tudjátok kötni a meglévő weboldalunkat és a Meta Lead űrlapjainkat?</span>
+          <svg class="chev h-5 w-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div id="faq3" role="region" aria-labelledby="faq3b" class="acc-panel"><div><p class="px-5 pb-5 leading-relaxed text-slate-600 sm:px-6">Igen. Nem kell új weboldal: a meglévő űrlapod beküldéseit és a Meta (Facebook / Instagram) Lead Ads érdeklődéseket automatikusan a rendszerbe vezetjük. A bekötést mi végezzük el, a beüzemelés célja az 48 órán belüli éles indulás.</p></div></div>
+      </div>
+      <div>
+        <h3><button type="button" data-acc aria-expanded="false" aria-controls="faq4" id="faq4b" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold text-slate-900 hover:bg-slate-50 sm:px-6 sm:text-lg">
+          <span>GDPR-kompatibilis az adatkezelés?</span>
+          <svg class="chev h-5 w-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div id="faq4" role="region" aria-labelledby="faq4b" class="acc-panel"><div><p class="px-5 pb-5 leading-relaxed text-slate-600 sm:px-6">A rendszer csak azokat az adatokat használja, amelyeket az érdeklődő maga adott meg az űrlapon (név, elérhetőség, üzenet), kizárólag az érdeklődés megválaszolására. Adatfeldolgozói megállapodást kötünk veled, rögzítjük a kezelés célját és az adatmegőrzés idejét, a törlési kérelmeket kiszolgáljuk, és segítünk az űrlapod adatkezelési tájékoztatójának kiegészítésében is.</p></div></div>
+      </div>
+      <div>
+        <h3><button type="button" data-acc aria-expanded="false" aria-controls="faq5" id="faq5b" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold text-slate-900 hover:bg-slate-50 sm:px-6 sm:text-lg">
+          <span>Nem fog robotszerűen hangzani a levél?</span>
+          <svg class="chev h-5 w-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div id="faq5" role="region" aria-labelledby="faq5b" class="acc-panel"><div><p class="px-5 pb-5 leading-relaxed text-slate-600 sm:px-6">A levél a te céged nevében, az iparágad nyelvén és hangnemében készül, és az adott vevő konkrét üzenetére válaszol – nem általános sablon. Az élő demóban ezt a saját postafiókodban ellenőrizheted.</p></div></div>
+      </div>
+      <div>
+        <h3><button type="button" data-acc aria-expanded="false" aria-controls="faq6" id="faq6b" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold text-slate-900 hover:bg-slate-50 sm:px-6 sm:text-lg">
+          <span>Mi van, ha éjjel vagy hétvégén érkezik az ajánlatkérés?</span>
+          <svg class="chev h-5 w-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div id="faq6" role="region" aria-labelledby="faq6b" class="acc-panel"><div><p class="px-5 pb-5 leading-relaxed text-slate-600 sm:px-6">Pont ilyenkor számít a legtöbbet. Az asszisztens 0–24 működik, így a vevő akkor is azonnal választ kap, amikor te éppen a terepen vagy szabadnapon vagy. Másnap reggel már pontozott, összefoglalt leadekkel kezdhetsz.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ÁRAZÁS ============ -->
+<section id="arazas" class="bg-slate-50 py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">Árazás</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Két letisztult csomag, rejtett költségek nélkül</h2>
+      <p class="mt-4 text-lg text-slate-600">Egyszeri bevezetési díj + havi üzemeltetés. Minden csomag 14 napos elégedettségi garanciával indul.</p>
+    </div>
+
+    <!-- ÁRAK: szerkeszthetők közvetlenül itt -->
+    <div class="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+      <!-- Starter -->
+      <div class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-8">
+        <h3 class="text-xl font-extrabold text-slate-900">Starter – Visszahívós Asszisztens</h3>
+        <p class="mt-1 text-slate-600">Terepi szakiknak, akik maguk hívják vissza a vevőket.</p>
+        <div class="mt-6">
+          <div class="flex items-baseline gap-2"><span class="text-4xl font-extrabold text-slate-900 tabular">49&nbsp;000&nbsp;Ft</span><span class="text-slate-500">/ hó + ÁFA</span></div>
+          <p class="mt-1 text-sm font-semibold text-slate-600">+ 190&nbsp;000&nbsp;Ft egyszeri bevezetési díj + ÁFA</p>
+        </div>
+        <ul class="mt-6 flex-1 space-y-3 text-slate-700">
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Válasz 60 másodpercen belül, emberi hangú emailben</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Lead pontozás, becsült érték és vezetői CRM-kivonat</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>2 szakmai előszűrő kérdés minden érdeklődőnek</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Visszahívós mód: műszaki alapok + visszahívási időablak</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>1 lead-forrás bekötése (weboldal vagy Meta Lead űrlap)</li>
+        </ul>
+        <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
+           class="mt-8 inline-flex items-center justify-center rounded-xl border-2 border-slate-900 px-6 py-3.5 text-base font-extrabold text-slate-900 transition hover:bg-slate-900 hover:text-white">Starter – 15 perces bemutató</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="reveal relative flex flex-col rounded-2xl border-2 border-emerald-500 bg-white p-7 shadow-2xl shadow-emerald-500/10 sm:p-8">
+        <span class="absolute -top-3.5 left-7 rounded-full bg-emerald-500 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-ink-950">Legnépszerűbb</span>
+        <h3 class="text-xl font-extrabold text-slate-900">Pro – Teljes Automatizáció + Naptár + SMS</h3>
+        <p class="mt-1 text-slate-600">Rendelőknek, irodáknak és gyorsan növekvő cégeknek.</p>
+        <div class="mt-6">
+          <div class="flex items-baseline gap-2"><span class="text-4xl font-extrabold text-slate-900 tabular">99&nbsp;000&nbsp;Ft</span><span class="text-slate-500">/ hó + ÁFA</span></div>
+          <p class="mt-1 text-sm font-semibold text-slate-600">+ 390&nbsp;000&nbsp;Ft egyszeri bevezetési díj + ÁFA</p>
+        </div>
+        <ul class="mt-6 flex-1 space-y-3 text-slate-700">
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span><strong>Minden a Starterből</strong>, plusz:</span></li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Személyre szabott SMS minden érdeklődőnek</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Naptáras mód: közvetlen időpontfoglaló link a válaszban</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Több lead-forrás párhuzamosan (weboldal, Meta, email)</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Iparág-specifikus szövegezés és hangnem finomhangolása</li>
+          <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Elsőbbségi támogatás a beüzemelés alatt és után</li>
+        </ul>
+        <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
+           class="mt-8 inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3.5 text-base font-extrabold text-ink-950 shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-400">Pro – 15 perces bemutató</a>
+      </div>
+    </div>
+
+    <p class="reveal mt-8 flex items-center justify-center gap-2 text-center text-sm font-semibold text-slate-600">
+      <svg viewBox="0 0 24 24" class="h-5 w-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+      14 napos elégedettségi garancia mindkét csomagra. Az árak nettó irányárak, a pontos ajánlatot a bemutatón egyeztetjük.
+    </p>
+  </div>
+</section>
+
+<!-- ============ VÉGSŐ CTA ============ -->
+<section id="kapcsolat" class="relative overflow-hidden bg-ink-900 py-20 text-white sm:py-24">
+  <div class="grid-bg pointer-events-none absolute inset-0 opacity-60"></div>
+  <div class="pointer-events-none absolute left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-[120px]"></div>
+  <div class="reveal relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">Minden megválaszolatlan érdeklődő egy kidobott hirdetési forint</h2>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-slate-300">Foglalj egy 15 perces bemutatót: megnézzük a te lead-folyamatodat, és megmutatjuk, hol vész el a pénz.</p>
+    <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+      <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-8 py-4 text-lg font-extrabold text-ink-950 shadow-xl shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-400">Időpontot foglalok – 15 perces bemutató</a>
+      <a href="#demo" class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-8 py-4 text-lg font-bold text-white transition hover:bg-white/10">Először kipróbálom élőben</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ LÁBLÉC ============ -->
+<footer class="bg-ink-950 pb-24 pt-12 text-slate-400 md:pb-12">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-sm sm:px-6 md:flex-row lg:px-8">
+    <div class="flex items-center gap-2.5 text-white">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-ink-900"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span>
+      <span class="font-extrabold" data-brand>VillámVálasz AI</span>
+    </div>
+    <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Lábléc navigáció">
+      <a href="#hogyan" class="hover:text-white">Hogyan működik</a>
+      <a href="#roi" class="hover:text-white">ROI Kalkulátor</a>
+      <a href="#demo" class="hover:text-white">Élő Demó</a>
+      <a href="#arazas" class="hover:text-white">Árazás</a>
+      <a href="#gyik" class="hover:text-white">GYIK</a>
+    </nav>
+    <p>© <span id="year">2026</span> <span data-brand>VillámVálasz AI</span>. Minden jog fenntartva.</p>
+  </div>
+</footer>
+
+<!-- Mobil ragadós CTA -->
+<div id="mobileBar" class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-white/10 bg-ink-900/95 px-3 pt-3 backdrop-blur transition-transform duration-300 md:hidden" style="padding-bottom:max(.75rem, env(safe-area-inset-bottom))">
+  <a data-cal href="https://cal.com/barna-kolos-4slqzx/15min" target="_blank" rel="noopener noreferrer"
+     class="flex w-full items-center justify-center rounded-xl bg-emerald-500 py-3.5 text-base font-extrabold text-ink-950">15 perces bemutató</a>
+</div>
+
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     KONFIGURÁCIÓ – itt átírható minden fontos érték
+     ===================================================================== */
+  var CONFIG = {
+    BRAND: 'VillámVálasz AI',                                           // márkanév (munkacím)
+    CAL_URL: 'https://cal.com/barna-kolos-4slqzx/15min',                // bemutató foglaló link
+    WEBHOOK_URL: 'https://hook.eu1.make.com/v2lwxpiaec6gbh91oni4v66q5qcttixi',
+    EXAMPLE_CAL_URL: 'https://cal.com/pelda-ceg/15min',                 // Naptáras mód alapértelmezett linkje
+    UPLIFT: 0.20,                                                       // ROI: relatív konverziójavulás (+20%)
+    REQUEST_TIMEOUT_MS: 90000                                           // webhook időkorlát
+  };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- Márka, linkek, év ---------- */
+  $$('[data-brand]').forEach(function (e) { e.textContent = CONFIG.BRAND; });
+  $$('[data-cal]').forEach(function (a) { a.setAttribute('href', CONFIG.CAL_URL); });
+  document.title = document.title.replace('VillámVálasz AI', CONFIG.BRAND);
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- Mobil menü ---------- */
+  var menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
+  menuBtn.addEventListener('click', function () {
+    var hidden = menu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!hidden));
+  });
+  $$('a', menu).forEach(function (a) {
+    a.addEventListener('click', function () { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Mobil ragadós CTA (a demónál és a záró CTA-nál elrejtve) ---------- */
+  (function () {
+    var bar = $('#mobileBar'), hiddenBy = {};
+    function update() {
+      var blocked = Object.keys(hiddenBy).some(function (k) { return hiddenBy[k]; });
+      bar.classList.toggle('translate-y-full', !(window.scrollY > 700 && !blocked));
+    }
+    if ('IntersectionObserver' in window) {
+      ['demo', 'kapcsolat'].forEach(function (id) {
+        var el = document.getElementById(id);
+        new IntersectionObserver(function (e) { hiddenBy[id] = e[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(el);
+      });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+
+  /* ---------- GYIK harmonika ---------- */
+  $$('[data-acc]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      panel.classList.toggle('open', !open);
+    });
+  });
+
+  /* =====================================================================
+     ROI KALKULÁTOR
+     ===================================================================== */
+  function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function fmtHuf(n) { return fmtNum(n) + ' Ft'; }
+  function fmtDec(n) { return (Math.round(n * 10) / 10).toFixed(1).replace('.', ','); }
+
+  var roiEls = { leads: $('#r_leads'), value: $('#r_value'), rate: $('#r_rate') };
+
+  function setFill(inp) {
+    var p = (inp.value - inp.min) / (inp.max - inp.min) * 100;
+    inp.style.setProperty('--p', p + '%');
+  }
+  function tween(el, to, fmt) {
+    var from = el._cur == null ? 0 : el._cur;
+    cancelAnimationFrame(el._raf);
+    if (reduceMotion) { el._cur = to; el.textContent = fmt(to); return; }
+    var t0 = performance.now(), dur = 450;
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el._cur = from + (to - from) * e;
+      el.textContent = fmt(el._cur);
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function updateROI() {
+    var leads = +roiEls.leads.value, value = +roiEls.value.value, rate = +roiEls.rate.value / 100;
+    Object.keys(roiEls).forEach(function (k) { setFill(roiEls[k]); });
+    $('#o_leads').textContent = leads + ' db';
+    $('#o_value').textContent = fmtHuf(value);
+    $('#o_rate').textContent = Math.round(rate * 100) + '%';
+
+    var newRate = Math.min(rate * (1 + CONFIG.UPLIFT), 1);
+    var extraDeals = leads * (newRate - rate);
+    var extraMonth = extraDeals * value;
+    var extraYear = extraMonth * 12;
+
+    tween($('#res_month'), extraMonth, fmtHuf);
+    tween($('#res_year'), extraYear, fmtHuf);
+    $('#res_rate').textContent = fmtDec(rate * 100).replace(',0', '') + '% → ' + fmtDec(newRate * 100).replace(',0', '') + '%';
+    $('#res_deals').textContent = '+' + fmtDec(extraDeals) + ' db';
+    $('#res_now').textContent = fmtHuf(leads * rate * value);
+  }
+  Object.keys(roiEls).forEach(function (k) { roiEls[k].addEventListener('input', updateROI); });
+  updateROI();
+
+  /* =====================================================================
+     ÉLŐ DEMÓ
+     ===================================================================== */
+  var PRESETS = [
+    { industry: 'Klímatechnika', company: 'BudaKlíma Kft.',
+      message: 'Szia! Egy 52 nm-es panellakásba szeretnék hűtő-fűtő klímát szereléssel együtt. Mennyibe kerülne és mikor tudnátok jönni?' },
+    { industry: 'Magánfogászat', company: 'FehérMosoly Fogászat',
+      message: 'Üdvözlöm! Két hiányzó őrlőfogam helyére szeretnék implantátumot. Mennyibe kerül ez Önöknél és mikor van szabad időpont?' },
+    { industry: 'Napelem & Hőszivattyú', company: 'NapÉnergia Kft.',
+      message: 'Jó napot kívánok! Egy 130 nm-es családi házra gondolkodunk napelemrendszerben és hőszivattyúban. Körülbelül mekkora beruházásról lenne szó, és mikor tudnának kijönni felmérni?' },
+    { industry: 'Generálkivitelezés', company: 'ÉpítőMester Generál Kft.',
+      message: 'Üdv! Egy 78 nm-es, hetvenes évekbeli panellakás teljes felújítását tervezem (fürdő, konyha, burkolás, villany). Mennyibe kerülne nagyjából, és mikor tudnátok kezdeni?' },
+    { industry: 'Prémium Autókozmetika', company: 'ShineLab Autókozmetika',
+      message: 'Szia! Egy új fekete Audi Q5-öm van, kerámiabevonatot és belső mélytisztítást szeretnék. Mennyibe kerül, és mikor van szabad időpontotok a következő két hétben?' }
+  ];
+
+  var form = $('#demoForm');
+  var F = {
+    company_name: $('#company_name'), industry: $('#industry'), calendar_link: $('#calendar_link'),
+    lead_name: $('#lead_name'), lead_email: $('#lead_email'), lead_phone: $('#lead_phone'), lead_message: $('#lead_message')
+  };
+  var chipsEl = $('#chips'), stage = $('#stage'), overlay = $('#loadingOverlay');
+  var submitBtn = $('#submitBtn'), btnLabel = $('#btnLabel'), btnSpinner = $('#btnSpinner'), btnBolt = $('#btnBolt');
+  var statusPill = $('#statusPill');
+  var mode = 'callback', loading = false;
+
+  /* --- Iparági chipek --- */
+  PRESETS.forEach(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = p.industry;
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); b.dataset.idx = i;
+    b.addEventListener('click', function () { applyPreset(i); });
+    chipsEl.appendChild(b);
+  });
+  function markChip() {
+    var cur = F.industry.value.trim().toLowerCase();
+    $$('.chip', chipsEl).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(PRESETS[+b.dataset.idx].industry.toLowerCase() === cur));
+    });
+  }
+  function applyPreset(i) {
+    var p = PRESETS[i];
+    F.industry.value = p.industry; F.company_name.value = p.company; F.lead_message.value = p.message;
+    ['industry', 'company_name', 'lead_message'].forEach(function (k) { clearErr(k); });
+    markChip();
+  }
+  F.industry.addEventListener('input', markChip);
+
+  /* --- Működési mód --- */
+  var HINTS = {
+    callback: 'Nincs naptárlink: az AI a műszaki alapokat és a visszahívási időablakot kéri be a vevőtől.',
+    calendar: 'Az AI közvetlen időpontfoglaló linket küld a vevőnek – a link alább szerkeszthető.'
+  };
+  function setMode(m) {
+    mode = m;
+    $$('[data-mode]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.mode === m)); });
+    $('#calWrap').classList.toggle('hidden', m !== 'calendar');
+    $('#modeHint').textContent = HINTS[m];
+    if (m === 'calendar' && !F.calendar_link.value.trim()) F.calendar_link.value = CONFIG.EXAMPLE_CAL_URL;
+    clearErr('calendar_link');
+  }
+  $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+
+  /* --- Validáció --- */
+  function showErr(k, msg) {
+    var p = $('[data-err="' + k + '"]'); if (!p) return;
+    p.textContent = msg; p.classList.remove('hidden'); F[k].classList.add('invalid');
+  }
+  function clearErr(k) {
+    var p = $('[data-err="' + k + '"]'); if (p) p.classList.add('hidden');
+    if (F[k]) F[k].classList.remove('invalid');
+  }
+  Object.keys(F).forEach(function (k) { F[k].addEventListener('input', function () { clearErr(k); }); });
+
+  function isUrl(v) { try { var u = new URL(v); return u.protocol === 'http:' || u.protocol === 'https:'; } catch (e) { return false; } }
+  function validate() {
+    var first = null;
+    function bad(k, msg) { showErr(k, msg); if (!first) first = F[k]; }
+    Object.keys(F).forEach(clearErr);
+    if (!F.company_name.value.trim()) bad('company_name', 'Add meg a cég nevét.');
+    if (!F.industry.value.trim()) bad('industry', 'Válassz vagy írj be egy iparágat.');
+    if (mode === 'calendar' && !isUrl(F.calendar_link.value.trim())) bad('calendar_link', 'Adj meg érvényes linket (https://…).');
+    if (!F.lead_name.value.trim()) bad('lead_name', 'Add meg az érdeklődő nevét.');
+    if (F.lead_phone.value.trim().length < 6) bad('lead_phone', 'Adj meg egy telefonszámot.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.lead_email.value.trim())) bad('lead_email', 'Adj meg érvényes email címet – ide érkezik a teszt.');
+    if (F.lead_message.value.trim().length < 10) bad('lead_message', 'Írj legalább egy rövid vevői üzenetet.');
+    if (first) { first.focus({ preventScroll: true }); first.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }
+    return !first;
+  }
+
+  /* --- Eredmény megjelenítés --- */
+  var TIERS = {
+    hot:  { ring: '#F97316', badge: 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg shadow-orange-500/30', def: 'FORRÓ LEAD' },
+    warm: { ring: '#F59E0B', badge: 'bg-amber-100 text-amber-800 ring-1 ring-amber-300', def: 'MELEG LEAD' },
+    cool: { ring: '#3B82F6', badge: 'bg-blue-100 text-blue-800 ring-1 ring-blue-300', def: 'LANGY LEAD' }
+  };
+  function tierOf(status, score) {
+    var s = String(status || '').toLocaleUpperCase('hu-HU');
+    if (s.indexOf('FORRÓ') > -1 || s.indexOf('FORRO') > -1) return 'hot';
+    if (s.indexOf('MELEG') > -1) return 'warm';
+    if (s.indexOf('LANGY') > -1 || s.indexOf('HIDEG') > -1) return 'cool';
+    return score >= 8 ? 'hot' : score >= 5 ? 'warm' : 'cool';
+  }
+  function formatBody(s) {
+    var t = String(s == null ? '' : s).replace(/\\r\\n|\\n|\\r/g, '\n').replace(/\r\n?/g, '\n').trim();
+    if (!t) return '<p class="text-slate-400">–</p>';
+    return t.split(/\n{2,}/).map(function (p) {
+      return '<p class="mb-3 last:mb-0">' + esc(p).replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+  function scoreRing(score, color) {
+    var r = 34, c = 2 * Math.PI * r;
+    var label = (score % 1 === 0) ? String(score) : String(score).replace('.', ',');
+    return '<div class="relative h-24 w-24 shrink-0" role="img" aria-label="Lead pontszám: ' + label + ' a 10-ből">' +
+      '<svg viewBox="0 0 80 80" class="h-24 w-24 -rotate-90" aria-hidden="true">' +
+      '<circle cx="40" cy="40" r="' + r + '" fill="none" stroke="#E2E8F0" stroke-width="8"/>' +
+      '<circle data-ring cx="40" cy="40" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="8" stroke-linecap="round" ' +
+      'stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + c.toFixed(1) + '" data-off="' + (c * (1 - score / 10)).toFixed(1) + '" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg>' +
+      '<div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-2xl font-extrabold leading-none text-slate-900">' + label + '</span><span class="text-[11px] font-semibold text-slate-500">/ 10</span></div></div>';
+  }
+  var ICON = {
+    crm: '<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>',
+    sms: '<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>',
+    check: '<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>'
+  };
+  function cardHead(icon, title, right) {
+    return '<header class="flex flex-wrap items-center justify-between gap-2"><h3 class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500">' +
+      '<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-600">' + icon + '</span>' + title + '</h3>' + (right || '') + '</header>';
+  }
+
+  function renderCards(d, ctx) {
+    var t = tierOf(d.status, d.score), T = TIERS[t];
+    var status = d.status || T.def;
+
+    var qs = d.questions.length ? d.questions.map(function (q, i) {
+      return '<li class="flex gap-3 rounded-xl bg-slate-50 p-3 text-[15px] leading-snug text-slate-700 ring-1 ring-slate-200">' +
+        '<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-extrabold text-white">' + (i + 1) + '</span><span>' + esc(q) + '</span></li>';
+    }).join('') : '<li class="text-sm text-slate-400">Nincs előszűrő kérdés.</li>';
+
+    var crm = '<article class="pop rounded-2xl bg-white p-5 shadow-xl ring-1 ring-slate-200 sm:p-6">' +
+      cardHead(ICON.crm, 'Cégvezetői CRM kártya') +
+      '<div class="mt-5 flex items-center gap-4 sm:gap-5">' + scoreRing(d.score, T.ring) +
+        '<div class="min-w-0"><span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold tracking-wide ' + T.badge + '">' + esc(status) + '</span>' +
+        '<div class="mt-3 text-xs font-semibold text-slate-500">Becsült üzleti érték</div>' +
+        '<div class="break-words text-xl font-extrabold text-slate-900 sm:text-2xl">' + esc(d.value || '–') + '</div></div></div>' +
+      '<div class="mt-5"><div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">AI vezetői kivonat</div>' +
+      '<p class="mt-1.5 text-[15px] leading-relaxed text-slate-700">' + esc(d.summary || '–') + '</p></div>' +
+      '<div class="mt-5"><div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Előszűrő kérdések</div><ul class="mt-2 space-y-2">' + qs + '</ul></div></article>';
+
+    var mailBadge = '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">' + ICON.check + 'Elküldve a megadott email címre!</span>';
+    var mail = '<article class="pop rounded-2xl bg-white p-5 shadow-xl ring-1 ring-slate-200 sm:p-6" style="animation-delay:120ms">' +
+      cardHead(ICON.mail, 'Kiküldött email', mailBadge) +
+      '<div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">' +
+        '<div class="space-y-1 border-b border-slate-200 bg-white px-4 py-3 text-sm">' +
+          '<div class="break-all"><span class="text-slate-500">Feladó:</span> <span class="font-semibold text-slate-800">' + esc(ctx.company) + '</span></div>' +
+          '<div class="break-all"><span class="text-slate-500">Címzett:</span> <span class="font-semibold text-slate-800">' + esc(ctx.email) + '</span></div>' +
+          '<div><span class="text-slate-500">Tárgy:</span> <strong class="text-slate-900">' + esc(d.subject || '–') + '</strong></div></div>' +
+        '<div class="px-4 py-4 text-[15px] leading-relaxed text-slate-800">' + formatBody(d.body) + '</div></div></article>';
+
+    var smsLen = (d.sms || '').length;
+    var sms = '<article class="pop rounded-2xl bg-white p-5 shadow-xl ring-1 ring-slate-200 sm:p-6" style="animation-delay:240ms">' +
+      cardHead(ICON.sms, 'SMS előnézet', smsLen ? '<span class="text-xs font-semibold text-slate-400">' + smsLen + ' karakter</span>' : '') +
+      '<div class="mt-4 flex justify-center"><div class="w-full max-w-[300px] rounded-[2rem] border-[6px] border-slate-800 bg-slate-100 px-3.5 pb-5 pt-3 shadow-xl">' +
+        '<div class="mx-auto mb-3 h-1.5 w-16 rounded-full bg-slate-300"></div>' +
+        '<div class="text-center text-[11px] font-bold text-slate-500">' + esc(ctx.company) + '</div>' +
+        '<div class="mt-0.5 text-center text-[10px] text-slate-400">SMS · ' + esc(ctx.phone) + '</div>' +
+        '<div class="mt-3 rounded-2xl rounded-bl-md bg-white px-3.5 py-3 text-[14px] leading-snug text-slate-800 shadow-sm">' + esc(d.sms || '–').replace(/\n/g, '<br>') + '</div>' +
+        '<div class="mt-1.5 pl-1 text-[10px] text-slate-400">most</div></div></div></article>';
+
+    return '<div class="space-y-5">' + crm + mail + sms + '</div>';
+  }
+
+  function animateRings(root) {
+    var rings = $$('[data-ring]', root);
+    if (!rings.length) return;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      rings.forEach(function (c) { c.setAttribute('stroke-dashoffset', c.getAttribute('data-off')); });
+    }); });
+  }
+
+  /* --- Minta-előnézet (placeholder) --- */
+  var SAMPLE = {
+    score: 8, status: 'FORRÓ LEAD', value: '320 000 - 450 000 Ft',
+    summary: 'Konkrét, jól körülírt igény (52 nm-es panellakás, hűtő-fűtő klíma szereléssel), az érdeklődő időzítésről is kérdez. Magas vásárlási szándék – érdemes még ma felvenni vele a kapcsolatot.',
+    questions: ['Hány helyiségbe kérnétek klímát, és az épület melyik oldalán kerülne a kültéri egység?', 'Mikorra szeretnétek, hogy elkészüljön a szerelés?'],
+    subject: 'Köszönjük az érdeklődést – két gyors kérdésünk lenne',
+    body: 'Kedves Péter!\n\nKöszönjük, hogy megkeresett minket. Egy 52 nm-es lakáshoz valóban érdemes pontosan méretezett hűtő-fűtő megoldást választani.\n\nPontos árat látatlanban nem szeretnék mondani, hogy később ne kelljen módosítani. Két adatra van szükségem, hogy gyorsan pontosítsak:\n1. Hány helyiségbe kérnék klímát?\n2. Mikorra tervezi a szerelést?\n\nVálaszoljon erre a levélre, vagy írja meg, mikor hívhatjuk.\n\nÜdvözlettel,\nBudaKlíma Kft.',
+    sms: 'Kedves Péter! Köszönjük az érdeklődést, részletes emailt küldtünk. Mikor tudjuk visszahívni? – BudaKlíma Kft.'
+  };
+  function showPlaceholder() {
+    stage.innerHTML = '<div class="relative">' +
+      '<div class="pointer-events-none absolute inset-x-0 top-3 z-[5] flex justify-center"><span class="rounded-full border border-white/20 bg-ink-900/90 px-4 py-2 text-xs font-bold text-slate-100 shadow-lg backdrop-blur">Minta-előnézet – töltsd ki az űrlapot, és kattints a gombra</span></div>' +
+      '<div class="pointer-events-none select-none opacity-[.45] saturate-50" aria-hidden="true">' +
+      renderCards(SAMPLE, { company: 'BudaKlíma Kft.', email: 'te@sajatcimed.hu', phone: '+36301234567' }).replace(/\bpop\b/g, '') + '</div></div>';
+    statusPill.textContent = 'Minta-előnézet';
+    statusPill.className = 'rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] normal-case tracking-normal text-slate-300';
+    animateRings(stage);
+  }
+
+  function setPill(text, cls) {
+    statusPill.textContent = text;
+    statusPill.className = 'rounded-full px-3 py-1 text-[11px] normal-case tracking-normal ' + cls;
+  }
+  function scrollToResults() {
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      $('#resultPanel').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+  function showResults(d, ctx) {
+    stage.innerHTML = renderCards(d, ctx);
+    setPill('Élő válasz', 'border border-emerald-400/30 bg-emerald-400/10 text-emerald-300');
+    animateRings(stage);
+    scrollToResults();
+  }
+  function showNotice(kind) {
+    var msg = kind === 'http'
+      ? 'A szerver most nem tudta feldolgozni a kérést. Kérlek, próbáld újra egy perc múlva – ha addig sem sikerül, foglalj egy 15 perces bemutatót, és élőben megmutatjuk.'
+      : 'A kérés elindult a szerver felé! Ellenőrizd a megadott email fiókodat (és a Spam mappát), az AI válasz 10-15 másodpercen belül megérkezik.';
+    var icon = kind === 'http'
+      ? '<svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>'
+      : '<svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>';
+    var tone = kind === 'http' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700';
+    stage.innerHTML = '<div class="pop rounded-2xl bg-white p-7 text-center shadow-xl ring-1 ring-slate-200 sm:p-9">' +
+      '<span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl ' + tone + '">' + icon + '</span>' +
+      '<p class="mt-5 text-lg font-bold leading-snug text-slate-900">' + esc(msg) + '</p>' +
+      '<button type="button" id="resetBtn" class="mt-6 inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Vissza a minta-előnézethez</button></div>';
+    $('#resetBtn').addEventListener('click', showPlaceholder);
+    setPill(kind === 'http' ? 'Hiba' : 'Kérés elküldve', kind === 'http' ? 'border border-amber-400/30 bg-amber-400/10 text-amber-300' : 'border border-emerald-400/30 bg-emerald-400/10 text-emerald-300');
+    scrollToResults();
+  }
+
+  /* --- Betöltés állapot --- */
+  var STEPS = ['Üzenet beolvasása…', 'Lead pontozása és értékbecslés…', 'Előszűrő kérdések összeállítása…', 'Személyre szabott email és SMS megírása…', 'Email kiküldése…'];
+  var stepTimer = null;
+  function setLoading(on) {
+    loading = on;
+    submitBtn.disabled = on;
+    btnSpinner.classList.toggle('hidden', !on);
+    btnBolt.classList.toggle('hidden', on);
+    btnLabel.textContent = on ? 'Claude elemzi az üzenetet és küldi az emailt...' : 'AI Válasz Generálása Élőben';
+    overlay.classList.toggle('hidden', !on);
+    overlay.classList.toggle('flex', on);
+    clearInterval(stepTimer);
+    var bar = $('#loadingBar'), stepEl = $('#loadingStep');
+    if (on) {
+      var i = 0; stepEl.textContent = STEPS[0]; bar.style.width = '8%';
+      stepTimer = setInterval(function () {
+        i = Math.min(i + 1, STEPS.length - 1);
+        stepEl.textContent = STEPS[i];
+        bar.style.width = Math.min(92, 8 + i * 22) + '%';
+      }, 2600);
+      setPill('Feldolgozás…', 'border border-blue-400/30 bg-blue-400/10 text-blue-300');
+    } else { bar.style.width = '0%'; }
+  }
+
+  /* --- Válasz értelmezése --- */
+  function parseResult(text) {
+    var o = null;
+    try { o = JSON.parse(text); } catch (e) {
+      var a = text.indexOf('{'), b = text.lastIndexOf('}');
+      if (a > -1 && b > a) { try { o = JSON.parse(text.slice(a, b + 1)); } catch (e2) { o = null; } }
+    }
+    if (Array.isArray(o)) o = o[0];
+    if (!o || typeof o !== 'object') return null;
+    if (o.lead_score == null && !o.crm_summary && !o.email_body && !o.sms_text) return null;
+
+    var score = Number(o.lead_score); if (!isFinite(score)) score = 0;
+    score = Math.max(0, Math.min(10, Math.round(score * 10) / 10));
+    var q = o.qualifying_questions;
+    if (typeof q === 'string') q = q.split(/\n+/);
+    if (!Array.isArray(q)) q = [];
+    q = q.map(function (x) { return String(x).replace(/^\s*\d+[\.\)]\s*/, '').trim(); }).filter(Boolean);
+    var s = function (v) { return v == null ? '' : String(v).trim(); };
+    return { score: score, status: s(o.lead_status), value: s(o.estimated_value_huf), summary: s(o.crm_summary),
+             questions: q, subject: s(o.email_subject), body: s(o.email_body), sms: s(o.sms_text) };
+  }
+
+  /* --- Küldés --- */
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (loading) return;
+    if ($('#hp_website').value) return;           // honeypot: bot
+    if (!validate()) return;
+
+    var payload = {
+      company_name: F.company_name.value.trim(),
+      industry: F.industry.value.trim(),
+      calendar_link: mode === 'calendar' ? F.calendar_link.value.trim() : '',
+      lead_name: F.lead_name.value.trim(),
+      lead_email: F.lead_email.value.trim(),
+      lead_phone: F.lead_phone.value.trim(),
+      lead_message: F.lead_message.value.trim()
+    };
+    var ctx = { company: payload.company_name, email: payload.lead_email, phone: payload.lead_phone };
+
+    setLoading(true);
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CONFIG.REQUEST_TIMEOUT_MS);
+
+    fetch(CONFIG.WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) { return { ok: res.ok, text: text }; });
+    }).then(function (r) {
+      if (!r.ok) { showNotice('http'); return; }
+      var data = parseResult(r.text);
+      if (!data) { showNotice('soft'); return; }
+      showResults(data, ctx);
+    }).catch(function () {
+      // hálózati / CORS / időtúllépési hiba – a kérés valószínűleg így is elment
+      showNotice('soft');
+    }).then(function () {
+      clearTimeout(timer);
+      setLoading(false);
+    });
+  });
+
+  /* --- Indítás --- */
+  setMode('callback');
+  showPlaceholder();
+})();
+</script>
+</body>
+</html>
