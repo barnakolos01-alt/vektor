@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vektor – 60 másodpercen belüli válasz minden érdeklődőnek</title>
-  <meta name="description" content="A Vektor 60 másodpercen belül válaszol a weboldalról és a Facebook-hirdetésekből érkező megkeresésekre: két előszűrő kérdés, látatlan fix ár nélkül, időpontfoglalásra vagy visszahívásra terelve. Próbáld ki élőben." />
+  <meta name="description" content="A Vektor 60 másodpercen belül válaszol a weboldalról és a Facebook-hirdetésekből érkező megkeresésekre: reagál az üzenetre és a kérdésekre, két előszűrő kérdést tesz fel, látatlan fix ár nélkül, időpontfoglalásra vagy visszahívásra terelve." />
   <meta name="theme-color" content="#F7F4EE" />
   <style>
     :root {
@@ -111,7 +111,7 @@
       font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--text);
     }
     h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.16; margin-bottom: 18px; }
-    .lead { font-size: 18px; color: var(--text-2); max-width: 640px; margin-bottom: 22px; }
+    .lead { font-size: 18px; color: var(--text-2); max-width: 660px; margin-bottom: 22px; }
     .checks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
     .checks li { font-size: 14.5px; font-weight: 500; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
     .checks li::before {
@@ -440,13 +440,13 @@
           <span class="eyebrow">Fogászatoknak · asztalosoknak · felújítóknak</span>
           <h1>Minden érdeklődő 60 másodpercen belül választ kap – este és hétvégén is.</h1>
           <p class="lead">
-            A Vektor a céged nevében válaszol a weboldalról vagy Facebook-hirdetésből érkező megkeresésekre, mielőtt az érdeklődő kihűlne. Te már csak az előszűrt, időpontra vagy visszahívásra kész érdeklődőt látod. Hirdető cégeknek tervezve.
+            A Vektor nem előre megírt sablont küld: a beérkező üzenet és kérdések tartalmára reagál a céged nevében, a saját szabályaidhoz igazítva, látatlan fix ár és szakmai tanács nélkül. Te már csak az előszűrt, időpontra vagy visszahívásra kész érdeklődőt látod. Hirdető cégeknek tervezve.
           </p>
           <ul class="checks">
             <li>60 másodpercen belüli válasz</li>
+            <li>Üzenetre reagál, nem sablon</li>
             <li>2 rövid előszűrő kérdés</li>
             <li>Látatlan fix ár nélkül</li>
-            <li>Időpontra vagy visszahívásra terel</li>
           </ul>
         </div>
 
@@ -580,9 +580,9 @@
 
             <p class="mode-note" id="pvModeNote"></p>
             <ul class="rules">
+              <li>Nem előre megírt sablon: az üzenet tartalmára épít</li>
               <li>Látatlan fix árat nem ír ki</li>
               <li>Szakmai tanácsot nem ad</li>
-              <li>Illusztráció: a valódi tesztlevél megfogalmazása eltérhet</li>
             </ul>
           </aside>
         </div>
@@ -603,9 +603,9 @@
             <p>Kedd este fél tízkor vagy vasárnap délután: a weboldali vagy hirdetési űrlapon érkező érdeklődőt a rendszer azonnal átveszi.</p>
           </div>
           <div class="card">
-            <span class="step-num">02 · Előszűrés</span>
-            <h3>60 másodpercen belül kérdez, nem találgat</h3>
-            <p>A céged nevében válaszol, és felteszi a két, előre egyeztetett kérdést. Látatlan fix árat nem ír, szakmai tanácsot nem ad.</p>
+            <span class="step-num">02 · Szöveg- és helyzetre szabott válasz</span>
+            <h3>60 másodpercen belül reagál, nem sablonoz</h3>
+            <p>A céged nevében válaszol az érdeklődő konkrét üzenetére és kérdéseire a cégkereteid szerint, majd felteszi a két előszűrő kérdést – látatlan fix ár és szakmai tanács nélkül.</p>
           </div>
           <div class="card">
             <span class="step-num">03 · Továbbterelés</span>
@@ -643,7 +643,7 @@
               <ul class="feature-list">
                 <li>Havi kb. 250 érdeklődő kezelése</li>
                 <li>1 bemeneti csatorna: weboldali űrlap</li>
-                <li>60 másodpercen belüli, a területedhez igazított válasz</li>
+                <li>60 másodpercen belüli, az üzenetre és a területedre szabott válasz</li>
                 <li>2 előszűrő kérdés, visszahívásra vagy saját linkre terelés</li>
                 <li>Azonnali e-mailes értesítés a csapatodnak</li>
               </ul>
@@ -662,7 +662,7 @@
                 <li>Havi kb. 600 érdeklődő kezelése</li>
                 <li>Weboldali űrlap és Facebook-hirdetések űrlapjai egyszerre</li>
                 <li>Online időpontfoglalás a naptáradba</li>
-                <li>Külön szöveg minden szolgáltatásra, kezelésre</li>
+                <li>Külön szöveg és szabály minden szolgáltatásra, kezelésre</li>
                 <li>Levélküldés a saját céges domainedről, hitelesítve, 48 órás beüzemeléssel</li>
               </ul>
             </div>
@@ -853,8 +853,8 @@
         company: "Corvita Dental",
         mode: "calendar",
         message: "Szia! Implantátum beültetés és korona árakról szeretnék érdeklődni. Mikor lenne szabad időpont egy első konzultációra?",
-        intro: "Köszönjük az érdeklődést! Pontos árat látatlanban nem tudunk mondani, mert a kezelés tervezése személyes konzultáción történik. Hogy gyorsan előkészíthessük, két rövid kérdésünk lenne:",
-        q1: "Melyik kezelés érdekli most leginkább?",
+        intro: "Köszönjük az érdeklődést! Implantátum és korona esetén pontos árat látatlanban nem tudunk mondani, mert a kezelés tervezése személyes konzultáción történik. Hogy gyorsan előkészíthessük, két rövid kérdésünk lenne:",
+        q1: "Melyik kezelés érdekli most leginkább, és volt-e már korábbi fogászati egyeztetés?",
         q2: "Mikor lenne Önnek ideális egy rövid első konzultáció?"
       },
       butor: {
@@ -862,17 +862,17 @@
         company: "MűhelyBútor Stúdió",
         mode: "callback",
         message: "Szia! Egyedi méretre gyártott L-alakú konyhabútort szeretnénk beépített gépekkel. Milyen árral és határidővel érdemes számolni?",
-        intro: "Köszönjük a megkeresést! Egyedi bútornál az árat a méret és a kivitel dönti el, ezért látatlanban fix összeget nem mondunk, de gyorsan pontos ajánlatot szeretnénk adni. Két rövid kérdésünk lenne:",
-        q1: "Melyik helyiségbe készülne a bútor, és nagyjából mekkora a hely (van-e már terv vagy rajz)?",
-        q2: "Mikor hívhatjuk vissza Önt a részletek egyeztetéséhez?"
+        intro: "Köszönjük a megkeresést! Egy L-alakú, beépített gépes konyhabútornál az árat és a határidőt a pontos méretek, a választott anyagok és a gépek kialakítása határozza meg, ezért látatlanban fix árat vagy határidőt nem írunk. Hogy gyorsan tudjunk érdemi ajánlatot adni, két rövid kérdésünk lenne:",
+        q1: "Mekkora nagyjából a konyha (van-e már alaprajz vagy terv), és mely beépített gépekkel számoltok?",
+        q2: "Mikor hívhatjuk vissza Önt a részletek és a felmérés egyeztetéséhez?"
       },
       felujitas: {
         payloadIndustry: "Generálkivitelezés",
         company: "ÉpítőMester Generál Kft.",
         mode: "callback",
         message: "Üdvözlöm! Egy 65 nm-es budapesti lakás teljes belső felújítására szeretnék ajánlatot kérni. Mennyibe kerülne nagyjából és mikor tudnának kijönni felmérni?",
-        intro: "Köszönjük az érdeklődést! Felújításnál az ár a helyszíntől és a munkák körétől függ, ezért látatlanban fix összeget nem mondunk. Egy rövid felmérés után pontos ajánlatot tudunk küldeni. Két gyors kérdés:",
-        q1: "Hol van az ingatlan, és teljes vagy részleges felújításra gondol?",
+        intro: "Köszönjük az érdeklődést! Egy 65 nm-es budapesti lakás teljes belső felújításánál az ár a műszaki állapottól és a munkák körétől függ, ezért látatlanban fix összeget nem mondunk. Egy rövid felmérés után pontos ajánlatot tudunk küldeni. Két gyors kérdés:",
+        q1: "Melyik kerületben van a lakás, és milyen munkákat érintene pontosan a felújítás?",
         q2: "Mikor hívhatjuk vissza a felmérés időpontjának egyeztetéséhez?"
       },
       klima: {
@@ -880,8 +880,8 @@
         company: "BudaKlíma Kft.",
         mode: "callback",
         message: "Szia! Egy 52 nm-es panellakásba szeretnék hűtő-fűtő klímát szereléssel együtt. Mennyibe kerülne és mikor tudnátok jönni?",
-        intro: "Köszönjük az érdeklődést! A pontos ajánlathoz látnunk kell a helyszínt, ezért látatlanban fix árat nem mondunk. Két rövid kérdésünk lenne:",
-        q1: "Hány helyiségbe szeretne klímát, és nagyjából mekkora alapterületre?",
+        intro: "Köszönjük az érdeklődést! Egy 52 nm-es panellakás hűtő-fűtő klímájánál a pontos ajánlathoz látnunk kell a helyszínt és a szerelési adottságokat, ezért látatlanban fix árat nem mondunk. Két rövid kérdésünk lenne:",
+        q1: "Hány helyiségbe szeretne klímát, és milyen a lakás tájolása / szigetelése?",
         q2: "Mikor hívhatjuk vissza a helyszíni felmérés egyeztetéséhez?"
       },
       napelem: {
@@ -889,8 +889,8 @@
         company: "SolarTech Épületgépészet",
         mode: "callback",
         message: "Üdv! Családi ház fűtéskorszerűsítéséhez keresek hőszivattyús rendszert H-tarifával. Tudnának előzetes kalkulációt küldeni?",
-        intro: "Köszönjük az érdeklődést! Hőszivattyús rendszernél az ajánlat az ingatlantól és a jelenlegi fűtéstől függ, ezért előzetes fix árat nem írunk. Két rövid kérdésünk lenne:",
-        q1: "Milyen méretű az ingatlan, és most mivel fűtenek?",
+        intro: "Köszönjük az érdeklődést! Hőszivattyús fűtéskorszerűsítésnél és H-tarifánál az ajánlat az ingatlan hőigényétől és a meglévő rendszertől függ, ezért előzetes fix árat nem írunk. Két rövid kérdésünk lenne:",
+        q1: "Milyen méretű és szigetelésű a ház, és jelenleg milyen fűtés van kiépítve?",
         q2: "Mikor hívhatjuk vissza a részletek egyeztetéséhez?"
       }
     };
