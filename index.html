@@ -833,11 +833,10 @@
     // =========================================================================
     // BEÁLLÍTÁSOK
     // =========================================================================
-    // 1. IDE ILLESZD BE A MAKE.COM WEBHOOK URL-EDET (a régi index.html-ből):
-    const MAKE_WEBHOOK_URL = "";
+    const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/v2lwxpiaec6gbh91oni4v66q5qcttixi";
 
-    // 2. Ha lesz végleges foglalási link (pl. Cal.com), ide írd be.
-    //    Üresen hagyva az "Egyeztetés kérése" gombok e-mailt nyitnak.
+    // Ha lesz végleges foglalási link (pl. Cal.com), ide írd be.
+    // Üresen hagyva az "Egyeztetés kérése" gombok e-mailt nyitnak.
     const BOOKING_URL = "";
 
     const CONTACT_EMAIL = "barnakolos01@gmail.com";
@@ -941,7 +940,6 @@
     const messageInput = $("leadMessage");
     const honeypot = $("website");
     const submitBtn = $("submitBtn");
-    const submitNote = $("submitNote");
     const formStatus = $("formStatus");
     const resendBtn = $("resendBtn");
     const anotherBtn = $("anotherBtn");
@@ -1038,7 +1036,7 @@
         industry: def.payloadIndustry,
         mode: def.mode === "calendar" ? "Naptáras mód" : "Visszahívós mód",
         leadName: nameInput.value.trim() || "Érdeklődő",
-        leadPhone: "", // a demóban már nem kérünk telefonszámot; a mező a Make-séma miatt marad
+        leadPhone: "",
         leadEmail: emailInput.value.trim(),
         leadMessage: messageInput.value.trim() || def.message,
         source: "vektorrendszer.hu_demo"
@@ -1047,7 +1045,6 @@
 
     async function postToMake(payload) {
       if (!MAKE_WEBHOOK_URL) {
-        console.error("A MAKE_WEBHOOK_URL nincs beállítva az index.html-ben.");
         const err = new Error("not-configured");
         err.code = "not-configured";
         throw err;
@@ -1080,7 +1077,6 @@
       cooldownEnd = Date.now() + COOLDOWN_SECONDS * 1000;
       $("countBar").style.transition = "none";
       $("countBar").style.width = "0%";
-      // újra engedélyezzük az animációt a következő képkockán
       requestAnimationFrame(() => { $("countBar").style.transition = ""; });
       tick();
       if (ticker) clearInterval(ticker);
@@ -1130,7 +1126,6 @@
 
       const payload = buildPayload();
 
-      // Honeypot: ha egy bot kitöltötte, látszólag sikeres, de nem megy ki semmi.
       if (honeypot.value) {
         lastPayload = payload;
         startCooldown();
@@ -1231,9 +1226,11 @@
       let payback;
       if (net <= 0) {
         payback = "ezekkel a számokkal nem térül meg";
+      } else if (net >= plan.setup) {
+        payback = "akár az első hónapban";
       } else {
         const months = plan.setup / net;
-        payback = months <= 1 ? "az első hónapban" : "kb. " + Math.ceil(months) + " hónap alatt";
+        payback = "kb. " + Math.ceil(months) + " hónap alatt";
       }
       $("roiPayback").textContent = payback;
       $("roiYear").textContent = fmtSigned(year);
