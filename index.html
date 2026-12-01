@@ -3,1009 +3,758 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vektor – Automatikus előszűrés és 60 másodperces válasz rendszer</title>
-  <meta name="description" content="60 másodpercen belüli személyre szabott válasz minden weboldalas és hirdetéses érdeklődőnek. Látatlan árígéret nélkül, időpontfoglalásra terelve." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Vektor – 60 másodpercen belüli válasz minden érdeklődőnek</title>
+  <meta name="description" content="A Vektor 60 másodpercen belül válaszol a weboldalról és a Facebook-hirdetésekből érkező megkeresésekre: két előszűrő kérdés, látatlan fix ár nélkül, időpontfoglalásra vagy visszahívásra terelve. Próbáld ki élőben." />
+  <meta name="theme-color" content="#F7F4EE" />
   <style>
     :root {
-      --bg: #FAFAFA;
-      --surface: #FFFFFF;
-      --surface-subtle: #F4F4F5;
-      --border: #E4E4E7;
-      --border-strong: #D4D4D8;
-      --text: #18181B;
-      --text-secondary: #52525B;
-      --text-muted: #71717A;
-      --accent: #0F766E;
-      --accent-hover: #115E59;
-      --accent-soft: #F0FDFA;
-      --accent-border: #99F6E4;
-      --radius: 10px;
-      --max-w: 1040px;
+      --bg: #F7F4EE;
+      --surface: #FFFEFB;
+      --surface-soft: #F1ECE2;
+      --border: #E4DDCF;
+      --border-strong: #CFC6B4;
+      --text: #1E2926;
+      --text-2: #46524F;
+      --text-3: #5E6A67;
+      --accent: #0E5A55;
+      --accent-hover: #0A4642;
+      --accent-soft: #E4F0ED;
+      --accent-border: #B4D4CE;
+      --danger: #9B2C2C;
+      --danger-soft: #FBEEEB;
+      --danger-border: #EBC4BD;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --max-w: 1080px;
+      --shadow: 0 1px 2px rgba(30, 41, 38, 0.05), 0 10px 30px rgba(30, 41, 38, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
 
     html {
       scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       color: var(--text);
-      background-color: var(--bg);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      line-height: 1.6;
-      font-size: 16px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(250, 250, 250, 0.9);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.15s;
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    .nav-cta {
-      padding: 8px 16px;
-      background: var(--text);
-      color: #fff !important;
-      border-radius: 7px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .nav-cta:hover {
-      background: #27272A;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 84px 0 64px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.01em;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(32px, 4.2vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: var(--text);
-    }
-
-    .hero p.lead {
-      font-size: 17px;
-      color: var(--text-secondary);
-      margin-bottom: 32px;
-      max-width: 540px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-subtle);
-    }
-
-    /* Hero Preview Card */
-    .preview-card {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
-    .preview-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text-muted);
+    body { font-size: 16px; line-height: 1.6; }
+
+    a { color: inherit; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid rgba(14, 90, 85, 0.35); outline-offset: 2px; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
     }
 
-    .preview-badge {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .preview-body {
-      font-size: 14px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .preview-body strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .preview-rules {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Sections */
-    section {
-      padding: 80px 0;
-    }
-
-    .section-head {
-      max-width: 620px;
-      margin-bottom: 44px;
-    }
-
-    .section-head h2 {
-      font-size: 28px;
-      letter-spacing: -0.025em;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--text-secondary);
-      font-size: 16px;
-    }
-
-    /* How it works */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-
-    .step-num {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Live Demo Section */
-    .demo-section {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
+    .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-size: 15px; font-weight: 700;
+    }
+    nav { display: flex; align-items: center; gap: 26px; }
+    .nav-link { text-decoration: none; color: var(--text-2); font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-link:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 16px; background: var(--text); color: #fff; text-decoration: none;
+      border-radius: 8px; font-size: 14px; font-weight: 600; white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: #2E3C38; }
 
-    .demo-wrapper {
-      max-width: 680px;
-      margin: 0 auto;
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: var(--radius-sm);
+      font-size: 15px; font-weight: 600; text-decoration: none; line-height: 1.3;
+      cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn-ghost { background: transparent; color: var(--accent); padding-left: 10px; padding-right: 10px; }
+    .btn-ghost:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 64px 0 72px; border-bottom: 1px solid var(--border); scroll-margin-top: 64px; }
+    .hero-head { max-width: 760px; margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.02em; margin-bottom: 14px;
+    }
+    h1, h2.section-title {
+      font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--text);
+    }
+    h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.16; margin-bottom: 18px; }
+    .lead { font-size: 18px; color: var(--text-2); max-width: 640px; margin-bottom: 22px; }
+    .checks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .checks li { font-size: 14.5px; font-weight: 500; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+    .checks li::before {
+      content: "✓"; display: inline-grid; place-items: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700;
     }
 
+    .demo-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
+    }
+
+    /* ---------- Demo form card ---------- */
     .demo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 36px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 30px; box-shadow: var(--shadow);
+    }
+    .card-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .card-sub { font-size: 14.5px; color: var(--text-2); margin-bottom: 24px; }
+
+    .field { margin-bottom: 20px; border: 0; min-width: 0; }
+    .field-label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+    .label-note { font-weight: 400; color: var(--text-3); }
+    .step-dot {
+      display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; margin-right: 8px;
     }
 
-    .form-group {
-      margin-bottom: 22px;
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .required {
-      color: var(--accent);
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    textarea {
-      width: 100%;
-      padding: 11px 14px;
-      font-family: inherit;
-      font-size: 15px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
+    input[type="text"], input[type="email"], textarea {
+      width: 100%; padding: 11px 14px; font-family: inherit; font-size: 15px; color: var(--text);
+      background: #fff; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+    input::placeholder, textarea::placeholder { color: #8A938F; }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 90, 85, 0.12);
     }
+    input[aria-invalid="true"] { border-color: var(--danger); }
+    textarea { resize: vertical; min-height: 92px; }
+    .field-error { margin-top: 6px; font-size: 13px; color: var(--danger); font-weight: 500; min-height: 0; }
+    .field-error:empty { display: none; }
 
-    textarea {
-      resize: vertical;
-      min-height: 92px;
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pills-sub { width: 100%; font-size: 12.5px; color: var(--text-3); margin-top: 4px; }
+    .pill { position: relative; display: inline-flex; }
+    .pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .pill span {
+      display: inline-flex; align-items: center; padding: 8px 14px;
+      font-size: 14px; font-weight: 500; line-height: 1.3;
+      border: 1px solid var(--border-strong); border-radius: 99px;
+      background: #fff; color: var(--text-2); transition: all 0.15s;
     }
+    .pill:hover span { border-color: var(--text-3); color: var(--text); }
+    .pill input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .pill input:focus-visible + span { outline: 3px solid rgba(14, 90, 85, 0.35); outline-offset: 2px; }
 
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+    details.sample-lead {
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface-soft); margin-bottom: 20px;
     }
-
-    .pill {
-      padding: 7px 14px;
-      font-size: 13.5px;
-      font-weight: 500;
-      border-radius: 99px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.15s;
+    details.sample-lead summary {
+      list-style: none; cursor: pointer; padding: 11px 14px;
+      font-size: 14px; font-weight: 600; color: var(--text-2);
+      display: flex; align-items: center; gap: 8px;
     }
-
-    .pill:hover {
-      border-color: var(--text-muted);
-      color: var(--text);
+    details.sample-lead summary::-webkit-details-marker { display: none; }
+    details.sample-lead summary::before {
+      content: "›"; display: inline-block; font-size: 18px; line-height: 1; color: var(--text-3);
+      transition: transform 0.15s;
     }
+    details.sample-lead[open] summary::before { transform: rotate(90deg); }
+    details.sample-lead summary span { font-weight: 400; color: var(--text-3); }
+    .sample-body { padding: 4px 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .sample-body p { font-size: 13.5px; color: var(--text-3); }
+    .sample-body label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
 
-    .pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .submit-note { margin-top: 10px; font-size: 13.5px; color: var(--text-2); text-align: center; }
+    .legal-line { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--text-3); }
+    .link-btn {
+      background: none; border: 0; padding: 0; font: inherit; color: var(--text-2);
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
     }
+    .link-btn:hover { color: var(--text); }
 
-    /* Segmented mode toggle */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .status { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .status.error { display: block; background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); }
+    .status.ok { display: block; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-hover); }
+
+    /* ---------- Confirmation panel ---------- */
+    .confirm { text-align: left; }
+    .confirm-icon {
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); font-size: 20px; font-weight: 700; margin-bottom: 14px;
     }
-
-    .mode-btn {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      cursor: pointer;
-      transition: all 0.15s;
+    .confirm h3 { font-size: 22px; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .confirm h3:focus { outline: none; }
+    .confirm-line { font-size: 15px; color: var(--text-2); margin-bottom: 18px; word-break: break-word; }
+    .confirm-line strong { color: var(--text); }
+    .bar { height: 6px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; margin-bottom: 8px; }
+    .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+    .count-text { font-size: 14px; color: var(--text-2); margin-bottom: 18px; }
+    .confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .confirm-cta {
+      margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
     }
+    .confirm-cta p { font-size: 14.5px; color: var(--text-2); max-width: 300px; }
+    .confirm-cta strong { color: var(--text); }
 
-    .mode-btn strong {
-      display: block;
-      font-size: 14px;
-      color: var(--text);
-      margin-bottom: 2px;
+    /* ---------- Live preview ---------- */
+    .preview { position: sticky; top: 84px; }
+    .preview-label {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 12px;
     }
-
-    .mode-btn span {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text-muted);
+    .chip {
+      display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); white-space: nowrap;
     }
-
-    .mode-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+    .incoming {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px 12px 12px 4px;
+      padding: 12px 16px; max-width: 92%;
     }
-
-    .mode-btn.active strong {
-      color: var(--accent);
+    .incoming-meta { font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
+    .incoming-meta strong { color: var(--text-2); }
+    .incoming p.msg { font-size: 14px; color: var(--text); word-break: break-word; }
+    .flow {
+      display: flex; align-items: center; gap: 8px; margin: 10px 0 10px 16px;
+      font-size: 12.5px; font-weight: 600; color: var(--accent);
     }
-
-    .mode-hint {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
+    .flow::before { content: "↓"; font-size: 16px; }
+    .mail {
+      background: #fff; border: 1px solid var(--border-strong); border-radius: 12px;
+      overflow: hidden; box-shadow: var(--shadow);
     }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .mail-head {
+      background: var(--surface-soft); border-bottom: 1px solid var(--border);
+      padding: 12px 18px; font-size: 12.5px; color: var(--text-3); display: grid; gap: 2px;
     }
-
-    .field-hint {
-      margin-top: 6px;
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
+    .mail-head strong { color: var(--text); font-weight: 600; }
+    .mail-body { padding: 18px 20px 20px; font-size: 14.5px; color: var(--text-2); display: flex; flex-direction: column; gap: 12px; }
+    .mail-body strong.greet { color: var(--text); }
+    .mail-q { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--text); }
+    .fake-btn {
+      display: inline-block; padding: 10px 18px; background: var(--accent); color: #fff;
+      border-radius: 8px; font-size: 14px; font-weight: 600;
     }
-
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      font-size: 15px;
-      margin-top: 6px;
+    .mail-small { display: block; margin-top: 8px; font-size: 12px; color: var(--text-3); }
+    .slot-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .slot-chips span {
+      padding: 6px 12px; font-size: 13px; border: 1px solid var(--accent-border);
+      border-radius: 99px; background: var(--accent-soft); color: var(--accent-hover); font-weight: 500;
     }
-
-    .status-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      display: none;
+    .mail-sign { font-size: 14px; }
+    .mode-note {
+      margin-top: 14px; padding: 12px 14px; font-size: 13.5px; color: var(--text-2);
+      background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-sm);
     }
+    .rules { list-style: none; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--text-3); }
+    .rules li::before { content: "• "; }
 
-    .status-box.success {
-      display: block;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent-hover);
+    /* ---------- Sections ---------- */
+    section.block { padding: 84px 0; scroll-margin-top: 64px; }
+    .section-head { max-width: 640px; margin-bottom: 40px; }
+    h2.section-title { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; margin-bottom: 10px; }
+    .section-head p { font-size: 16.5px; color: var(--text-2); }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+    .step-num { display: block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.02em; }
+    .card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; line-height: 1.3; }
+    .card p { font-size: 14.5px; color: var(--text-2); }
+
+    .alt-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* Guarantee strip */
+    .guarantee-strip {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px 24px; margin-bottom: 24px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius);
     }
-
-    .status-box.error {
-      display: block;
-      background: #FEF2F2;
-      border: 1px solid #FECACA;
-      color: #991B1B;
+    .guarantee-strip .g-icon {
+      flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 16px;
     }
+    .guarantee-strip p { font-size: 15.5px; color: var(--text); }
+    .guarantee-strip p a { color: var(--accent-hover); font-weight: 600; text-underline-offset: 3px; }
 
-    /* ROI Calculator */
-    .roi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .slider-block {
-      margin-bottom: 24px;
-    }
-
-    .slider-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .slider-val {
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .roi-result {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-    }
-
-    .roi-number {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      margin: 6px 0 12px;
-    }
-
-    .roi-sub {
-      font-size: 14px;
-      color: var(--text-secondary);
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Pricing */
-    .pricing-section {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .price-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border: 1px solid var(--border); border-radius: 14px; padding: 30px;
+      background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
     }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .plan-tag { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px; }
+    .price-card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+    .price-for { font-size: 13.5px; color: var(--text-3); margin-top: 2px; }
+    .price-main { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 14px 0 2px; font-variant-numeric: tabular-nums; }
+    .price-main span { font-size: 15px; font-weight: 400; color: var(--text-3); }
+    .price-setup { font-size: 14.5px; color: var(--text-2); padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: var(--text-2); }
+    .feature-list li { display: flex; gap: 10px; }
+    .feature-list li::before { content: "✓"; color: var(--accent); font-weight: 700; flex: none; }
+    .price-note { margin-top: 14px; font-size: 13px; color: var(--text-3); }
 
-    .price-card.featured {
-      background: var(--surface);
-      border-color: var(--accent);
+    /* ROI */
+    .roi { margin-top: 56px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
+    .roi-head { margin-bottom: 24px; max-width: 640px; }
+    .roi-head .tag {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-2); background: var(--surface-soft); border: 1px solid var(--border); padding: 3px 10px; border-radius: 99px; margin-bottom: 10px;
     }
+    .roi-head h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .roi-head p { font-size: 14.5px; color: var(--text-2); }
+    .roi-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: start; }
+    .seg-group { display: inline-flex; padding: 3px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 22px; }
+    .seg { position: relative; }
+    .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .seg span { display: block; padding: 7px 18px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+    .seg input:checked + span { background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgba(30, 41, 38, 0.12); }
+    .seg input:focus-visible + span { outline: 3px solid rgba(14, 90, 85, 0.35); }
+    .slider-block { margin-bottom: 22px; }
+    .slider-header { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .slider-val { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .roi-result { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .roi-label { font-size: 13px; font-weight: 600; color: var(--text-3); }
+    .roi-number { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; margin: 4px 0 14px; font-variant-numeric: tabular-nums; }
+    .roi-rows { margin: 0; border-top: 1px solid var(--border); }
+    .roi-rows div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .roi-rows dt { color: var(--text-2); }
+    .roi-rows dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .roi-foot { margin-top: 14px; font-size: 12.5px; color: var(--text-3); }
 
-    .plan-tag {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 8px;
-      display: block;
-    }
+    /* Guarantee details */
+    .g-details { margin-top: 56px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: start; scroll-margin-top: 84px; }
+    .g-details h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 8px; }
+    .g-details > div:first-child p { font-size: 15px; color: var(--text-2); }
+    .g-list { list-style: none; display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .g-list li { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 14.5px; color: var(--text-2); }
+    .g-list li:last-child { border-bottom: 0; }
+    .g-list strong { display: block; color: var(--text); margin-bottom: 2px; }
 
-    .price-main {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 8px 0 4px;
-      font-variant-numeric: tabular-nums;
+    /* Final CTA */
+    .cta-box {
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center;
+      background: var(--accent); color: #fff; border-radius: 16px; padding: 44px;
     }
-
-    .price-main span {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .price-setup {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .feature-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 28px;
-      font-size: 14.5px;
-      color: var(--text-secondary);
-    }
-
-    .feature-list li::before {
-      content: "✓";
-      color: var(--accent);
-      font-weight: 700;
-      margin-right: 10px;
-    }
-
-    .guarantee-note {
-      margin-top: 24px;
-      padding: 18px 24px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .guarantee-note strong {
-      color: var(--text);
-    }
+    .cta-box h2 { font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; margin-bottom: 12px; }
+    .cta-box p { font-size: 15.5px; color: #D5E8E4; max-width: 560px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+    .btn-light { background: #fff; color: var(--accent-hover); }
+    .btn-light:hover { background: #F0F5F3; }
+    .cta-actions small { font-size: 13px; color: #D5E8E4; text-align: center; }
 
     /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .footer-links button {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .footer-links button:hover {
-      color: var(--text);
-    }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; font-size: 13.5px; color: var(--text-3); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links .link-btn, .footer-links a { font-size: 13.5px; color: var(--text-2); }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 24, 27, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(30, 41, 38, 0.5);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 640px;
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 640px; max-height: 85vh; display: flex; flex-direction: column;
     }
+    .modal-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-size: 18px; font-weight: 700; }
+    .modal-close { background: none; border: 0; font-size: 26px; color: var(--text-3); cursor: pointer; line-height: 1; padding: 0 4px; }
+    .modal-body { padding: 22px 24px; overflow-y: auto; font-size: 14px; color: var(--text-2); display: flex; flex-direction: column; gap: 14px; }
+    .modal-body strong { color: var(--text); }
+    .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .modal-footer { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
 
-    .modal-header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .demo-grid, .steps-grid, .pricing-grid, .roi-grid, .g-details, .cta-box { grid-template-columns: 1fr; }
+      .preview { position: static; }
+      .nav-link { display: none; }
+      .hero { padding: 40px 0 52px; }
+      section.block { padding: 60px 0; }
+      .cta-box { padding: 30px 24px; }
+      .roi { padding: 24px 20px; }
     }
-
-    .modal-header h3 {
-      font-size: 18px;
-      font-weight: 700;
+    @media (max-width: 520px) {
+      .container { padding: 0 18px; }
+      .demo-card { padding: 22px 18px; }
+      .nav-inner { height: 58px; }
+      .lead { font-size: 16.5px; }
     }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 22px;
-      color: var(--text-muted);
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .modal-body {
-      padding: 24px;
-      overflow-y: auto;
-      font-size: 14px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-body strong {
-      color: var(--text);
-    }
-
-    .modal-body ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .modal-footer {
-      padding: 16px 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid,
-      .steps-grid,
-      .roi-grid,
-      .pricing-grid,
-      .two-col,
-      .mode-grid {
-        grid-template-columns: 1fr;
-      }
-
-      nav a:not(.nav-cta) {
-        display: none;
-      }
-
-      .hero {
-        padding: 48px 0;
-      }
-
-      .demo-card {
-        padding: 24px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <header>
+  <header class="site-header">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark">V</span>
+      <a href="#" class="brand" aria-label="Vektor – kezdőlap">
+        <span class="brand-mark" aria-hidden="true">V</span>
         <span>Vektor</span>
       </a>
-      <nav>
-        <a href="#hogyan-mukodik">Hogyan működik</a>
-        <a href="#elo-demo">Élő demó</a>
-        <a href="#megterules">Megtérülés</a>
-        <a href="#arazas">Árazás</a>
-        <a href="#elo-demo" class="nav-cta">Kipróbálom élőben</a>
+      <nav aria-label="Fő navigáció">
+        <a href="#demo" class="nav-link">Élő demó</a>
+        <a href="#hogyan" class="nav-link">Hogyan működik</a>
+        <a href="#arak" class="nav-link">Árak</a>
+        <a href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Vektor" class="nav-cta" data-book>Egyeztetés kérése</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Előszűrés és azonnali válasz hirdető vállalkozásoknak</span>
-          <h1>Ne veszíts el több érdeklődőt este és hétvégén.</h1>
+    <!-- ========== HERO + ÉLŐ DEMÓ ========== -->
+    <section class="hero" id="demo">
+      <div class="container">
+        <div class="hero-head">
+          <span class="eyebrow">Fogászatoknak · asztalosoknak · felújítóknak</span>
+          <h1>Minden érdeklődő 60 másodpercen belül választ kap – este és hétvégén is.</h1>
           <p class="lead">
-            Amikor a weboldaladról vagy Facebook-hirdetésedből beérkezik egy megkeresés, a Vektor 60 másodpercen belül személyre szabott választ küld a céged nevében — bekéri a 2 legfontosabb előzetes infót, és időpontra vagy visszahívásra terel.
+            A Vektor a céged nevében válaszol a weboldalról vagy Facebook-hirdetésből érkező megkeresésekre, mielőtt az érdeklődő kihűlne. Te már csak az előszűrt, időpontra vagy visszahívásra kész érdeklődőt látod. Hirdető cégeknek tervezve.
           </p>
-          <div class="hero-actions">
-            <a href="#elo-demo" class="btn btn-primary">Teszteld a saját cégneveddel</a>
-            <a href="#hogyan-mukodik" class="btn btn-secondary">Hogyan működik?</a>
-          </div>
+          <ul class="checks">
+            <li>60 másodpercen belüli válasz</li>
+            <li>2 rövid előszűrő kérdés</li>
+            <li>Látatlan fix ár nélkül</li>
+            <li>Időpontra vagy visszahívásra terel</li>
+          </ul>
         </div>
 
-        <div class="preview-card" aria-label="Minta válaszlevél előnézet">
-          <div class="preview-meta">
-            <span>Feladó: <strong>Az Ön Cége / Rendelője</strong></span>
-            <span class="preview-badge">~45 mp múlva</span>
+        <div class="demo-grid">
+          <!-- Űrlap -->
+          <div class="demo-card" id="formCard">
+            <div id="formView">
+              <h2 class="card-title">Próbáld ki a saját cégeddel</h2>
+              <p class="card-sub">Három lépés, kb. 10 másodperc. A tesztlevél a saját postafiókodba érkezik, pont úgy, ahogy egy érdeklődőd látná.</p>
+
+              <form id="demoForm" novalidate>
+                <div class="field">
+                  <label class="field-label" for="companyName"><span class="step-dot">1</span>Cégneved <span class="label-note">– ez lesz a levél feladója</span></label>
+                  <input type="text" id="companyName" name="companyName" value="Corvita Dental" maxlength="80" autocomplete="organization" aria-describedby="companyError" />
+                  <p class="field-error" id="companyError" role="alert"></p>
+                </div>
+
+                <fieldset class="field">
+                  <legend class="field-label"><span class="step-dot">2</span>Mivel foglalkozol? <span class="label-note">– az előnézet azonnal átáll</span></legend>
+                  <div class="pills" id="industryPills">
+                    <label class="pill"><input type="radio" name="industry" value="fogaszat" checked /><span>Magánfogászat</span></label>
+                    <label class="pill"><input type="radio" name="industry" value="butor" /><span>Egyedi bútor</span></label>
+                    <label class="pill"><input type="radio" name="industry" value="felujitas" /><span>Lakásfelújítás</span></label>
+                    <span class="pills-sub">További területek</span>
+                    <label class="pill"><input type="radio" name="industry" value="klima" /><span>Klímatechnika</span></label>
+                    <label class="pill"><input type="radio" name="industry" value="napelem" /><span>Napelem &amp; hőszivattyú</span></label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label class="field-label" for="leadEmail"><span class="step-dot">3</span>Saját e-mail-címed <span class="label-note">– ide küldjük a tesztlevelet</span></label>
+                  <input type="email" id="leadEmail" name="leadEmail" placeholder="nev@ceged.hu" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="emailError" />
+                  <p class="field-error" id="emailError" role="alert"></p>
+                </div>
+
+                <details class="sample-lead">
+                  <summary>Minta érdeklődő szerkesztése <span>(nem kötelező)</span></summary>
+                  <div class="sample-body">
+                    <p>A kitalált érdeklődő ezt az üzenetet küldi a cégednek. Átírhatod, a jobb oldali előnézet azonnal követi.</p>
+                    <div>
+                      <label for="leadName">Érdeklődő neve</label>
+                      <input type="text" id="leadName" name="leadName" value="Kovács Péter" maxlength="60" autocomplete="off" />
+                    </div>
+                    <div>
+                      <label for="leadMessage">Érdeklődő üzenete</label>
+                      <textarea id="leadMessage" name="leadMessage" maxlength="600"></textarea>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="hp" aria-hidden="true">
+                  <label>Ezt a mezőt hagyd üresen <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Tesztlevél küldése nekem</button>
+                <p class="submit-note" id="submitNote">A tesztlevél 60 másodpercen belül megérkezik. Marketinglistára nem kerülsz.</p>
+                <div id="formStatus" class="status" role="alert"></div>
+
+                <p class="legal-line">
+                  Az adatok kezeléséről az <button type="button" class="link-btn" data-modal="privacyModal">Adatkezelési tájékoztatóban</button> olvashatsz.
+                  Kérlek, ne írj be egészségügyi adatot (tünetet, diagnózist) – a demóhoz nincs rá szükség.
+                </p>
+              </form>
+            </div>
+
+            <!-- Megerősítő panel -->
+            <div id="confirmView" class="confirm" hidden>
+              <div class="confirm-icon" aria-hidden="true">✓</div>
+              <h3 id="confirmTitle" tabindex="-1">Úton van a tesztlevél</h3>
+              <p class="confirm-line">
+                Elküldtük ide: <strong id="confirmTo"></strong><br />
+                Feladó: <strong id="confirmFrom"></strong>
+              </p>
+              <div class="bar" aria-hidden="true"><span id="countBar"></span></div>
+              <p class="count-text" id="countText"></p>
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-secondary" id="resendBtn" disabled>Nem jött meg? Küldjük újra</button>
+                <button type="button" class="btn btn-ghost" id="anotherBtn">Másik területet is kipróbálok</button>
+              </div>
+              <div id="confirmStatus" class="status" role="status"></div>
+              <div class="confirm-cta">
+                <p><strong>Tetszik, amit látsz?</strong> Nézzük meg közösen, nálad hol vész el most érdeklődő.</p>
+                <a class="btn btn-primary" href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Vektor" data-book>Egyeztetés kérése</a>
+              </div>
+            </div>
           </div>
-          <div class="preview-body">
-            <p><strong>Kedves Péter!</strong></p>
-            <p>Köszönjük az érdeklődést — örömmel segítünk az előzetes egyeztetésben. Pontos végösszeget látatlanban felelősséggel még nem írunk, viszont hogy gyorsan előkészíthessük a konzultációt, két rövid kérdésünk lenne:</p>
-            <p>1. Melyik kezelés / munka érdekli leginkább?<br>2. Mikor lenne ideális egy rövid első egyeztetés vagy visszahívás?</p>
-            <p><strong>Időpontot itt tud közvetlenül foglalni →</strong></p>
-          </div>
-          <div class="preview-rules">
-            <span>• Látatlan fix árat soha nem ír ki</span>
-            <span>• Orvosi / műszaki tanácsot nem ad</span>
-          </div>
+
+          <!-- Élő levélelőnézet -->
+          <aside class="preview" aria-label="Élő levélelőnézet">
+            <div class="preview-label">
+              <span>Így zajlik – élő előnézet</span>
+              <span class="chip" id="pvModeChip"></span>
+            </div>
+
+            <div class="incoming">
+              <div class="incoming-meta">Beérkező megkeresés · <strong id="pvLeadName"></strong></div>
+              <p class="msg" id="pvIncoming"></p>
+            </div>
+
+            <div class="flow">60 másodpercen belül a céged nevében megy ki:</div>
+
+            <div class="mail">
+              <div class="mail-head">
+                <div>Feladó: <strong id="pvFrom"></strong></div>
+                <div>Címzett: <span id="pvTo"></span></div>
+                <div>Tárgy: Köszönjük az érdeklődést!</div>
+              </div>
+              <div class="mail-body">
+                <p><strong class="greet" id="pvGreeting"></strong></p>
+                <p id="pvIntro"></p>
+                <ol class="mail-q">
+                  <li id="pvQ1"></li>
+                  <li id="pvQ2"></li>
+                </ol>
+                <div id="pvCalendar">
+                  <span class="fake-btn">Időpontot foglalok →</span>
+                  <span class="mail-small">A demóban ez minta-link; élesben a saját naptáradra mutat.</span>
+                </div>
+                <div id="pvCallback" hidden>
+                  <strong style="color: var(--text);">Mikor hívhatjuk vissza?</strong>
+                  <div class="slot-chips">
+                    <span>Hétköznap délelőtt</span>
+                    <span>Hétköznap délután</span>
+                    <span>Hétköznap este</span>
+                    <span>Hétvégén</span>
+                  </div>
+                </div>
+                <p class="mail-sign">Üdvözlettel,<br /><span id="pvSign"></span></p>
+              </div>
+            </div>
+
+            <p class="mode-note" id="pvModeNote"></p>
+            <ul class="rules">
+              <li>Látatlan fix árat nem ír ki</li>
+              <li>Szakmai tanácsot nem ad</li>
+              <li>Illusztráció: a valódi tesztlevél megfogalmazása eltérhet</li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section id="hogyan-mukodik">
+    <!-- ========== HOGYAN MŰKÖDIK ========== -->
+    <section class="block" id="hogyan">
       <div class="container">
         <div class="section-head">
-          <h2>Három lépés, nulla plusz adminisztráció</h2>
-          <p>A meglévő weboldaladhoz vagy hirdetési űrlapodhoz kapcsolódik — nem kell új rendszert megtanulnia a csapatnak.</p>
+          <h2 class="section-title">Három lépés, plusz adminisztráció nélkül</h2>
+          <p>A meglévő weboldaladhoz vagy hirdetési űrlapodhoz kapcsolódik, a csapatodnak nem kell új rendszert megtanulnia.</p>
         </div>
         <div class="steps-grid">
           <div class="card">
-            <span class="step-num">01 / Beérkezés</span>
-            <h3>Elkapja a megkeresést 0–24-ben</h3>
-            <p>Legyen szó kedd este 21:30-ról vagy vasárnap délutánról, a rendszer azonnal átveszi a weboldalas vagy Meta űrlapos érdeklődőt.</p>
+            <span class="step-num">01 · Beérkezés</span>
+            <h3>Elkapja a megkeresést, éjjel-nappal</h3>
+            <p>Kedd este fél tízkor vagy vasárnap délután: a weboldali vagy hirdetési űrlapon érkező érdeklődőt a rendszer azonnal átveszi.</p>
           </div>
           <div class="card">
-            <span class="step-num">02 / Előszűrés</span>
-            <h3>60 mp-en belül kérdez, nem találgat</h3>
-            <p>A céged stílusában válaszol, felteszi a két előre jóváhagyott kérdésedet, miközben szigorúan kerüli a látatlan árígéreteket és szakmai diagnózist.</p>
+            <span class="step-num">02 · Előszűrés</span>
+            <h3>60 másodpercen belül kérdez, nem találgat</h3>
+            <p>A céged nevében válaszol, és felteszi a két, előre egyeztetett kérdést. Látatlan fix árat nem ír, szakmai tanácsot nem ad.</p>
           </div>
           <div class="card">
-            <span class="step-num">03 / Foglalás</span>
+            <span class="step-num">03 · Továbbterelés</span>
             <h3>Időpontra vagy visszahívásra terel</h3>
-            <p>Az érdeklődő azonnal foglal a naptáradba, vagy megadja a visszahívási sávját — a csapatod pedig tiszta, előszűrt értesítőt kap.</p>
+            <p>Rendelőknél az érdeklődő időpontot foglal, kivitelezőknél megadja, mikor hívhatod vissza. Te rendezett, előszűrt értesítőt kapsz.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LIVE DEMO -->
-    <section id="elo-demo" class="demo-section">
-      <div class="container demo-wrapper">
-        <div class="section-head" style="text-align: center; margin-left: auto; margin-right: auto;">
-          <h2>Próbáld ki 10 másodperc alatt</h2>
-          <p>Írd be a cégneved és a saját e-mail-címed — egy percen belül a saját postafiókodban látod, milyen levelet kapna tőletek egy érdeklődő.</p>
-        </div>
-
-        <form id="vektorDemoForm" class="demo-card">
-          <div class="form-group">
-            <label class="field-label" for="companyName">Cégnév</label>
-            <input type="text" id="companyName" name="companyName" value="Corvita Dental" required />
-          </div>
-
-          <div class="form-group">
-            <label class="field-label" for="industryInput">Iparág / Tevékenység</label>
-            <div class="pills" id="industryPills">
-              <button type="button" class="pill active" data-industry="Magánfogászat" data-company="Corvita Dental" data-mode="calendar" data-msg="Szia! Implantátum beültetés és korona árakról szeretnék érdeklődni. Mikor lenne szabad időpont egy első konzultációra?">Magánfogászat</button>
-              <button type="button" class="pill" data-industry="Generálkivitelezés" data-company="ÉpítőMester Generál Kft." data-mode="callback" data-msg="Üdvözlöm! Egy 65 nm-es budapesti lakás teljes belső felújítására szeretnék ajánlatot kérni. Mennyibe kerülne nagyjából és mikor tudnának kijönni felmérni?">Generálkivitelezés</button>
-              <button type="button" class="pill" data-industry="Egyedi bútor" data-company="MűhelyBútor Stúdió" data-mode="callback" data-msg="Szia! Egyedi méretre gyártott L-alakú konyhabútort szeretnénk beépített gépekkel. Milyen árral és határidővel érdemes számolni?">Egyedi bútor</button>
-              <button type="button" class="pill" data-industry="Klímatechnika" data-company="BudaKlíma Kft." data-mode="callback" data-msg="Szia! Egy 52 nm-es panellakásba szeretnék hűtő-fűtő klímát szereléssel együtt. Mennyibe kerülne és mikor tudnátok jönni?">Klímatechnika</button>
-              <button type="button" class="pill" data-industry="Napelem & Hőszivattyú" data-company="SolarTech Épületgépészet" data-mode="callback" data-msg="Üdv! Családi ház fűtéskorszerűsítéséhez keresek hőszivattyús rendszert H-tarifával. Tudnának előzetes kalkulációt küldeni?">Napelem &amp; Hőszivattyú</button>
-            </div>
-            <input type="text" id="industryInput" name="industry" value="Magánfogászat" required />
-          </div>
-
-          <div class="form-group">
-            <label class="field-label">Működési mód</label>
-            <div class="mode-grid">
-              <button type="button" class="mode-btn" id="modeCallback" data-mode="callback">
-                <strong>Visszahívós mód</strong>
-                <span>terepi szakiknak, kivitelezőknek</span>
-              </button>
-              <button type="button" class="mode-btn active" id="modeCalendar" data-mode="calendar">
-                <strong>Naptáras mód</strong>
-                <span>rendelőknek, irodáknak</span>
-              </button>
-            </div>
-            <p class="mode-hint" id="modeHint">Naptárlinkes mód: a rendszer bekéri a 2 előszűrő infót, és közvetlenül időpontfoglalásra tereli az érdeklődőt.</p>
-          </div>
-
-          <div class="two-col form-group">
-            <div>
-              <label class="field-label" for="leadName">Érdeklődő neve</label>
-              <input type="text" id="leadName" name="leadName" value="Kovács Péter" required />
-            </div>
-            <div>
-              <label class="field-label" for="leadPhone">Érdeklődő telefonszáma</label>
-              <input type="tel" id="leadPhone" name="leadPhone" value="+36301234567" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="field-label" for="leadEmail">Érdeklődő e-mail-címe <span class="required">*</span></label>
-            <input type="email" id="leadEmail" name="leadEmail" placeholder="pelda@sajatcimed.hu" required />
-            <p class="field-hint">Add meg a saját e-mail-címed — ide érkezik az élő tesztválasz 60 másodpercen belül.</p>
-          </div>
-
-          <div class="form-group">
-            <label class="field-label" for="leadMessage">Vevői üzenet</label>
-            <textarea id="leadMessage" name="leadMessage" required>Szia! Implantátum beültetés és korona árakról szeretnék érdeklődni. Mikor lenne szabad időpont egy első konzultációra?</textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">Válasz generálása élőben</button>
-          <div id="formStatus" class="status-box" role="status"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ROI CALCULATOR -->
-    <section id="megterules">
+    <!-- ========== ÁRAK + GARANCIA + PÉLDASZÁMÍTÁS ========== -->
+    <section class="block alt-bg" id="arak">
       <div class="container">
         <div class="section-head">
-          <h2>Mennyi marad benn a lassú válaszidőn?</h2>
-          <p>Számolj a saját adataiddal: hány érdeklődő hűl ki havonta este vagy hétvégén, és mekkora az árrés egyetlen megrendelésen?</p>
+          <h2 class="section-title">Átlátható csomagok, rejtett költségek nélkül</h2>
+          <p>Kulcsrakész beállítás 48 órán belül. Nem kell hozzá informatikus, és a weboldaladat sem kell átírni.</p>
         </div>
 
-        <div class="roi-grid">
-          <div>
-            <div class="slider-block">
-              <div class="slider-header">
-                <span>Havi elveszett / későn megválaszolt érdeklődő</span>
-                <span class="slider-val" id="lostLeadsLabel">2 fő / hó</span>
-              </div>
-              <input type="range" id="lostLeadsRange" min="1" max="15" step="1" value="2" />
-            </div>
-
-            <div class="slider-block">
-              <div class="slider-header">
-                <span>Egy ügyfél / kezelés átlagos árrése</span>
-                <span class="slider-val" id="marginLabel">200 000 Ft</span>
-              </div>
-              <input type="range" id="marginRange" min="50000" max="1000000" step="25000" value="200000" />
-            </div>
-          </div>
-
-          <div class="roi-result">
-            <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Becsült havi menthető árrés</span>
-            <div class="roi-number" id="savedMarginOutput">400 000 Ft / hó</div>
-            <p class="roi-sub" id="roiCompareOutput">
-              A Pro csomag havidíja (49 900 Ft) <strong>8,0-szorosan</strong> térül meg, ha havonta csak 2 érdeklődőt fogsz meg.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section id="arazas" class="pricing-section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Átlátható csomagok, rejtett költségek nélkül</h2>
-          <p>Kulcsrakész beállítás 48 órán belül — nem kell hozzá informatikus, és nem kell átírni a weboldaladat.</p>
+        <div class="guarantee-strip">
+          <div class="g-icon" aria-hidden="true">✓</div>
+          <p>
+            <strong>14 napos garancia:</strong> ha az élesedés után 14 napon belül úgy látod, hogy nem éri meg, a teljes egyszeri bevezetési díjat indoklás nélkül visszakapod.
+            <a href="#garancia">A részletek lent</a>.
+          </p>
         </div>
 
         <div class="pricing-grid">
           <div class="price-card">
             <div>
               <span class="plan-tag">Starter</span>
-              <h3>Egyszerű űrlapos indulás</h3>
-              <div class="price-main">29 900 Ft <span>/ hó</span></div>
-              <div class="price-setup">+ 79 000 Ft egyszeri bevezetés (alanyi adómentes)</div>
+              <h3>Egyszerű, űrlapos indulás</h3>
+              <p class="price-for">Egy csatornával induló cégeknek</p>
+              <div class="price-main">29&nbsp;900&nbsp;Ft <span>/ hó</span></div>
+              <div class="price-setup">+ 79&nbsp;000&nbsp;Ft egyszeri bevezetés</div>
               <ul class="feature-list">
-                <li>Havi ~250 érdeklődő kezelése</li>
-                <li>1 bemeneti csatorna (weboldalas űrlap)</li>
-                <li>60 mp-en belüli, iparágra szabott válasz</li>
-                <li>2 előszűrő kérdés + visszahívásra / saját linkre terelés</li>
-                <li>Azonnali e-mailes értesítő a csapatodnak</li>
+                <li>Havi kb. 250 érdeklődő kezelése</li>
+                <li>1 bemeneti csatorna: weboldali űrlap</li>
+                <li>60 másodpercen belüli, a területedhez igazított válasz</li>
+                <li>2 előszűrő kérdés, visszahívásra vagy saját linkre terelés</li>
+                <li>Azonnali e-mailes értesítés a csapatodnak</li>
               </ul>
             </div>
-            <a href="#elo-demo" class="btn btn-secondary" style="width: 100%;">Előbb kipróbálom a demót</a>
+            <a href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Starter%20csomag" class="btn btn-secondary btn-block" data-book data-plan="Starter csomag">Egyeztetés kérése</a>
           </div>
 
           <div class="price-card featured">
             <div>
-              <span class="plan-tag">Pro · Legnépszerűbb</span>
-              <h3>Többcsatornás + naptáras rendszer</h3>
-              <div class="price-main">49 900 Ft <span>/ hó</span></div>
-              <div class="price-setup">+ 149 000 Ft egyszeri bevezetés (alanyi adómentes)</div>
+              <span class="plan-tag">Pro · Ajánlott</span>
+              <h3>Több csatorna + online időpontfoglalás</h3>
+              <p class="price-for">Hirdető cégeknek tervezve</p>
+              <div class="price-main">49&nbsp;900&nbsp;Ft <span>/ hó</span></div>
+              <div class="price-setup">+ 149&nbsp;000&nbsp;Ft egyszeri bevezetés</div>
               <ul class="feature-list">
-                <li>Havi ~600 érdeklődő kezelése</li>
-                <li>Weboldal + Facebook Lead Ads űrlapok egyszerre</li>
-                <li>Közvetlen online naptáras időpontfoglalás</li>
-                <li>Külön prompt különböző kezelésekre / szolgáltatásokra</li>
-                <li>Saját domain-hitelesítés és 48 órás beüzemelés</li>
+                <li>Havi kb. 600 érdeklődő kezelése</li>
+                <li>Weboldali űrlap és Facebook-hirdetések űrlapjai egyszerre</li>
+                <li>Online időpontfoglalás a naptáradba</li>
+                <li>Külön szöveg minden szolgáltatásra, kezelésre</li>
+                <li>Levélküldés a saját céges domainedről, hitelesítve, 48 órás beüzemeléssel</li>
               </ul>
             </div>
-            <a href="#elo-demo" class="btn btn-primary" style="width: 100%;">Előbb kipróbálom a demót</a>
+            <a href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Pro%20csomag" class="btn btn-primary btn-block" data-book data-plan="Pro csomag">Egyeztetés kérése</a>
+          </div>
+        </div>
+        <p class="price-note">Az árak alanyi adómentesek, ÁFA nem kerül rájuk.</p>
+
+        <!-- ROI példaszámítás -->
+        <div class="roi" id="megterules">
+          <div class="roi-head">
+            <span class="tag">Példaszámítás</span>
+            <h3>Mikor térülhet meg nálad?</h3>
+            <p>Ez nem ígéret és nem éles ügyfél-átlag: saját teszteken és az árazáson alapuló példa. Állítsd be a saját számaidat, és nézd meg, mit jelentene nálad.</p>
+          </div>
+          <div class="roi-grid">
+            <div>
+              <div class="seg-group" role="radiogroup" aria-label="Csomag kiválasztása a számításhoz">
+                <label class="seg"><input type="radio" name="roiPlan" value="starter" /><span>Starter</span></label>
+                <label class="seg"><input type="radio" name="roiPlan" value="pro" checked /><span>Pro</span></label>
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-header">
+                  <label for="roiLeads">Havonta hány érdeklődő marad válasz nélkül, vagy hűl ki a késői válasz miatt?</label>
+                  <span class="slider-val" id="roiLeadsVal"></span>
+                </div>
+                <input type="range" id="roiLeads" min="1" max="30" step="1" value="10" />
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-header">
+                  <label for="roiRate">Ebből hányat nyernél meg a gyors válasszal?</label>
+                  <span class="slider-val" id="roiRateVal"></span>
+                </div>
+                <input type="range" id="roiRate" min="5" max="50" step="5" value="20" />
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-header">
+                  <label for="roiMargin">Egy megrendelés átlagos árrése (haszna)</label>
+                  <span class="slider-val" id="roiMarginVal"></span>
+                </div>
+                <input type="range" id="roiMargin" min="50000" max="1000000" step="25000" value="200000" />
+              </div>
+            </div>
+
+            <div class="roi-result">
+              <span class="roi-label">Példaszámítás szerinti plusz árrés havonta</span>
+              <div class="roi-number" id="roiExtra"></div>
+              <dl class="roi-rows">
+                <div><dt>Plusz megrendelés</dt><dd id="roiOrders"></dd></div>
+                <div><dt id="roiFeeLabel">Havidíj</dt><dd id="roiFee"></dd></div>
+                <div><dt>Havi hozadék a havidíj után</dt><dd id="roiNet"></dd></div>
+                <div><dt id="roiSetupLabel">Bevezetési díj megtérülése</dt><dd id="roiPayback"></dd></div>
+                <div><dt>Első 12 hónap mérlege</dt><dd id="roiYear"></dd></div>
+              </dl>
+              <p class="roi-foot">Egyszerű számítás: érdeklődők × megnyert arány × árrés. Adóval, egyéb költséggel nem számol.</p>
+            </div>
           </div>
         </div>
 
-        <div class="guarantee-note">
-          <strong>14 napos kockázatmentes elégedettségi garancia:</strong> Az élesedéstől számított 14 napon belül közösen látjuk az éles számokat. Ha úgy érzed, nem hozza az elvárt hasznot, egyetlen e-mail elég, és indoklás nélkül visszafizetem a teljes összeget — a bevezetési díjat és a havidíjat is.
+        <!-- Garancia részletei -->
+        <div class="g-details" id="garancia">
+          <div>
+            <h3>A garancia részletei, egyszerűen</h3>
+            <p>Azt szeretném, hogy kockázat nélkül kipróbálhasd. A 14 nap alatt közösen látjuk az éles számokat, és ha nem hozza az elvárt hasznot, nem kell indokolnod.</p>
+          </div>
+          <ul class="g-list">
+            <li><strong>Mi jár vissza?</strong>A teljes egyszeri bevezetési díj: Starter csomagnál 79&nbsp;000&nbsp;Ft, Pro csomagnál 149&nbsp;000&nbsp;Ft.</li>
+            <li><strong>Hogyan kéred?</strong>Az élesedéstől számított 14 napon belül egyetlen e-mail elég, indoklás nélkül. Az összeget 3 munkanapon belül visszautalom.</li>
+            <li><strong>Mi nem jár vissza?</strong>Az első havi üzemeltetési díj, mert az API- és rendszerköltségek addigra már felmerültek.</li>
+            <li><strong>Hol van leírva?</strong>A feltételek a szerződésben is így szerepelnek.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EGYEZTETÉS ========== -->
+    <section class="block" id="egyeztetes">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Beszéljünk a te cégedről</h2>
+            <p>
+              Barna Kolos vagyok, egyéni vállalkozóként üzemeltetem a Vektort. Egy rövid egyeztetésen megnézzük, nálad hol vész el most érdeklődő, és melyik csomag illik hozzád. Ha egyeztetést kérsz, velem beszélsz közvetlenül.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-light" href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Vektor" data-book>Egyeztetés kérése</a>
+            <small>Előbb kipróbálnád? <a href="#demo" style="color: #fff;">Ugorj vissza az élő demóhoz</a></small>
+          </div>
         </div>
       </div>
     </section>
@@ -1015,27 +764,27 @@
     <div class="container footer-inner">
       <div>© 2026 Vektor · Barna Kolos e.v. · Minden jog fenntartva.</div>
       <div class="footer-links">
-        <button type="button" data-modal="privacyModal">Adatkezelési tájékoztató</button>
-        <button type="button" data-modal="imprintModal">Impresszum</button>
+        <button type="button" class="link-btn" data-modal="privacyModal">Adatkezelési tájékoztató</button>
+        <button type="button" class="link-btn" data-modal="imprintModal">Impresszum</button>
       </div>
     </div>
   </footer>
 
-  <!-- PRIVACY MODAL -->
+  <!-- ADATKEZELÉSI TÁJÉKOZTATÓ -->
   <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="privacyTitle">Adatkezelési tájékoztató</h3>
-        <button type="button" class="modal-close" data-close>&times;</button>
+        <button type="button" class="modal-close" data-close aria-label="Bezárás">&times;</button>
       </div>
       <div class="modal-body">
-        <p><strong>Hatályos:</strong> 2026. november 30. · Weboldal: https://vektorrendszer.hu</p>
+        <p><strong>Hatályos:</strong> 2026. december 1. · Weboldal: https://vektorrendszer.hu</p>
         <p><strong>1. Adatkezelő adatai:</strong> Barna Kolos e.v. (székhely: 2192 Hévízgyörk, Vörösmarty utca 82., adószám: 92317882-1-33, egyéni vállalkozói nyilvántartási szám: 62729194, e-mail: barnakolos01@gmail.com). Adatvédelmi tisztviselő kijelölésére jogszabály nem kötelez.</p>
         <p><strong>2. Kezelt adatok, cél és jogalap:</strong></p>
         <ul>
-          <li><strong>Élő demó kipróbálása:</strong> a demó űrlapon megadott adatok (cégnév, iparág, működési mód, név, telefonszám, e-mail-cím, tesztüzenet). Cél: az élő tesztválasz generálása és kézbesítése az Ön kérésére. Jogalap: GDPR 6. cikk (1) bekezdés b) pont.</li>
+          <li><strong>Élő demó kipróbálása:</strong> a demó űrlapon megadott adatok (cégnév, iparág, működési mód, a minta érdeklődő neve és üzenete, az Ön e-mail-címe). Cél: az élő tesztválasz generálása és kézbesítése az Ön kérésére. Jogalap: GDPR 6. cikk (1) bekezdés b) pont.</li>
           <li><strong>Üzleti kapcsolatfelvétel és ajánlatadás:</strong> név, cégnév, e-mail-cím, telefonszám, üzenet tartalma. Jogalap: GDPR 6. cikk (1) bekezdés b) pont (szerződéskötést megelőző lépések), illetve f) pont (jogos érdek a megkeresés megválaszolására).</li>
-          <li><strong>Sütik (cookie-k):</strong> Weboldalunk nem használ analitikai vagy marketing sütiket.</li>
+          <li><strong>Sütik (cookie-k):</strong> Weboldalunk nem használ analitikai vagy marketing sütiket, külső betűtípusokat és követőkódokat sem tölt be.</li>
         </ul>
         <p><strong>3. Egészségügyi adatok kizárása (GDPR 9. cikk):</strong> Kérjük, hogy a demóban és a kapcsolatfelvétel során ne adjon meg egészségügyi adatot (tünetet, kórtörténetet, diagnózist). Ilyen adatot nem kérünk, és rendszerünk nem dolgoz fel.</p>
         <p><strong>4. Adatfeldolgozók (technikai háttér):</strong></p>
@@ -1043,7 +792,7 @@
           <li><strong>Make – Celonis SE</strong> (Theresienstraße 6, 80333 München, Németország – EU1 adatközpont): automatizált munkafolyamat-vezérlés.</li>
           <li><strong>Anthropic Ireland, Limited / Anthropic PBC (Claude API):</strong> mesterséges intelligencia alapú válaszszöveg-előkészítés (üzleti API-feltételek alapján a továbbított adatokból nem tanít modelleket; EU-USA DPF és SCC garancia).</li>
           <li><strong>Google Ireland Limited (Gmail):</strong> demó- és üzleti üzenetek kézbesítése.</li>
-          <li><strong>Cal.com, Inc. (San Francisco, USA):</strong> online időpontfoglalás kezelése (EU-USA DPF és SCC garancia).</li>
+          <li><strong>Cal.com, Inc. (San Francisco, USA):</strong> online időpontfoglalás kezelése, a szolgáltatás igénybevétele esetén (EU-USA DPF és SCC garancia).</li>
           <li><strong>GitHub, Inc.</strong> (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – GitHub Pages): weboldal tárhelyszolgáltatás.</li>
         </ul>
         <p><strong>5. Automatizált szövegkészítés és adatmegőrzés:</strong> A demó válaszüzenet AI-támogatással készül, azonban jogi hatású vagy Önt jelentősen érintő automatizált döntéshozatal nem történik (GDPR 22. cikk). Az adatátvitel titkosított (HTTPS/TLS), önálló marketing-adatbázist nem építünk, a technikai hibakeresési naplók pedig legfeljebb 30 nap után automatikusan törlődnek.</p>
@@ -1055,12 +804,12 @@
     </div>
   </div>
 
-  <!-- IMPRINT MODAL -->
+  <!-- IMPRESSZUM -->
   <div class="modal-backdrop" id="imprintModal" role="dialog" aria-modal="true" aria-labelledby="imprintTitle">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="imprintTitle">Impresszum</h3>
-        <button type="button" class="modal-close" data-close>&times;</button>
+        <button type="button" class="modal-close" data-close aria-label="Bezárás">&times;</button>
       </div>
       <div class="modal-body">
         <p><strong>Szolgáltató / Üzemeltető:</strong> Barna Kolos e.v.</p>
@@ -1069,7 +818,7 @@
         <p><strong>Nyilvántartási szám:</strong> 62729194</p>
         <p><strong>E-mail:</strong> barnakolos01@gmail.com</p>
         <p><strong>Tárhelyszolgáltató adatai:</strong> GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – GitHub Pages)</p>
-        <p style="color: var(--text-muted); font-size: 13px;">A weboldalon feltüntetett kalkulátorok és demóeredmények tájékoztató jellegűek.</p>
+        <p style="color: var(--text-3); font-size: 13px;">A weboldalon feltüntetett kalkulátorok és demóeredmények tájékoztató jellegűek.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-primary" data-close>Rendben</button>
@@ -1078,143 +827,460 @@
   </div>
 
   <script>
+  (function () {
+    'use strict';
+
     // =========================================================================
-    // 1. IDE ILLESZD BE A RÉGI index.html-BŐL A MAKE.COM WEBHOOK URL-EDET:
+    // BEÁLLÍTÁSOK
     // =========================================================================
+    // 1. IDE ILLESZD BE A MAKE.COM WEBHOOK URL-EDET (a régi index.html-ből):
     const MAKE_WEBHOOK_URL = "";
 
-    // Iparági gyorsválasztó gombok
-    const pills = document.querySelectorAll('#industryPills .pill');
-    const companyInput = document.getElementById('companyName');
-    const industryInput = document.getElementById('industryInput');
-    const leadMessageInput = document.getElementById('leadMessage');
-    const modeCallbackBtn = document.getElementById('modeCallback');
-    const modeCalendarBtn = document.getElementById('modeCalendar');
-    const modeHint = document.getElementById('modeHint');
+    // 2. Ha lesz végleges foglalási link (pl. Cal.com), ide írd be.
+    //    Üresen hagyva az "Egyeztetés kérése" gombok e-mailt nyitnak.
+    const BOOKING_URL = "";
 
-    let selectedMode = 'calendar';
+    const CONTACT_EMAIL = "barnakolos01@gmail.com";
+    const COOLDOWN_SECONDS = 60;
 
-    function setMode(mode) {
-      selectedMode = mode;
-      if (mode === 'callback') {
-        modeCallbackBtn.classList.add('active');
-        modeCalendarBtn.classList.remove('active');
-        modeHint.textContent = 'Visszahívós mód: nincs naptárlink, a rendszer az alapadatokat és a visszahívási időablakot kéri be.';
+    // =========================================================================
+    // IPARÁGAK (a mód az iparágból jön; a payload "industry" értékei a régi
+    // Make-forgatókönyvvel megegyeznek, ezért a Lakásfelújítás értéke
+    // továbbra is "Generálkivitelezés")
+    // =========================================================================
+    const INDUSTRIES = {
+      fogaszat: {
+        payloadIndustry: "Magánfogászat",
+        company: "Corvita Dental",
+        mode: "calendar",
+        message: "Szia! Implantátum beültetés és korona árakról szeretnék érdeklődni. Mikor lenne szabad időpont egy első konzultációra?",
+        intro: "Köszönjük az érdeklődést! Pontos árat látatlanban nem tudunk mondani, mert a kezelés tervezése személyes konzultáción történik. Hogy gyorsan előkészíthessük, két rövid kérdésünk lenne:",
+        q1: "Melyik kezelés érdekli most leginkább?",
+        q2: "Mikor lenne Önnek ideális egy rövid első konzultáció?"
+      },
+      butor: {
+        payloadIndustry: "Egyedi bútor",
+        company: "MűhelyBútor Stúdió",
+        mode: "callback",
+        message: "Szia! Egyedi méretre gyártott L-alakú konyhabútort szeretnénk beépített gépekkel. Milyen árral és határidővel érdemes számolni?",
+        intro: "Köszönjük a megkeresést! Egyedi bútornál az árat a méret és a kivitel dönti el, ezért látatlanban fix összeget nem mondunk, de gyorsan pontos ajánlatot szeretnénk adni. Két rövid kérdésünk lenne:",
+        q1: "Melyik helyiségbe készülne a bútor, és nagyjából mekkora a hely (van-e már terv vagy rajz)?",
+        q2: "Mikor hívhatjuk vissza Önt a részletek egyeztetéséhez?"
+      },
+      felujitas: {
+        payloadIndustry: "Generálkivitelezés",
+        company: "ÉpítőMester Generál Kft.",
+        mode: "callback",
+        message: "Üdvözlöm! Egy 65 nm-es budapesti lakás teljes belső felújítására szeretnék ajánlatot kérni. Mennyibe kerülne nagyjából és mikor tudnának kijönni felmérni?",
+        intro: "Köszönjük az érdeklődést! Felújításnál az ár a helyszíntől és a munkák körétől függ, ezért látatlanban fix összeget nem mondunk. Egy rövid felmérés után pontos ajánlatot tudunk küldeni. Két gyors kérdés:",
+        q1: "Hol van az ingatlan, és teljes vagy részleges felújításra gondol?",
+        q2: "Mikor hívhatjuk vissza a felmérés időpontjának egyeztetéséhez?"
+      },
+      klima: {
+        payloadIndustry: "Klímatechnika",
+        company: "BudaKlíma Kft.",
+        mode: "callback",
+        message: "Szia! Egy 52 nm-es panellakásba szeretnék hűtő-fűtő klímát szereléssel együtt. Mennyibe kerülne és mikor tudnátok jönni?",
+        intro: "Köszönjük az érdeklődést! A pontos ajánlathoz látnunk kell a helyszínt, ezért látatlanban fix árat nem mondunk. Két rövid kérdésünk lenne:",
+        q1: "Hány helyiségbe szeretne klímát, és nagyjából mekkora alapterületre?",
+        q2: "Mikor hívhatjuk vissza a helyszíni felmérés egyeztetéséhez?"
+      },
+      napelem: {
+        payloadIndustry: "Napelem & Hőszivattyú",
+        company: "SolarTech Épületgépészet",
+        mode: "callback",
+        message: "Üdv! Családi ház fűtéskorszerűsítéséhez keresek hőszivattyús rendszert H-tarifával. Tudnának előzetes kalkulációt küldeni?",
+        intro: "Köszönjük az érdeklődést! Hőszivattyús rendszernél az ajánlat az ingatlantól és a jelenlegi fűtéstől függ, ezért előzetes fix árat nem írunk. Két rövid kérdésünk lenne:",
+        q1: "Milyen méretű az ingatlan, és most mivel fűtenek?",
+        q2: "Mikor hívhatjuk vissza a részletek egyeztetéséhez?"
+      }
+    };
+
+    const MODE_TEXT = {
+      calendar: {
+        chip: "Időpontfoglalós levél",
+        note: "Időpontfoglalós levél (rendelőknek, irodáknak): az érdeklődő a levélből közvetlenül időpontot foglal."
+      },
+      callback: {
+        chip: "Visszahívást kérő levél",
+        note: "Visszahívást kérő levél (kivitelezőknek, terepi szakembereknek): nincs naptárlink, az érdeklődő megadja, mikor hívhatod vissza."
+      }
+    };
+
+    // =========================================================================
+    // SEGÉDEK
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+
+    function fmtInt(n) {
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+    }
+    function fmtFt(n) { return fmtInt(Math.abs(n)) + "\u00A0Ft"; }
+    function fmtSigned(n) {
+      const sign = n < 0 ? "\u2212" : "+";
+      return sign + fmtFt(n);
+    }
+    function fmtDec(n) {
+      const r = Math.round(n * 10) / 10;
+      return String(r).replace(".", ",");
+    }
+    function firstName(full) {
+      const parts = (full || "").trim().split(/\s+/).filter(Boolean);
+      return parts.length ? parts[parts.length - 1] : "";
+    }
+
+    // =========================================================================
+    // DEMÓ: ÁLLAPOT ÉS ELEMEK
+    // =========================================================================
+    const demoForm = $("demoForm");
+    const formView = $("formView");
+    const confirmView = $("confirmView");
+    const companyInput = $("companyName");
+    const emailInput = $("leadEmail");
+    const nameInput = $("leadName");
+    const messageInput = $("leadMessage");
+    const honeypot = $("website");
+    const submitBtn = $("submitBtn");
+    const submitNote = $("submitNote");
+    const formStatus = $("formStatus");
+    const resendBtn = $("resendBtn");
+    const anotherBtn = $("anotherBtn");
+    const confirmStatus = $("confirmStatus");
+
+    const SUBMIT_LABEL = "Tesztlevél küldése nekem";
+    let currentKey = "fogaszat";
+    let companyTouched = false;
+    let sending = false;
+    let lastPayload = null;
+    let cooldownEnd = 0;
+    let ticker = null;
+
+    function currentIndustry() { return INDUSTRIES[currentKey]; }
+
+    // ---------- Élő előnézet ----------
+    function renderPreview() {
+      const def = currentIndustry();
+      const company = companyInput.value.trim() || "Az Ön cége";
+      const leadName = nameInput.value.trim();
+      const msg = messageInput.value.trim() || def.message;
+      const fn = firstName(leadName);
+
+      $("pvModeChip").textContent = MODE_TEXT[def.mode].chip;
+      $("pvLeadName").textContent = leadName || "Érdeklődő";
+      $("pvIncoming").textContent = msg;
+      $("pvFrom").textContent = company;
+      $("pvTo").textContent = leadName || "Érdeklődő";
+      $("pvGreeting").textContent = "Kedves " + (fn || "Érdeklődő") + "!";
+      $("pvIntro").textContent = def.intro;
+      $("pvQ1").textContent = def.q1;
+      $("pvQ2").textContent = def.q2;
+      $("pvSign").textContent = company;
+      $("pvCalendar").hidden = def.mode !== "calendar";
+      $("pvCallback").hidden = def.mode !== "callback";
+      $("pvModeNote").textContent = MODE_TEXT[def.mode].note;
+    }
+
+    function applyIndustry(key) {
+      currentKey = key;
+      const def = INDUSTRIES[key];
+      if (!companyTouched) companyInput.value = def.company;
+      messageInput.value = def.message;
+      renderPreview();
+    }
+
+    document.querySelectorAll('input[name="industry"]').forEach((radio) => {
+      radio.addEventListener("change", () => { if (radio.checked) applyIndustry(radio.value); });
+    });
+
+    companyInput.addEventListener("input", () => {
+      companyTouched = true;
+      setFieldError(companyInput, $("companyError"), "");
+      renderPreview();
+    });
+    companyInput.addEventListener("focus", () => {
+      if (!companyTouched) setTimeout(() => companyInput.select(), 0);
+    });
+    emailInput.addEventListener("input", () => setFieldError(emailInput, $("emailError"), ""));
+    nameInput.addEventListener("input", renderPreview);
+    messageInput.addEventListener("input", renderPreview);
+
+    // ---------- Validáció ----------
+    function setFieldError(input, errEl, text) {
+      errEl.textContent = text;
+      if (text) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+
+    function validate() {
+      let ok = true;
+      const company = companyInput.value.trim();
+      const email = emailInput.value.trim();
+      if (!company) {
+        setFieldError(companyInput, $("companyError"), "Írd be a cégnevedet, ez lesz a levél feladója.");
+        ok = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setFieldError(emailInput, $("emailError"), "Adj meg egy érvényes e-mail-címet, ide küldjük a tesztlevelet.");
+        ok = false;
+      }
+      if (!ok) {
+        const firstBad = demoForm.querySelector('[aria-invalid="true"]');
+        if (firstBad) firstBad.focus();
+      }
+      return ok;
+    }
+
+    // ---------- Küldés ----------
+    function buildPayload() {
+      const def = currentIndustry();
+      return {
+        companyName: companyInput.value.trim(),
+        industry: def.payloadIndustry,
+        mode: def.mode === "calendar" ? "Naptáras mód" : "Visszahívós mód",
+        leadName: nameInput.value.trim() || "Érdeklődő",
+        leadPhone: "", // a demóban már nem kérünk telefonszámot; a mező a Make-séma miatt marad
+        leadEmail: emailInput.value.trim(),
+        leadMessage: messageInput.value.trim() || def.message,
+        source: "vektorrendszer.hu_demo"
+      };
+    }
+
+    async function postToMake(payload) {
+      if (!MAKE_WEBHOOK_URL) {
+        console.error("A MAKE_WEBHOOK_URL nincs beállítva az index.html-ben.");
+        const err = new Error("not-configured");
+        err.code = "not-configured";
+        throw err;
+      }
+      const res = await fetch(MAKE_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("http-" + res.status);
+    }
+
+    function errorText(err) {
+      if (err && err.code === "not-configured") {
+        return "A demó átmenetileg nem érhető el. Írj a " + CONTACT_EMAIL + " címre, és kézzel küldök egy mintalevelet.";
+      }
+      return "Nem sikerült elküldeni a tesztet. Ellenőrizd az internetkapcsolatot, vagy próbáld újra pár másodperc múlva.";
+    }
+
+    function setStatus(el, type, text) {
+      el.className = "status" + (type ? " " + type : "");
+      el.textContent = text || "";
+    }
+
+    function remainingSeconds() {
+      return Math.max(0, Math.ceil((cooldownEnd - Date.now()) / 1000));
+    }
+
+    function startCooldown() {
+      cooldownEnd = Date.now() + COOLDOWN_SECONDS * 1000;
+      $("countBar").style.transition = "none";
+      $("countBar").style.width = "0%";
+      // újra engedélyezzük az animációt a következő képkockán
+      requestAnimationFrame(() => { $("countBar").style.transition = ""; });
+      tick();
+      if (ticker) clearInterval(ticker);
+      ticker = setInterval(tick, 1000);
+    }
+
+    function tick() {
+      const left = remainingSeconds();
+      const done = COOLDOWN_SECONDS - left;
+      $("countBar").style.width = Math.min(100, (done / COOLDOWN_SECONDS) * 100) + "%";
+
+      if (left > 0) {
+        $("countText").textContent = "A levélnek még kb. " + left + " másodpercen belül meg kell érkeznie.";
+        resendBtn.disabled = true;
+        resendBtn.textContent = "Újraküldés " + left + " mp múlva";
+        if (!sending) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Újra küldhetsz: " + left + " mp";
+        }
       } else {
-        modeCalendarBtn.classList.add('active');
-        modeCallbackBtn.classList.remove('active');
-        modeHint.textContent = 'Naptáras mód: a rendszer bekéri a 2 előszűrő infót, és közvetlenül időpontfoglalásra tereli az érdeklődőt.';
+        $("countText").textContent = "Ha még nem látod, nézd meg a Promóciók és a Spam mappát is.";
+        resendBtn.disabled = sending;
+        resendBtn.textContent = "Nem jött meg? Küldjük újra";
+        if (!sending) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = SUBMIT_LABEL;
+        }
+        if (ticker) { clearInterval(ticker); ticker = null; }
       }
     }
 
-    modeCallbackBtn.addEventListener('click', () => setMode('callback'));
-    modeCalendarBtn.addEventListener('click', () => setMode('calendar'));
+    function showConfirmation(payload) {
+      $("confirmTo").textContent = payload.leadEmail;
+      $("confirmFrom").textContent = payload.companyName;
+      setStatus(confirmStatus, "", "");
+      formView.hidden = true;
+      confirmView.hidden = false;
+      $("confirmTitle").focus();
+    }
 
-    pills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        pills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        industryInput.value = pill.dataset.industry;
-        companyInput.value = pill.dataset.company;
-        leadMessageInput.value = pill.dataset.msg;
-        setMode(pill.dataset.mode);
-      });
-    });
-
-    // Élő demó beküldés
-    const demoForm = document.getElementById('vektorDemoForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const formStatus = document.getElementById('formStatus');
-
-    demoForm.addEventListener('submit', async (e) => {
+    demoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      formStatus.className = 'status-box';
-      formStatus.textContent = '';
+      if (sending || remainingSeconds() > 0) return;
+      setStatus(formStatus, "", "");
 
-      if (!MAKE_WEBHOOK_URL) {
-        formStatus.className = 'status-box error';
-        formStatus.textContent = 'Hiányzik a MAKE_WEBHOOK_URL beállítása a kódban. Illeszd be a régi index.html webhook címét!';
+      if (!validate()) return;
+
+      const payload = buildPayload();
+
+      // Honeypot: ha egy bot kitöltötte, látszólag sikeres, de nem megy ki semmi.
+      if (honeypot.value) {
+        lastPayload = payload;
+        startCooldown();
+        showConfirmation(payload);
         return;
       }
 
+      sending = true;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Válasz generálása folyamatban...';
-
-      const payload = {
-        companyName: companyInput.value.trim(),
-        industry: industryInput.value.trim(),
-        mode: selectedMode === 'calendar' ? 'Naptáras mód' : 'Visszahívós mód',
-        leadName: document.getElementById('leadName').value.trim(),
-        leadPhone: document.getElementById('leadPhone').value.trim(),
-        leadEmail: document.getElementById('leadEmail').value.trim(),
-        leadMessage: leadMessageInput.value.trim(),
-        source: 'vektorrendszer.hu_demo'
-      };
-
+      submitBtn.textContent = "Küldés…";
       try {
-        const res = await fetch(MAKE_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) throw new Error('Hálózati hiba');
-
-        formStatus.className = 'status-box success';
-        formStatus.textContent = 'Sikeres küldés! Nézd meg a megadott e-mail-fiókodat (és biztonság kedvéért a Promóciók/Spam mappát is) — 60 másodpercen belül megérkezik a tesztválasz.';
+        await postToMake(payload);
+        lastPayload = payload;
+        sending = false;
+        startCooldown();
+        showConfirmation(payload);
       } catch (err) {
-        formStatus.className = 'status-box error';
-        formStatus.textContent = 'Nem sikerült elküldeni a tesztet. Ellenőrizd az internetkapcsolatot vagy próbáld újra pár másodperc múlva.';
-      } finally {
+        sending = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Válasz generálása élőben';
+        submitBtn.textContent = SUBMIT_LABEL;
+        setStatus(formStatus, "error", errorText(err));
       }
     });
 
-    // ROI Kalkulátor
-    const lostLeadsRange = document.getElementById('lostLeadsRange');
-    const marginRange = document.getElementById('marginRange');
-    const lostLeadsLabel = document.getElementById('lostLeadsLabel');
-    const marginLabel = document.getElementById('marginLabel');
-    const savedMarginOutput = document.getElementById('savedMarginOutput');
-    const roiCompareOutput = document.getElementById('roiCompareOutput');
+    resendBtn.addEventListener("click", async () => {
+      if (sending || remainingSeconds() > 0 || !lastPayload) return;
+      sending = true;
+      resendBtn.disabled = true;
+      resendBtn.textContent = "Küldés…";
+      setStatus(confirmStatus, "", "");
+      try {
+        if (!honeypot.value) await postToMake(lastPayload);
+        sending = false;
+        startCooldown();
+        setStatus(confirmStatus, "ok", "Újraküldtük a tesztlevelet.");
+      } catch (err) {
+        sending = false;
+        resendBtn.disabled = false;
+        resendBtn.textContent = "Nem jött meg? Küldjük újra";
+        setStatus(confirmStatus, "error", errorText(err));
+      }
+    });
+
+    anotherBtn.addEventListener("click", () => {
+      confirmView.hidden = true;
+      formView.hidden = false;
+      setStatus(formStatus, "", "");
+      if (remainingSeconds() > 0) tick();
+      const checked = document.querySelector('input[name="industry"]:checked');
+      if (checked) checked.focus();
+    });
+
+    // ---------- Egyeztetés kérése linkek ----------
+    function bookingHref(planLabel) {
+      if (BOOKING_URL) return BOOKING_URL;
+      const subject = "Egyeztetés kérése – Vektor" + (planLabel ? " (" + planLabel + ")" : "");
+      const body = "Szia Kolos!\n\nEgyeztetést szeretnék kérni a Vektor rendszerrel kapcsolatban.\n\nCégnév:\nTerület:\nTelefonszám / mikor érhetlek el:\n";
+      return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    }
+    document.querySelectorAll("[data-book]").forEach((a) => {
+      a.href = bookingHref(a.dataset.plan);
+      if (BOOKING_URL) { a.target = "_blank"; a.rel = "noopener"; }
+    });
+
+    // =========================================================================
+    // PÉLDASZÁMÍTÁS (ROI)
+    // =========================================================================
+    const PLANS = {
+      starter: { name: "Starter", fee: 29900, setup: 79000 },
+      pro: { name: "Pro", fee: 49900, setup: 149000 }
+    };
+    const roiLeads = $("roiLeads");
+    const roiRate = $("roiRate");
+    const roiMargin = $("roiMargin");
 
     function updateRoi() {
-      const leads = Number(lostLeadsRange.value);
-      const margin = Number(marginRange.value);
-      const total = leads * margin;
-      const multiple = (total / 49900).toFixed(1).replace('.', ',');
+      const plan = PLANS[document.querySelector('input[name="roiPlan"]:checked').value];
+      const leads = Number(roiLeads.value);
+      const rate = Number(roiRate.value) / 100;
+      const margin = Number(roiMargin.value);
 
-      lostLeadsLabel.textContent = `${leads} fő / hó`;
-      marginLabel.textContent = `${margin.toLocaleString('hu-HU')} Ft`;
-      savedMarginOutput.textContent = `${total.toLocaleString('hu-HU')} Ft / hó`;
-      roiCompareOutput.innerHTML = `A Pro csomag havidíja (49 900 Ft) <strong>${multiple}-szeresen</strong> térül meg, ha havonta csak ${leads} érdeklődőt fogsz meg.`;
+      const orders = leads * rate;
+      const extra = orders * margin;
+      const net = extra - plan.fee;
+      const year = net * 12 - plan.setup;
+
+      $("roiLeadsVal").textContent = leads + " fő / hó";
+      $("roiRateVal").textContent = Math.round(rate * 100) + "%";
+      $("roiMarginVal").textContent = fmtFt(margin);
+
+      $("roiExtra").textContent = fmtFt(extra) + " / hó";
+      $("roiOrders").textContent = "kb. " + fmtDec(orders) + " / hó";
+      $("roiFeeLabel").textContent = plan.name + " havidíj";
+      $("roiFee").textContent = "\u2212" + fmtFt(plan.fee);
+      $("roiNet").textContent = fmtSigned(net);
+      $("roiSetupLabel").textContent = "Bevezetési díj (" + fmtFt(plan.setup) + ") megtérülése";
+
+      let payback;
+      if (net <= 0) {
+        payback = "ezekkel a számokkal nem térül meg";
+      } else {
+        const months = plan.setup / net;
+        payback = months <= 1 ? "az első hónapban" : "kb. " + Math.ceil(months) + " hónap alatt";
+      }
+      $("roiPayback").textContent = payback;
+      $("roiYear").textContent = fmtSigned(year);
     }
 
-    lostLeadsRange.addEventListener('input', updateRoi);
-    marginRange.addEventListener('input', updateRoi);
+    [roiLeads, roiRate, roiMargin].forEach((el) => el.addEventListener("input", updateRoi));
+    document.querySelectorAll('input[name="roiPlan"]').forEach((el) => el.addEventListener("change", updateRoi));
 
-    // Modálok kezelése
-    document.querySelectorAll('[data-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.modal);
-        if (target) target.classList.add('open');
+    // =========================================================================
+    // MODÁLOK
+    // =========================================================================
+    let lastFocus = null;
+    function openModal(modal) {
+      lastFocus = document.activeElement;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      const closeBtn = modal.querySelector("[data-close]");
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeModals() {
+      const opened = document.querySelectorAll(".modal-backdrop.open");
+      if (!opened.length) return;
+      opened.forEach((m) => m.classList.remove("open"));
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    document.querySelectorAll("[data-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = $(btn.dataset.modal);
+        if (target) openModal(target);
       });
     });
-
-    document.querySelectorAll('.modal-backdrop').forEach(modal => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal || e.target.hasAttribute('data-close')) {
-          modal.classList.remove('open');
-        }
+    document.querySelectorAll(".modal-backdrop").forEach((modal) => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal || e.target.hasAttribute("data-close")) closeModals();
       });
     });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-      }
-    });
+    // =========================================================================
+    // INDÍTÁS
+    // =========================================================================
+    messageInput.value = INDUSTRIES.fogaszat.message;
+    renderPreview();
+    updateRoi();
+  })();
   </script>
 </body>
 </html>
