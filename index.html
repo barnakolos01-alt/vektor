@@ -1031,14 +1031,25 @@
     // ---------- Küldés ----------
     function buildPayload() {
       const def = currentIndustry();
+      const email = emailInput.value.trim();
+      const company = companyInput.value.trim();
+      const leadName = nameInput.value.trim() || "Érdeklődő";
+      const leadMessage = messageInput.value.trim() || def.message;
+      const modeLabel = def.mode === "calendar" ? "Naptáras mód" : "Visszahívós mód";
+
       return {
-        companyName: companyInput.value.trim(),
+        companyName: company,
+        company_name: company,
         industry: def.payloadIndustry,
-        mode: def.mode === "calendar" ? "Naptáras mód" : "Visszahívós mód",
-        leadName: nameInput.value.trim() || "Érdeklődő",
+        mode: modeLabel,
+        leadName: leadName,
+        lead_name: leadName,
         leadPhone: "",
-        leadEmail: emailInput.value.trim(),
-        leadMessage: messageInput.value.trim() || def.message,
+        lead_phone: "",
+        leadEmail: email,
+        lead_email: email,
+        leadMessage: leadMessage,
+        lead_message: leadMessage,
         source: "vektorrendszer.hu_demo"
       };
     }
