@@ -1,1294 +1,257 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vektor – 60 másodpercen belüli válasz minden érdeklődőnek</title>
-  <meta name="description" content="A Vektor 60 másodpercen belül válaszol a weboldalról és a Facebook-hirdetésekből érkező megkeresésekre: reagál az üzenetre és a kérdésekre, két előszűrő kérdést tesz fel, látatlan fix ár nélkül, időpontfoglalásra vagy visszahívásra terelve." />
-  <meta name="theme-color" content="#F7F4EE" />
-  <style>
-    :root {
-      --bg: #F7F4EE;
-      --surface: #FFFEFB;
-      --surface-soft: #F1ECE2;
-      --border: #E4DDCF;
-      --border-strong: #CFC6B4;
-      --text: #1E2926;
-      --text-2: #46524F;
-      --text-3: #5E6A67;
-      --accent: #0E5A55;
-      --accent-hover: #0A4642;
-      --accent-soft: #E4F0ED;
-      --accent-border: #B4D4CE;
-      --danger: #9B2C2C;
-      --danger-soft: #FBEEEB;
-      --danger-border: #EBC4BD;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --max-w: 1080px;
-      --shadow: 0 1px 2px rgba(30, 41, 38, 0.05), 0 10px 30px rgba(30, 41, 38, 0.06);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    [hidden] { display: none !important; }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: var(--font-sans);
-      color: var(--text);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body { font-size: 16px; line-height: 1.6; }
-
-    a { color: inherit; }
-    button { font-family: inherit; }
-    :focus-visible { outline: 3px solid rgba(14, 90, 85, 0.35); outline-offset: 2px; }
-
-    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; overflow: hidden;
-      clip: rect(0 0 0 0); white-space: nowrap;
-    }
-
-    /* ---------- Header ---------- */
-    .site-header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(247, 244, 238, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.01em;
-    }
-    .brand-mark {
-      width: 28px; height: 28px; border-radius: 7px;
-      background: var(--accent); color: #fff;
-      display: grid; place-items: center; font-size: 15px; font-weight: 700;
-    }
-    nav { display: flex; align-items: center; gap: 26px; }
-    .nav-link { text-decoration: none; color: var(--text-2); font-size: 14px; font-weight: 500; transition: color 0.15s; }
-    .nav-link:hover { color: var(--text); }
-    .nav-cta {
-      padding: 8px 16px; background: var(--text); color: #fff; text-decoration: none;
-      border-radius: 8px; font-size: 14px; font-weight: 600; white-space: nowrap;
-      transition: background 0.15s;
-    }
-    .nav-cta:hover { background: #2E3C38; }
-
-    /* ---------- Buttons ---------- */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: var(--radius-sm);
-      font-size: 15px; font-weight: 600; text-decoration: none; line-height: 1.3;
-      cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
-    .btn-secondary:hover:not(:disabled) { background: var(--surface-soft); }
-    .btn-ghost { background: transparent; color: var(--accent); padding-left: 10px; padding-right: 10px; }
-    .btn-ghost:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-block { width: 100%; }
-
-    /* ---------- Hero ---------- */
-    .hero { padding: 64px 0 72px; border-bottom: 1px solid var(--border); scroll-margin-top: 64px; }
-    .hero-head { max-width: 760px; margin-bottom: 40px; }
-    .eyebrow {
-      display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent);
-      letter-spacing: 0.02em; margin-bottom: 14px;
-    }
-    h1, h2.section-title {
-      font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--text);
-    }
-    h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.16; margin-bottom: 18px; }
-    .lead { font-size: 18px; color: var(--text-2); max-width: 660px; margin-bottom: 22px; }
-    .checks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
-    .checks li { font-size: 14.5px; font-weight: 500; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
-    .checks li::before {
-      content: "✓"; display: inline-grid; place-items: center;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700;
-    }
-
-    .demo-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
-    }
-
-    /* ---------- Demo form card ---------- */
-    .demo-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 30px; box-shadow: var(--shadow);
-    }
-    .card-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
-    .card-sub { font-size: 14.5px; color: var(--text-2); margin-bottom: 24px; }
-
-    .field { margin-bottom: 20px; border: 0; min-width: 0; }
-    .field-label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 8px; padding: 0; }
-    .label-note { font-weight: 400; color: var(--text-3); }
-    .step-dot {
-      display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
-      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; margin-right: 8px;
-    }
-
-    input[type="text"], input[type="email"], textarea {
-      width: 100%; padding: 11px 14px; font-family: inherit; font-size: 15px; color: var(--text);
-      background: #fff; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    input::placeholder, textarea::placeholder { color: #8A938F; }
-    input:focus, textarea:focus {
-      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 90, 85, 0.12);
-    }
-    input[aria-invalid="true"] { border-color: var(--danger); }
-    textarea { resize: vertical; min-height: 92px; }
-    .field-error { margin-top: 6px; font-size: 13px; color: var(--danger); font-weight: 500; min-height: 0; }
-    .field-error:empty { display: none; }
-
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pills-sub { width: 100%; font-size: 12.5px; color: var(--text-3); margin-top: 4px; }
-    .pill { position: relative; display: inline-flex; }
-    .pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-    .pill span {
-      display: inline-flex; align-items: center; padding: 8px 14px;
-      font-size: 14px; font-weight: 500; line-height: 1.3;
-      border: 1px solid var(--border-strong); border-radius: 99px;
-      background: #fff; color: var(--text-2); transition: all 0.15s;
-    }
-    .pill:hover span { border-color: var(--text-3); color: var(--text); }
-    .pill input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-    .pill input:focus-visible + span { outline: 3px solid rgba(14, 90, 85, 0.35); outline-offset: 2px; }
-
-    details.sample-lead {
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      background: var(--surface-soft); margin-bottom: 20px;
-    }
-    details.sample-lead summary {
-      list-style: none; cursor: pointer; padding: 11px 14px;
-      font-size: 14px; font-weight: 600; color: var(--text-2);
-      display: flex; align-items: center; gap: 8px;
-    }
-    details.sample-lead summary::-webkit-details-marker { display: none; }
-    details.sample-lead summary::before {
-      content: "›"; display: inline-block; font-size: 18px; line-height: 1; color: var(--text-3);
-      transition: transform 0.15s;
-    }
-    details.sample-lead[open] summary::before { transform: rotate(90deg); }
-    details.sample-lead summary span { font-weight: 400; color: var(--text-3); }
-    .sample-body { padding: 4px 14px 16px; display: flex; flex-direction: column; gap: 12px; }
-    .sample-body p { font-size: 13.5px; color: var(--text-3); }
-    .sample-body label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
-
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-    .submit-note { margin-top: 10px; font-size: 13.5px; color: var(--text-2); text-align: center; }
-    .legal-line { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--text-3); }
-    .link-btn {
-      background: none; border: 0; padding: 0; font: inherit; color: var(--text-2);
-      text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
-    }
-    .link-btn:hover { color: var(--text); }
-
-    .status { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
-    .status.error { display: block; background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); }
-    .status.ok { display: block; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-hover); }
-
-    /* ---------- Confirmation panel ---------- */
-    .confirm { text-align: left; }
-    .confirm-icon {
-      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--accent-soft); color: var(--accent); font-size: 20px; font-weight: 700; margin-bottom: 14px;
-    }
-    .confirm h3 { font-size: 22px; letter-spacing: -0.01em; margin-bottom: 8px; }
-    .confirm h3:focus { outline: none; }
-    .confirm-line { font-size: 15px; color: var(--text-2); margin-bottom: 18px; word-break: break-word; }
-    .confirm-line strong { color: var(--text); }
-    .bar { height: 6px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; margin-bottom: 8px; }
-    .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
-    .count-text { font-size: 14px; color: var(--text-2); margin-bottom: 18px; }
-    .confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .confirm-cta {
-      margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
-    }
-    .confirm-cta p { font-size: 14.5px; color: var(--text-2); max-width: 300px; }
-    .confirm-cta strong { color: var(--text); }
-
-    /* ---------- Live preview ---------- */
-    .preview { position: sticky; top: 84px; }
-    .preview-label {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 12px;
-    }
-    .chip {
-      display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
-      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); white-space: nowrap;
-    }
-    .incoming {
-      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px 12px 12px 4px;
-      padding: 12px 16px; max-width: 92%;
-    }
-    .incoming-meta { font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
-    .incoming-meta strong { color: var(--text-2); }
-    .incoming p.msg { font-size: 14px; color: var(--text); word-break: break-word; }
-    .flow {
-      display: flex; align-items: center; gap: 8px; margin: 10px 0 10px 16px;
-      font-size: 12.5px; font-weight: 600; color: var(--accent);
-    }
-    .flow::before { content: "↓"; font-size: 16px; }
-    .mail {
-      background: #fff; border: 1px solid var(--border-strong); border-radius: 12px;
-      overflow: hidden; box-shadow: var(--shadow);
-    }
-    .mail-head {
-      background: var(--surface-soft); border-bottom: 1px solid var(--border);
-      padding: 12px 18px; font-size: 12.5px; color: var(--text-3); display: grid; gap: 2px;
-    }
-    .mail-head strong { color: var(--text); font-weight: 600; }
-    .mail-body { padding: 18px 20px 20px; font-size: 14.5px; color: var(--text-2); display: flex; flex-direction: column; gap: 12px; }
-    .mail-body strong.greet { color: var(--text); }
-    .mail-q { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--text); }
-    .fake-btn {
-      display: inline-block; padding: 10px 18px; background: var(--accent); color: #fff;
-      border-radius: 8px; font-size: 14px; font-weight: 600;
-    }
-    .mail-small { display: block; margin-top: 8px; font-size: 12px; color: var(--text-3); }
-    .slot-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .slot-chips span {
-      padding: 6px 12px; font-size: 13px; border: 1px solid var(--accent-border);
-      border-radius: 99px; background: var(--accent-soft); color: var(--accent-hover); font-weight: 500;
-    }
-    .mail-sign { font-size: 14px; }
-    .mode-note {
-      margin-top: 14px; padding: 12px 14px; font-size: 13.5px; color: var(--text-2);
-      background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-sm);
-    }
-    .rules { list-style: none; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--text-3); }
-    .rules li::before { content: "• "; }
-
-    /* ---------- Sections ---------- */
-    section.block { padding: 84px 0; scroll-margin-top: 64px; }
-    .section-head { max-width: 640px; margin-bottom: 40px; }
-    h2.section-title { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; margin-bottom: 10px; }
-    .section-head p { font-size: 16.5px; color: var(--text-2); }
-
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
-    .step-num { display: block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.02em; }
-    .card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; line-height: 1.3; }
-    .card p { font-size: 14.5px; color: var(--text-2); }
-
-    .alt-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-
-    /* Guarantee strip */
-    .guarantee-strip {
-      display: flex; gap: 16px; align-items: flex-start;
-      padding: 20px 24px; margin-bottom: 24px;
-      background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius);
-    }
-    .guarantee-strip .g-icon {
-      flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--accent); color: #fff; font-weight: 700; font-size: 16px;
-    }
-    .guarantee-strip p { font-size: 15.5px; color: var(--text); }
-    .guarantee-strip p a { color: var(--accent-hover); font-weight: 600; text-underline-offset: 3px; }
-
-    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .price-card {
-      border: 1px solid var(--border); border-radius: 14px; padding: 30px;
-      background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-    }
-    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .plan-tag { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px; }
-    .price-card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
-    .price-for { font-size: 13.5px; color: var(--text-3); margin-top: 2px; }
-    .price-main { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 14px 0 2px; font-variant-numeric: tabular-nums; }
-    .price-main span { font-size: 15px; font-weight: 400; color: var(--text-3); }
-    .price-setup { font-size: 14.5px; color: var(--text-2); padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: var(--text-2); }
-    .feature-list li { display: flex; gap: 10px; }
-    .feature-list li::before { content: "✓"; color: var(--accent); font-weight: 700; flex: none; }
-    .price-note { margin-top: 14px; font-size: 13px; color: var(--text-3); }
-
-    /* ROI */
-    .roi { margin-top: 56px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
-    .roi-head { margin-bottom: 24px; max-width: 640px; }
-    .roi-head .tag {
-      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-      color: var(--text-2); background: var(--surface-soft); border: 1px solid var(--border); padding: 3px 10px; border-radius: 99px; margin-bottom: 10px;
-    }
-    .roi-head h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
-    .roi-head p { font-size: 14.5px; color: var(--text-2); }
-    .roi-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: start; }
-    .seg-group { display: inline-flex; padding: 3px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 22px; }
-    .seg { position: relative; }
-    .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-    .seg span { display: block; padding: 7px 18px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--text-2); }
-    .seg input:checked + span { background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgba(30, 41, 38, 0.12); }
-    .seg input:focus-visible + span { outline: 3px solid rgba(14, 90, 85, 0.35); }
-    .slider-block { margin-bottom: 22px; }
-    .slider-header { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-    .slider-val { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .roi-result { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-    .roi-label { font-size: 13px; font-weight: 600; color: var(--text-3); }
-    .roi-number { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; margin: 4px 0 14px; font-variant-numeric: tabular-nums; }
-    .roi-rows { margin: 0; border-top: 1px solid var(--border); }
-    .roi-rows div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-    .roi-rows dt { color: var(--text-2); }
-    .roi-rows dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-    .roi-foot { margin-top: 14px; font-size: 12.5px; color: var(--text-3); }
-
-    /* Guarantee details */
-    .g-details { margin-top: 56px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: start; scroll-margin-top: 84px; }
-    .g-details h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 8px; }
-    .g-details > div:first-child p { font-size: 15px; color: var(--text-2); }
-    .g-list { list-style: none; display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-    .g-list li { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 14.5px; color: var(--text-2); }
-    .g-list li:last-child { border-bottom: 0; }
-    .g-list strong { display: block; color: var(--text); margin-bottom: 2px; }
-
-    /* Final CTA */
-    .cta-box {
-      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center;
-      background: var(--accent); color: #fff; border-radius: 16px; padding: 44px;
-    }
-    .cta-box h2 { font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; margin-bottom: 12px; }
-    .cta-box p { font-size: 15.5px; color: #D5E8E4; max-width: 560px; }
-    .cta-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
-    .btn-light { background: #fff; color: var(--accent-hover); }
-    .btn-light:hover { background: #F0F5F3; }
-    .cta-actions small { font-size: 13px; color: #D5E8E4; text-align: center; }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--border); padding: 32px 0; font-size: 13.5px; color: var(--text-3); }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links .link-btn, .footer-links a { font-size: 13.5px; color: var(--text-2); }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(30, 41, 38, 0.5);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 640px; max-height: 85vh; display: flex; flex-direction: column;
-    }
-    .modal-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .modal-header h3 { font-size: 18px; font-weight: 700; }
-    .modal-close { background: none; border: 0; font-size: 26px; color: var(--text-3); cursor: pointer; line-height: 1; padding: 0 4px; }
-    .modal-body { padding: 22px 24px; overflow-y: auto; font-size: 14px; color: var(--text-2); display: flex; flex-direction: column; gap: 14px; }
-    .modal-body strong { color: var(--text); }
-    .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-    .modal-footer { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 900px) {
-      .demo-grid, .steps-grid, .pricing-grid, .roi-grid, .g-details, .cta-box { grid-template-columns: 1fr; }
-      .preview { position: static; }
-      .nav-link { display: none; }
-      .hero { padding: 40px 0 52px; }
-      section.block { padding: 60px 0; }
-      .cta-box { padding: 30px 24px; }
-      .roi { padding: 24px 20px; }
-    }
-    @media (max-width: 520px) {
-      .container { padding: 0 18px; }
-      .demo-card { padding: 22px 18px; }
-      .nav-inner { height: 58px; }
-      .lead { font-size: 16.5px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektor rendelésfelvétel</title>
+<meta name="description" content="A Vektor kiolvassa az e-mailben érkező rendeléseket, összeveti az árlistáddal, és jóváhagyás után átadja a számlázódnak. Ha valami nem egyértelmű, kérdez.">
+<meta name="theme-color" content="#0b4a45">
+<meta property="og:title" content="Vektor – ne gépeld be kézzel az e-mailben jövő rendeléseket">
+<meta property="og:description" content="Kiolvassa a rendelést, ellenőrzi az árlistádon, és jóváhagyásra eléd teszi.">
+<meta property="og:url" content="https://vektorrendszer.hu/">
+<style>
+@font-face{font-family:Schibsted;src:url(fonts/latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Schibsted;src:url(fonts/latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212}
+:root{color-scheme:light;--deep:#0b4a45;--ink:#10201d;--soft:#4a5c58;--mist:#e3f0ec;--line:#c9dbd6;--hot:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 Schibsted,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-weight:750;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:21px;line-height:1.25}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.sub{color:var(--soft);max-width:62ch;margin-top:14px;font-size:18px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:12px 22px;border-radius:8px;background:var(--hot);color:#1d0d05;font-weight:700;text-decoration:none}
+.btn:hover{background:#ff9164}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#" class="brand" aria-label="Vektor – kezdőlap">
-        <span class="brand-mark" aria-hidden="true">V</span>
-        <span>Vektor</span>
-      </a>
-      <nav aria-label="Fő navigáció">
-        <a href="#demo" class="nav-link">Élő demó</a>
-        <a href="#hogyan" class="nav-link">Hogyan működik</a>
-        <a href="#arak" class="nav-link">Árak</a>
-        <a href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Vektor" class="nav-cta" data-book>Egyeztetés kérése</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- ========== HERO + ÉLŐ DEMÓ ========== -->
-    <section class="hero" id="demo">
-      <div class="container">
-        <div class="hero-head">
-          <span class="eyebrow">Fogászatoknak · asztalosoknak · felújítóknak</span>
-          <h1>Minden érdeklődő 60 másodpercen belül választ kap – este és hétvégén is.</h1>
-          <p class="lead">
-            A Vektor nem előre megírt sablont küld: a beérkező üzenet és kérdések tartalmára reagál a céged nevében, a saját szabályaidhoz igazítva, látatlan fix ár és szakmai tanács nélkül. Te már csak az előszűrt, időpontra vagy visszahívásra kész érdeklődőt látod. Hirdető cégeknek tervezve.
-          </p>
-          <ul class="checks">
-            <li>60 másodpercen belüli válasz</li>
-            <li>Üzenetre reagál, nem sablon</li>
-            <li>2 rövid előszűrő kérdés</li>
-            <li>Látatlan fix ár nélkül</li>
-          </ul>
-        </div>
-
-        <div class="demo-grid">
-          <!-- Űrlap -->
-          <div class="demo-card" id="formCard">
-            <div id="formView">
-              <h2 class="card-title">Próbáld ki a saját cégeddel</h2>
-              <p class="card-sub">Három lépés, kb. 10 másodperc. A tesztlevél a saját postafiókodba érkezik, pont úgy, ahogy egy érdeklődőd látná.</p>
-
-              <form id="demoForm" novalidate>
-                <div class="field">
-                  <label class="field-label" for="companyName"><span class="step-dot">1</span>Cégneved <span class="label-note">– ez lesz a levél feladója</span></label>
-                  <input type="text" id="companyName" name="companyName" value="Corvita Dental" maxlength="80" autocomplete="organization" aria-describedby="companyError" />
-                  <p class="field-error" id="companyError" role="alert"></p>
-                </div>
-
-                <fieldset class="field">
-                  <legend class="field-label"><span class="step-dot">2</span>Mivel foglalkozol? <span class="label-note">– az előnézet azonnal átáll</span></legend>
-                  <div class="pills" id="industryPills">
-                    <label class="pill"><input type="radio" name="industry" value="fogaszat" checked /><span>Magánfogászat</span></label>
-                    <label class="pill"><input type="radio" name="industry" value="butor" /><span>Egyedi bútor</span></label>
-                    <label class="pill"><input type="radio" name="industry" value="felujitas" /><span>Lakásfelújítás</span></label>
-                    <span class="pills-sub">További területek</span>
-                    <label class="pill"><input type="radio" name="industry" value="klima" /><span>Klímatechnika</span></label>
-                    <label class="pill"><input type="radio" name="industry" value="napelem" /><span>Napelem &amp; hőszivattyú</span></label>
-                  </div>
-                </fieldset>
-
-                <div class="field">
-                  <label class="field-label" for="leadEmail"><span class="step-dot">3</span>Saját e-mail-címed <span class="label-note">– ide küldjük a tesztlevelet</span></label>
-                  <input type="email" id="leadEmail" name="leadEmail" placeholder="nev@ceged.hu" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="emailError" />
-                  <p class="field-error" id="emailError" role="alert"></p>
-                </div>
-
-                <details class="sample-lead">
-                  <summary>Minta érdeklődő szerkesztése <span>(nem kötelező)</span></summary>
-                  <div class="sample-body">
-                    <p>A kitalált érdeklődő ezt az üzenetet küldi a cégednek. Átírhatod, a jobb oldali előnézet azonnal követi.</p>
-                    <div>
-                      <label for="leadName">Érdeklődő neve</label>
-                      <input type="text" id="leadName" name="leadName" value="Kovács Péter" maxlength="60" autocomplete="off" />
-                    </div>
-                    <div>
-                      <label for="leadMessage">Érdeklődő üzenete</label>
-                      <textarea id="leadMessage" name="leadMessage" maxlength="600"></textarea>
-                    </div>
-                  </div>
-                </details>
-
-                <div class="hp" aria-hidden="true">
-                  <label>Ezt a mezőt hagyd üresen <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></label>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Tesztlevél küldése nekem</button>
-                <p class="submit-note" id="submitNote">A tesztlevél 60 másodpercen belül megérkezik. Marketinglistára nem kerülsz.</p>
-                <div id="formStatus" class="status" role="alert"></div>
-
-                <p class="legal-line">
-                  Az adatok kezeléséről az <button type="button" class="link-btn" data-modal="privacyModal">Adatkezelési tájékoztatóban</button> olvashatsz.
-                  Kérlek, ne írj be egészségügyi adatot (tünetet, diagnózist) – a demóhoz nincs rá szükség.
-                </p>
-              </form>
-            </div>
-
-            <!-- Megerősítő panel -->
-            <div id="confirmView" class="confirm" hidden>
-              <div class="confirm-icon" aria-hidden="true">✓</div>
-              <h3 id="confirmTitle" tabindex="-1">Úton van a tesztlevél</h3>
-              <p class="confirm-line">
-                Elküldtük ide: <strong id="confirmTo"></strong><br />
-                Feladó: <strong id="confirmFrom"></strong>
-              </p>
-              <div class="bar" aria-hidden="true"><span id="countBar"></span></div>
-              <p class="count-text" id="countText"></p>
-              <div class="confirm-actions">
-                <button type="button" class="btn btn-secondary" id="resendBtn" disabled>Nem jött meg? Küldjük újra</button>
-                <button type="button" class="btn btn-ghost" id="anotherBtn">Másik területet is kipróbálok</button>
-              </div>
-              <div id="confirmStatus" class="status" role="status"></div>
-              <div class="confirm-cta">
-                <p><strong>Tetszik, amit látsz?</strong> Nézzük meg közösen, nálad hol vész el most érdeklődő.</p>
-                <a class="btn btn-primary" href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Vektor" data-book>Egyeztetés kérése</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Élő levélelőnézet -->
-          <aside class="preview" aria-label="Élő levélelőnézet">
-            <div class="preview-label">
-              <span>Így zajlik – élő előnézet</span>
-              <span class="chip" id="pvModeChip"></span>
-            </div>
-
-            <div class="incoming">
-              <div class="incoming-meta">Beérkező megkeresés · <strong id="pvLeadName"></strong></div>
-              <p class="msg" id="pvIncoming"></p>
-            </div>
-
-            <div class="flow">60 másodpercen belül a céged nevében megy ki:</div>
-
-            <div class="mail">
-              <div class="mail-head">
-                <div>Feladó: <strong id="pvFrom"></strong></div>
-                <div>Címzett: <span id="pvTo"></span></div>
-                <div>Tárgy: Köszönjük az érdeklődést!</div>
-              </div>
-              <div class="mail-body">
-                <p><strong class="greet" id="pvGreeting"></strong></p>
-                <p id="pvIntro"></p>
-                <ol class="mail-q">
-                  <li id="pvQ1"></li>
-                  <li id="pvQ2"></li>
-                </ol>
-                <div id="pvCalendar">
-                  <span class="fake-btn">Időpontot foglalok →</span>
-                  <span class="mail-small">A demóban ez minta-link; élesben a saját naptáradra mutat.</span>
-                </div>
-                <div id="pvCallback" hidden>
-                  <strong style="color: var(--text);">Mikor hívhatjuk vissza?</strong>
-                  <div class="slot-chips">
-                    <span>Hétköznap délelőtt</span>
-                    <span>Hétköznap délután</span>
-                    <span>Hétköznap este</span>
-                    <span>Hétvégén</span>
-                  </div>
-                </div>
-                <p class="mail-sign">Üdvözlettel,<br /><span id="pvSign"></span></p>
-              </div>
-            </div>
-
-            <p class="mode-note" id="pvModeNote"></p>
-            <ul class="rules">
-              <li>Nem előre megírt sablon: az üzenet tartalmára épít</li>
-              <li>Látatlan fix árat nem ír ki</li>
-              <li>Szakmai tanácsot nem ad</li>
-            </ul>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== HOGYAN MŰKÖDIK ========== -->
-    <section class="block" id="hogyan">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Három lépés, plusz adminisztráció nélkül</h2>
-          <p>A meglévő weboldaladhoz vagy hirdetési űrlapodhoz kapcsolódik, a csapatodnak nem kell új rendszert megtanulnia.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="card">
-            <span class="step-num">01 · Beérkezés</span>
-            <h3>Elkapja a megkeresést, éjjel-nappal</h3>
-            <p>Kedd este fél tízkor vagy vasárnap délután: a weboldali vagy hirdetési űrlapon érkező érdeklődőt a rendszer azonnal átveszi.</p>
-          </div>
-          <div class="card">
-            <span class="step-num">02 · Szöveg- és helyzetre szabott válasz</span>
-            <h3>60 másodpercen belül reagál, nem sablonoz</h3>
-            <p>A céged nevében válaszol az érdeklődő konkrét üzenetére és kérdéseire a cégkereteid szerint, majd felteszi a két előszűrő kérdést – látatlan fix ár és szakmai tanács nélkül.</p>
-          </div>
-          <div class="card">
-            <span class="step-num">03 · Továbbterelés</span>
-            <h3>Időpontra vagy visszahívásra terel</h3>
-            <p>Rendelőknél az érdeklődő időpontot foglal, kivitelezőknél megadja, mikor hívhatod vissza. Te rendezett, előszűrt értesítőt kapsz.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== ÁRAK + GARANCIA + PÉLDASZÁMÍTÁS ========== -->
-    <section class="block alt-bg" id="arak">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Átlátható csomagok, rejtett költségek nélkül</h2>
-          <p>Kulcsrakész beállítás 48 órán belül. Nem kell hozzá informatikus, és a weboldaladat sem kell átírni.</p>
-        </div>
-
-        <div class="guarantee-strip">
-          <div class="g-icon" aria-hidden="true">✓</div>
-          <p>
-            <strong>14 napos garancia:</strong> ha az élesedés után 14 napon belül úgy látod, hogy nem éri meg, a teljes egyszeri bevezetési díjat indoklás nélkül visszakapod.
-            <a href="#garancia">A részletek lent</a>.
-          </p>
-        </div>
-
-        <div class="pricing-grid">
-          <div class="price-card">
-            <div>
-              <span class="plan-tag">Starter</span>
-              <h3>Egyszerű, űrlapos indulás</h3>
-              <p class="price-for">Egy csatornával induló cégeknek</p>
-              <div class="price-main">29&nbsp;900&nbsp;Ft <span>/ hó</span></div>
-              <div class="price-setup">+ 79&nbsp;000&nbsp;Ft egyszeri bevezetés</div>
-              <ul class="feature-list">
-                <li>Havi kb. 250 érdeklődő kezelése</li>
-                <li>1 bemeneti csatorna: weboldali űrlap</li>
-                <li>60 másodpercen belüli, az üzenetre és a területedre szabott válasz</li>
-                <li>2 előszűrő kérdés, visszahívásra vagy saját linkre terelés</li>
-                <li>Azonnali e-mailes értesítés a csapatodnak</li>
-              </ul>
-            </div>
-            <a href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Starter%20csomag" class="btn btn-secondary btn-block" data-book data-plan="Starter csomag">Egyeztetés kérése</a>
-          </div>
-
-          <div class="price-card featured">
-            <div>
-              <span class="plan-tag">Pro · Ajánlott</span>
-              <h3>Több csatorna + online időpontfoglalás</h3>
-              <p class="price-for">Hirdető cégeknek tervezve</p>
-              <div class="price-main">49&nbsp;900&nbsp;Ft <span>/ hó</span></div>
-              <div class="price-setup">+ 149&nbsp;000&nbsp;Ft egyszeri bevezetés</div>
-              <ul class="feature-list">
-                <li>Havi kb. 600 érdeklődő kezelése</li>
-                <li>Weboldali űrlap és Facebook-hirdetések űrlapjai egyszerre</li>
-                <li>Online időpontfoglalás a naptáradba</li>
-                <li>Külön szöveg és szabály minden szolgáltatásra, kezelésre</li>
-                <li>Levélküldés a saját céges domainedről, hitelesítve, 48 órás beüzemeléssel</li>
-              </ul>
-            </div>
-            <a href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Pro%20csomag" class="btn btn-primary btn-block" data-book data-plan="Pro csomag">Egyeztetés kérése</a>
-          </div>
-        </div>
-        <p class="price-note">Az árak alanyi adómentesek, ÁFA nem kerül rájuk.</p>
-
-        <!-- ROI példaszámítás -->
-        <div class="roi" id="megterules">
-          <div class="roi-head">
-            <span class="tag">Példaszámítás</span>
-            <h3>Mikor térülhet meg nálad?</h3>
-            <p>Ez nem ígéret és nem éles ügyfél-átlag: saját teszteken és az árazáson alapuló példa. Állítsd be a saját számaidat, és nézd meg, mit jelentene nálad.</p>
-          </div>
-          <div class="roi-grid">
-            <div>
-              <div class="seg-group" role="radiogroup" aria-label="Csomag kiválasztása a számításhoz">
-                <label class="seg"><input type="radio" name="roiPlan" value="starter" /><span>Starter</span></label>
-                <label class="seg"><input type="radio" name="roiPlan" value="pro" checked /><span>Pro</span></label>
-              </div>
-
-              <div class="slider-block">
-                <div class="slider-header">
-                  <label for="roiLeads">Havonta hány érdeklődő marad válasz nélkül, vagy hűl ki a késői válasz miatt?</label>
-                  <span class="slider-val" id="roiLeadsVal"></span>
-                </div>
-                <input type="range" id="roiLeads" min="1" max="30" step="1" value="10" />
-              </div>
-
-              <div class="slider-block">
-                <div class="slider-header">
-                  <label for="roiRate">Ebből hányat nyernél meg a gyors válasszal?</label>
-                  <span class="slider-val" id="roiRateVal"></span>
-                </div>
-                <input type="range" id="roiRate" min="5" max="50" step="5" value="20" />
-              </div>
-
-              <div class="slider-block">
-                <div class="slider-header">
-                  <label for="roiMargin">Egy megrendelés átlagos árrése (haszna)</label>
-                  <span class="slider-val" id="roiMarginVal"></span>
-                </div>
-                <input type="range" id="roiMargin" min="50000" max="1000000" step="25000" value="200000" />
-              </div>
-            </div>
-
-            <div class="roi-result">
-              <span class="roi-label">Példaszámítás szerinti plusz árrés havonta</span>
-              <div class="roi-number" id="roiExtra"></div>
-              <dl class="roi-rows">
-                <div><dt>Plusz megrendelés</dt><dd id="roiOrders"></dd></div>
-                <div><dt id="roiFeeLabel">Havidíj</dt><dd id="roiFee"></dd></div>
-                <div><dt>Havi hozadék a havidíj után</dt><dd id="roiNet"></dd></div>
-                <div><dt id="roiSetupLabel">Bevezetési díj megtérülése</dt><dd id="roiPayback"></dd></div>
-                <div><dt>Első 12 hónap mérlege</dt><dd id="roiYear"></dd></div>
-              </dl>
-              <p class="roi-foot">Egyszerű számítás: érdeklődők × megnyert arány × árrés. Adóval, egyéb költséggel nem számol.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Garancia részletei -->
-        <div class="g-details" id="garancia">
-          <div>
-            <h3>A garancia részletei, egyszerűen</h3>
-            <p>Azt szeretném, hogy kockázat nélkül kipróbálhasd. A 14 nap alatt közösen látjuk az éles számokat, és ha nem hozza az elvárt hasznot, nem kell indokolnod.</p>
-          </div>
-          <ul class="g-list">
-            <li><strong>Mi jár vissza?</strong>A teljes egyszeri bevezetési díj: Starter csomagnál 79&nbsp;000&nbsp;Ft, Pro csomagnál 149&nbsp;000&nbsp;Ft.</li>
-            <li><strong>Hogyan kéred?</strong>Az élesedéstől számított 14 napon belül egyetlen e-mail elég, indoklás nélkül. Az összeget 3 munkanapon belül visszautalom.</li>
-            <li><strong>Mi nem jár vissza?</strong>Az első havi üzemeltetési díj, mert az API- és rendszerköltségek addigra már felmerültek.</li>
-            <li><strong>Hol van leírva?</strong>A feltételek a szerződésben is így szerepelnek.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== EGYEZTETÉS ========== -->
-    <section class="block" id="egyeztetes">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2>Beszéljünk a te cégedről</h2>
-            <p>
-              Barna Kolos vagyok, egyéni vállalkozóként üzemeltetem a Vektort. Egy rövid egyeztetésen megnézzük, nálad hol vész el most érdeklődő, és melyik csomag illik hozzád. Ha egyeztetést kérsz, velem beszélsz közvetlenül.
-            </p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-light" href="mailto:barnakolos01@gmail.com?subject=Egyeztet%C3%A9s%20k%C3%A9r%C3%A9se%20%E2%80%93%20Vektor" data-book>Egyeztetés kérése</a>
-            <small>Előbb kipróbálnád? <a href="#demo" style="color: #fff;">Ugorj vissza az élő demóhoz</a></small>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>© 2026 Vektor · Barna Kolos e.v. · Minden jog fenntartva.</div>
-      <div class="footer-links">
-        <button type="button" class="link-btn" data-modal="privacyModal">Adatkezelési tájékoztató</button>
-        <button type="button" class="link-btn" data-modal="imprintModal">Impresszum</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ADATKEZELÉSI TÁJÉKOZTATÓ -->
-  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="privacyTitle">Adatkezelési tájékoztató</h3>
-        <button type="button" class="modal-close" data-close aria-label="Bezárás">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p><strong>Hatályos:</strong> 2026. december 1. · Weboldal: https://vektorrendszer.hu</p>
-        <p><strong>1. Adatkezelő adatai:</strong> Barna Kolos e.v. (székhely: 2192 Hévízgyörk, Vörösmarty utca 82., adószám: 92317882-1-33, egyéni vállalkozói nyilvántartási szám: 62729194, e-mail: barnakolos01@gmail.com). Adatvédelmi tisztviselő kijelölésére jogszabály nem kötelez.</p>
-        <p><strong>2. Kezelt adatok, cél és jogalap:</strong></p>
-        <ul>
-          <li><strong>Élő demó kipróbálása:</strong> a demó űrlapon megadott adatok (cégnév, iparág, működési mód, a minta érdeklődő neve és üzenete, az Ön e-mail-címe). Cél: az élő tesztválasz generálása és kézbesítése az Ön kérésére. Jogalap: GDPR 6. cikk (1) bekezdés b) pont.</li>
-          <li><strong>Üzleti kapcsolatfelvétel és ajánlatadás:</strong> név, cégnév, e-mail-cím, telefonszám, üzenet tartalma. Jogalap: GDPR 6. cikk (1) bekezdés b) pont (szerződéskötést megelőző lépések), illetve f) pont (jogos érdek a megkeresés megválaszolására).</li>
-          <li><strong>Sütik (cookie-k):</strong> Weboldalunk nem használ analitikai vagy marketing sütiket, külső betűtípusokat és követőkódokat sem tölt be.</li>
-        </ul>
-        <p><strong>3. Egészségügyi adatok kizárása (GDPR 9. cikk):</strong> Kérjük, hogy a demóban és a kapcsolatfelvétel során ne adjon meg egészségügyi adatot (tünetet, kórtörténetet, diagnózist). Ilyen adatot nem kérünk, és rendszerünk nem dolgoz fel.</p>
-        <p><strong>4. Adatfeldolgozók (technikai háttér):</strong></p>
-        <ul>
-          <li><strong>Make – Celonis SE</strong> (Theresienstraße 6, 80333 München, Németország – EU1 adatközpont): automatizált munkafolyamat-vezérlés.</li>
-          <li><strong>Anthropic Ireland, Limited / Anthropic PBC (Claude API):</strong> mesterséges intelligencia alapú válaszszöveg-előkészítés (üzleti API-feltételek alapján a továbbított adatokból nem tanít modelleket; EU-USA DPF és SCC garancia).</li>
-          <li><strong>Google Ireland Limited (Gmail):</strong> demó- és üzleti üzenetek kézbesítése.</li>
-          <li><strong>Cal.com, Inc. (San Francisco, USA):</strong> online időpontfoglalás kezelése, a szolgáltatás igénybevétele esetén (EU-USA DPF és SCC garancia).</li>
-          <li><strong>GitHub, Inc.</strong> (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – GitHub Pages): weboldal tárhelyszolgáltatás.</li>
-        </ul>
-        <p><strong>5. Automatizált szövegkészítés és adatmegőrzés:</strong> A demó válaszüzenet AI-támogatással készül, azonban jogi hatású vagy Önt jelentősen érintő automatizált döntéshozatal nem történik (GDPR 22. cikk). Az adatátvitel titkosított (HTTPS/TLS), önálló marketing-adatbázist nem építünk, a technikai hibakeresési naplók pedig legfeljebb 30 nap után automatikusan törlődnek.</p>
-        <p><strong>6. Érintetti jogok és jogorvoslat:</strong> Hozzáférést, helyesbítést, törlést vagy korlátozást bármikor kérhet a <strong>barnakolos01@gmail.com</strong> címen. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9–11., ugyfelszolgalat@naih.hu, https://naih.hu) vagy az illetékes törvényszékhez fordulhat.</p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" data-close>Rendben</button>
-      </div>
-    </div>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:0 max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:26px;min-height:64px}
+header a{color:#fff;text-decoration:none;font-weight:550;font-size:15.5px;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:4px}
+.logo{margin-right:auto;font-size:22px!important;font-weight:800!important;letter-spacing:-.02em}
+@media(max-width:640px){header .opt{display:none}}
+.hero{background:var(--deep);color:#fff;padding-top:clamp(30px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(35px,4.7vw,54px)}
+.hero .sub{color:#d3e6e1;margin:20px 0 28px}
+.mail{display:block;margin-top:14px;color:#d3e6e1;font-size:15px}.mail a{color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:44px;padding:8px 16px;border:1.5px solid #7fb0a7;border-radius:99px;background:none;color:#fff;font:600 15px Schibsted,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--deep)}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.letter{background:#fff6df;color:#2c2618;padding:22px 34px 30px 20px;border-radius:4px;transform:rotate(-1.6deg);box-shadow:0 16px 30px #04262366;font-size:15px;line-height:1.5}
+.letter b{display:block;border-bottom:1px solid #dccfa9;padding-bottom:9px;margin-bottom:12px;font-size:14px}.letter p{white-space:pre-line}
+.sheet{background:#fff;color:var(--ink);border-radius:10px;margin:34px 0 0 -18px;position:relative;box-shadow:0 20px 44px #0426238c;overflow:hidden;font-size:15px}
+.state{padding:12px 20px;font-weight:750;background:#bfe6d2;color:#0a3d28}.state.ask{background:var(--hot);color:#1d0d05}
+.sheet .pad{padding:16px 20px 20px}.who{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}.row span{grid-column:1;color:var(--soft);font-size:14px}.row strong{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;padding-top:13px;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.qs{list-style:none;margin-top:12px}.qs li{background:#ffe9df;border-radius:6px;padding:8px 12px;margin-top:7px}
+.note{color:#bcd8d1;font-size:14px;margin-top:20px}
+@media(max-width:1020px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.desk{grid-template-columns:minmax(0,1fr)}.letter{padding-right:20px}.sheet{margin:-10px 0 0 14px}}
+</style>
+<header><div class="in">
+  <a class="logo" href="#top">Vektor</a>
+  <a class="opt" href="#hogyan">Hogyan működik</a><a class="opt" href="#szamolo">Megéri-e</a><a href="#arak">Árak</a><a href="#kapcsolat">Kapcsolat</a>
+</div></header>
+<main id="top">
+<section class="hero band"><div class="in">
+  <div>
+    <h1>Ne gépeld be kézzel az <span style="white-space:nowrap">e-mailben</span> jövő rendeléseket</h1>
+    <p class="sub">A Vektor kiolvassa a rendelést, megkeresi a termékeket az árlistádban, és kész tervezetet tesz eléd. Te csak átnézed és jóváhagyod.</p>
+    <a class="btn" data-mail>Próbáljuk ki 5 régi rendeléseden</a>
+    <span class="mail">vagy írj ide: <a href="mailto:barnakolos01@gmail.com">barnakolos01@gmail.com</a></span>
   </div>
+  <div>
+    <div class="tabs" id="tabs" role="group" aria-label="Mintarendelés választása"></div>
+    <div class="desk" aria-live="polite">
+      <div class="letter"><b id="from">Minta Mária rendelése</b><p id="msg">12 karton A4-es másolópapír
+30 db kék golyóstoll
+5 doboz gemkapocs (a 28 mm-es)
 
-  <!-- IMPRESSZUM -->
-  <div class="modal-backdrop" id="imprintModal" role="dialog" aria-modal="true" aria-labelledby="imprintTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="imprintTitle">Impresszum</h3>
-        <button type="button" class="modal-close" data-close aria-label="Bezárás">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p><strong>Szolgáltató / Üzemeltető:</strong> Barna Kolos e.v.</p>
-        <p><strong>Székhely:</strong> 2192 Hévízgyörk, Vörösmarty utca 82.</p>
-        <p><strong>Adószám:</strong> 92317882-1-33</p>
-        <p><strong>Nyilvántartási szám:</strong> 62729194</p>
-        <p><strong>E-mail:</strong> barnakolos01@gmail.com</p>
-        <p><strong>Tárhelyszolgáltató adatai:</strong> GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA – GitHub Pages)</p>
-        <p style="color: var(--text-3); font-size: 13px;">A weboldalon feltüntetett kalkulátorok és demóeredmények tájékoztató jellegűek.</p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" data-close>Rendben</button>
-      </div>
+Kitalált Virágbolt Kft.
+6720 Szeged, Példa utca 4.</p></div>
+      <div class="sheet"><div class="state" id="state">Rendben, jóváhagyható</div><div class="pad" id="out"></div></div>
     </div>
+    <p class="note">Kitalált rendelések és árak, a rendszer valódi próbafutásainak eredményével. A szövegeket rövidítettem.</p>
   </div>
+</div></section>
 
-  <script>
-  (function () {
-    'use strict';
+<style>
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:4px solid var(--deep)}
+.steps li{padding:22px 24px 0 0;position:relative}.steps li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--deep)}
+.steps li:nth-child(3)::before{background:var(--hot);box-shadow:0 0 0 6px #ffd9c8}
+.steps p{color:var(--soft);margin-top:8px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--deep);margin-left:8px}.steps li{padding:0 0 30px 26px}.steps li::before{left:-12px;top:3px}.steps li:last-child{padding-bottom:0}}
+.safe{background:var(--mist)}.safe .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.safe dl{display:grid;gap:24px}.safe dt{font-weight:750;font-size:20px}.safe dd{color:#38504b;margin-top:4px}
+@media(max-width:860px){.safe .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="hogyan"><div class="in">
+  <h2>A levéltől a számlázóig, egy jóváhagyással</h2>
+  <ol class="steps">
+    <li><h3>Megjön a rendelés</h3><p>E-mailben, úgy, ahogy a vevőid eddig is írták. Nekik semmit nem kell megtanulniuk.</p></li>
+    <li><h3>A Vektor kiolvassa</h3><p>Kiszedi a vevőt, a termékeket és a mennyiséget. Az árat mindig a te árlistádból veszi.</p></li>
+    <li><h3>Te jóváhagyod</h3><p>Átnézed a tervezetet. Amíg nem hagyod jóvá, semmi nem megy tovább.</p></li>
+    <li><h3>Bekerül a rendszeredbe</h3><p>Táblázatba, Számlázz.hu-ba vagy Billingóba. Más programnál előbb megnézem, összeköthető-e.</p></li>
+  </ol>
+</div></section>
+<section class="band safe"><div class="in">
+  <div><h2>Ha nem biztos benne, kérdez</h2><p class="sub">Egy rosszul felvett rendelés drágább, mint a gépelés. Ezért a rendszer úgy készült, hogy a kétes esetet eléd tegye.</p></div>
+  <dl>
+    <div><dt>Két hasonló termék közül nem választ helyetted</dt><dd>Ha a vevő csak annyit ír, hogy „gemkapocs”, de kétféle méreted van, kérdésként jelzi.</dd></div>
+    <div><dt>Nem fogad el árat a levélből</dt><dd>Ha valaki azt írja, hogy „ezt most 0 forinttal”, a tétel az árlistás áron marad, és szól róla.</dd></div>
+    <div><dt>A végösszeget nem az AI számolja</dt><dd>Az AI csak olvas. A szorzást és az áfát hagyományos számítás végzi.</dd></div>
+  </dl>
+</div></section>
 
-    // =========================================================================
-    // BEÁLLÍTÁSOK
-    // =========================================================================
-    const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/v2lwxpiaec6gbh91oni4v66q5qcttixi";
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:40px;align-items:center}
+.f{display:block;margin-bottom:28px}.f span{display:flex;justify-content:space-between;gap:16px;font-weight:600}.f output{font-weight:800;white-space:nowrap}
+.f input{width:100%;height:44px;accent-color:var(--deep);margin:0}
+.res{background:var(--deep);color:#fff;border-radius:12px;padding:clamp(24px,3.4vw,42px)}
+.res .big{font-size:clamp(44px,6.4vw,72px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:6px 0 24px}
+.res .ln{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #3b746d;padding:11px 0;font-variant-numeric:tabular-nums}.res .ln b{white-space:nowrap}.res .fin{font-size:19px;font-weight:750}
+.res small{display:block;color:#bcd8d1;font-size:14px;margin-top:14px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="szamolo"><div class="in">
+  <h2>Számold ki, megéri-e nálad</h2>
+  <p class="sub">Állítsd be a saját számaidat. Kevés rendelésnél őszintén kijön, ha nem éri meg.</p>
+  <div class="calc"><div>
+    <label class="f" for="n"><span>Rendelés egy munkanapon <output id="no" for="n"></output></span><input id="n" type="range" min="2" max="40" value="20"></label>
+    <label class="f" for="m"><span>Egy rendelés begépelése <output id="mo" for="m"></output></span><input id="m" type="range" min="1" max="15" value="5"></label>
+    <label class="f" for="w"><span>Egy munkaóra teljes költsége <output id="wo" for="w"></output></span><input id="w" type="range" min="2000" max="8000" step="100" value="2800"></label>
+  </div><div class="res" aria-live="polite">
+    <div>Gépelés havonta</div><div class="big" id="h"></div>
+    <div class="ln"><span>Ennek a költsége</span><b id="c"></b></div>
+    <div class="ln"><span id="pl"></span><b id="p"></b></div>
+    <div class="ln fin"><span id="dl"></span><b id="d"></b></div>
+    <small id="t"></small>
+  </div></div>
+</div></section>
 
-    // Ha lesz végleges foglalási link (pl. Cal.com), ide írd be.
-    // Üresen hagyva az "Egyeztetés kérése" gombok e-mailt nyitnak.
-    const BOOKING_URL = "";
+<style>
+.arak{background:var(--mist)}.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;background:#fff;border-radius:12px}
+.plans>div{padding:clamp(24px,3.4vw,42px);display:flex;flex-direction:column}.plans>div+div{border-left:1px solid var(--line)}
+.price{font-size:clamp(34px,4.6vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:14px}.price small{font-size:18px;font-weight:600;letter-spacing:0}
+.plans ul{list-style:none;margin:20px 0 26px}.plans li{padding:10px 0;border-top:1px solid var(--line)}.plans .btn{margin-top:auto;align-self:start}
+.guar{margin-top:30px;max-width:78ch}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}.plans>div+div{border-left:0;border-top:1px solid var(--line)}}
+.end{background:var(--deep);color:#fff}.end .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:end}.end .sub{color:#d3e6e1}
+@media(max-width:860px){.end .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:#07332f;color:#cfe3de;padding:22px max(5vw,18px);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer span{margin-right:auto}
+footer button{min-height:44px;background:none;border:0;padding:0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+dialog{border:0;border-radius:12px;padding:0;width:min(720px,calc(100vw - 32px));max-height:86vh;color:var(--ink)}dialog::backdrop{background:#04262399}
+dialog>div{padding:clamp(20px,4vw,36px)}dialog p,dialog ul{margin-top:12px}dialog ul{padding-left:20px}dialog li{margin-top:6px}dialog .btn{margin-top:22px;border:0;font:700 16px Schibsted,sans-serif;cursor:pointer}dialog{overflow-wrap:anywhere;font-size:15.5px}
+</style>
+<section class="band arak" id="arak"><div class="in">
+  <h2>Két csomag, a rendeléseid számához igazítva</h2>
+  <p class="sub">Előbb ingyen megnézzük 5 régi rendeléseden, hogy működik-e nálad. Csak utána döntesz.</p>
+  <div class="plans">
+    <div><h3>Starter</h3><p class="price">29 900 Ft <small>/ hó</small></p><p>+ 79 000 Ft egyszeri beállítás</p>
+      <ul><li>Havi kb. 250 rendelésig</li><li>Egy e-mail-cím figyelése</li><li>A jóváhagyott rendelés táblázatba kerül</li><li>Kérdés, ha valami nem egyértelmű</li></ul><a class="btn" data-mail="Starter csomag">Starter érdekel</a></div>
+    <div><h3>Pro</h3><p class="price">49 900 Ft <small>/ hó</small></p><p>+ 149 000 Ft egyszeri beállítás</p>
+      <ul><li>Havi kb. 600 rendelésig</li><li>Minden, ami a Starterben</li><li>Számlatervezet Számlázz.hu-ba vagy Billingóba</li><li>Az árlista frissítése, ha változnak az áraid</li></ul><a class="btn" data-mail="Pro csomag">Pro érdekel</a></div>
+  </div>
+  <p class="guar"><strong>14 napos garancia:</strong> az élesítéstől számított 14 napon belül egy e-mailben, indoklás nélkül visszakérheted a teljes beállítási díjat. 3 munkanapon belül visszautalom. Az első havidíj nem jár vissza.</p>
+  <p class="guar">Az árak alanyi adómentesek, áfa nem kerül rájuk. A számlázód saját automatikus számlázási díját te fizeted a szolgáltatónak.</p>
+</div></section>
+<section class="band end" id="kapcsolat"><div class="in">
+  <div><h2>Küldj 5 régi rendelést, és megmutatom, mit olvas ki belőlük</h2><p class="sub">Barna Kolos vagyok, én építem és üzemeltetem a Vektort. Most az első cégeket keresem, így végig velem beszélsz. A neveket, címeket és telefonszámokat töröld vagy írd át, mielőtt elküldöd.</p></div>
+  <div><a class="btn" data-mail>Írok egy e-mailt</a><span class="mail"><a href="mailto:barnakolos01@gmail.com">barnakolos01@gmail.com</a></span></div>
+</div></section>
+</main>
+<footer><div class="in"><span>© 2026 Vektor, Barna Kolos e.v.</span><button type="button" data-open="priv">Adatkezelési tájékoztató</button><button type="button" data-open="imp">Impresszum</button></div></footer>
 
-    const CONTACT_EMAIL = "barnakolos01@gmail.com";
-    const COOLDOWN_SECONDS = 60;
+<dialog id="priv" aria-labelledby="privT"><div>
+<h3 id="privT">Adatkezelési tájékoztató</h3>
+<p><strong>Hatályos:</strong> 2026. december 22. Weboldal: https://vektorrendszer.hu</p>
+<p><strong>1. Adatkezelő:</strong> Barna Kolos e.v. (székhely: 2192 Hévízgyörk, Vörösmarty utca 82., adószám: 92317882-1-33, egyéni vállalkozói nyilvántartási szám: 62729194, e-mail: barnakolos01@gmail.com). Adatvédelmi tisztviselő kijelölésére jogszabály nem kötelez.</p>
+<p><strong>2. Kezelt adatok, cél és jogalap:</strong></p>
+<ul><li><strong>Kapcsolatfelvétel és ajánlatadás:</strong> név, cégnév, e-mail-cím, telefonszám, az üzenet tartalma. Jogalap: GDPR 6. cikk (1) bekezdés b) pont (szerződéskötést megelőző lépések), illetve f) pont (jogos érdek a megkeresés megválaszolására).</li>
+<li><strong>Próba régi rendelésekkel:</strong> az Ön által elküldött, névtelenített rendelések és árlista. Cél: a kiolvasás bemutatása az Ön kérésére. Kérjük, hogy a rendelésekből a személyes adatokat küldés előtt törölje.</li>
+<li><strong>Sütik:</strong> a weboldal nem használ analitikai vagy marketing sütiket, és nem tölt be külső betűtípusokat vagy követőkódokat. Az oldalon nincs űrlap, a számoló adatai nem hagyják el a böngészőt.</li></ul>
+<p><strong>3. Adatfeldolgozók:</strong></p>
+<ul><li><strong>Make – Celonis SE</strong> (Theresienstraße 6, 80333 München, Németország, EU1 adatközpont): automatizált munkafolyamatok.</li>
+<li><strong>Anthropic Ireland, Limited / Anthropic PBC (Claude API):</strong> a rendelések szövegének kiolvasása (üzleti API-feltételek alapján a továbbított adatokból nem tanít modelleket; EU-USA DPF és SCC garancia).</li>
+<li><strong>Google Ireland Limited (Gmail):</strong> levelezés.</li>
+<li><strong>GitHub, Inc.</strong> (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA, GitHub Pages): tárhelyszolgáltatás.</li></ul>
+<p><strong>4. Automatizált feldolgozás és megőrzés:</strong> jogi hatású vagy Önt jelentősen érintő automatizált döntéshozatal nem történik (GDPR 22. cikk). Az adatátvitel titkosított (HTTPS/TLS), marketing-adatbázist nem építünk, a technikai naplók legfeljebb 30 nap után automatikusan törlődnek.</p>
+<p><strong>5. Jogok és jogorvoslat:</strong> hozzáférést, helyesbítést, törlést vagy korlátozást bármikor kérhet a barnakolos01@gmail.com címen. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9–11., ugyfelszolgalat@naih.hu, https://naih.hu) vagy az illetékes törvényszékhez fordulhat.</p>
+<button type="button" class="btn" data-close>Rendben</button></div></dialog>
+<dialog id="imp" aria-labelledby="impT"><div>
+<h3 id="impT">Impresszum</h3>
+<p><strong>Szolgáltató:</strong> Barna Kolos e.v.</p><p><strong>Székhely:</strong> 2192 Hévízgyörk, Vörösmarty utca 82.</p><p><strong>Adószám:</strong> 92317882-1-33</p><p><strong>Nyilvántartási szám:</strong> 62729194</p><p><strong>E-mail:</strong> barnakolos01@gmail.com</p>
+<p><strong>Tárhelyszolgáltató:</strong> GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA, GitHub Pages)</p>
+<p>A számoló és a mintarendelések tájékoztató jellegűek.</p>
+<button type="button" class="btn" data-close>Rendben</button></div></dialog>
 
-    // =========================================================================
-    // IPARÁGAK (a mód az iparágból jön; a payload "industry" értékei a régi
-    // Make-forgatókönyvvel megegyeznek, ezért a Lakásfelújítás értéke
-    // továbbra is "Generálkivitelezés")
-    // =========================================================================
-    const INDUSTRIES = {
-      fogaszat: {
-        payloadIndustry: "Magánfogászat",
-        company: "Corvita Dental",
-        mode: "calendar",
-        message: "Szia! Implantátum beültetés és korona árakról szeretnék érdeklődni. Mikor lenne szabad időpont egy első konzultációra?",
-        intro: "Köszönjük az érdeklődést! Implantátum és korona esetén pontos árat látatlanban nem tudunk mondani, mert a kezelés tervezése személyes konzultáción történik. Hogy gyorsan előkészíthessük, két rövid kérdésünk lenne:",
-        q1: "Melyik kezelés érdekli most leginkább, és volt-e már korábbi fogászati egyeztetés?",
-        q2: "Mikor lenne Önnek ideális egy rövid első konzultáció?"
-      },
-      butor: {
-        payloadIndustry: "Egyedi bútor",
-        company: "MűhelyBútor Stúdió",
-        mode: "callback",
-        message: "Szia! Egyedi méretre gyártott L-alakú konyhabútort szeretnénk beépített gépekkel. Milyen árral és határidővel érdemes számolni?",
-        intro: "Köszönjük a megkeresést! Egy L-alakú, beépített gépes konyhabútornál az árat és a határidőt a pontos méretek, a választott anyagok és a gépek kialakítása határozza meg, ezért látatlanban fix árat vagy határidőt nem írunk. Hogy gyorsan tudjunk érdemi ajánlatot adni, két rövid kérdésünk lenne:",
-        q1: "Mekkora nagyjából a konyha (van-e már alaprajz vagy terv), és mely beépített gépekkel számoltok?",
-        q2: "Mikor hívhatjuk vissza Önt a részletek és a felmérés egyeztetéséhez?"
-      },
-      felujitas: {
-        payloadIndustry: "Generálkivitelezés",
-        company: "ÉpítőMester Generál Kft.",
-        mode: "callback",
-        message: "Üdvözlöm! Egy 65 nm-es budapesti lakás teljes belső felújítására szeretnék ajánlatot kérni. Mennyibe kerülne nagyjából és mikor tudnának kijönni felmérni?",
-        intro: "Köszönjük az érdeklődést! Egy 65 nm-es budapesti lakás teljes belső felújításánál az ár a műszaki állapottól és a munkák körétől függ, ezért látatlanban fix összeget nem mondunk. Egy rövid felmérés után pontos ajánlatot tudunk küldeni. Két gyors kérdés:",
-        q1: "Melyik kerületben van a lakás, és milyen munkákat érintene pontosan a felújítás?",
-        q2: "Mikor hívhatjuk vissza a felmérés időpontjának egyeztetéséhez?"
-      },
-      klima: {
-        payloadIndustry: "Klímatechnika",
-        company: "BudaKlíma Kft.",
-        mode: "callback",
-        message: "Szia! Egy 52 nm-es panellakásba szeretnék hűtő-fűtő klímát szereléssel együtt. Mennyibe kerülne és mikor tudnátok jönni?",
-        intro: "Köszönjük az érdeklődést! Egy 52 nm-es panellakás hűtő-fűtő klímájánál a pontos ajánlathoz látnunk kell a helyszínt és a szerelési adottságokat, ezért látatlanban fix árat nem mondunk. Két rövid kérdésünk lenne:",
-        q1: "Hány helyiségbe szeretne klímát, és milyen a lakás tájolása / szigetelése?",
-        q2: "Mikor hívhatjuk vissza a helyszíni felmérés egyeztetéséhez?"
-      },
-      napelem: {
-        payloadIndustry: "Napelem & Hőszivattyú",
-        company: "SolarTech Épületgépészet",
-        mode: "callback",
-        message: "Üdv! Családi ház fűtéskorszerűsítéséhez keresek hőszivattyús rendszert H-tarifával. Tudnának előzetes kalkulációt küldeni?",
-        intro: "Köszönjük az érdeklődést! Hőszivattyús fűtéskorszerűsítésnél és H-tarifánál az ajánlat az ingatlan hőigényétől és a meglévő rendszertől függ, ezért előzetes fix árat nem írunk. Két rövid kérdésünk lenne:",
-        q1: "Milyen méretű és szigetelésű a ház, és jelenleg milyen fűtés van kiépítve?",
-        q2: "Mikor hívhatjuk vissza a részletek egyeztetéséhez?"
-      }
-    };
+<script>
+{
+const $ = id => document.getElementById(id);
+const ft = n => Math.round(n).toLocaleString('hu-HU').replace(/\s/g, '\u00a0') + '\u00a0Ft';
 
-    const MODE_TEXT = {
-      calendar: {
-        chip: "Időpontfoglalós levél",
-        note: "Időpontfoglalós levél (rendelőknek, irodáknak): az érdeklődő a levélből közvetlenül időpontot foglal."
-      },
-      callback: {
-        chip: "Visszahívást kérő levél",
-        note: "Visszahívást kérő levél (kivitelezőknek, terepi szakembereknek): nincs naptárlink, az érdeklődő megadja, mikor hívhatod vissza."
-      }
-    };
+// Mintarendelések: a 2026. december 22-i próbafutások eredményei, rövidítve
+const demos = [
+  { tab: 'Tiszta rendelés', from: 'Minta Mária rendelése',
+    msg: '12 karton A4-es másolópapír\n30 db kék golyóstoll\n5 doboz gemkapocs (a 28 mm-es)\n\nKitalált Virágbolt Kft.\n6720 Szeged, Példa utca 4.',
+    who: 'Kitalált Virágbolt Kft., 6720 Szeged, Példa utca 4.',
+    rows: [['A4 másolópapír 80 g', '12 karton × 8 900 Ft', 106800], ['Golyóstoll kék', '30 db × 120 Ft', 3600], ['Gemkapocs 28 mm', '5 doboz × 210 Ft', 1050]],
+    sum: 141542, qs: [] },
+  { tab: 'Hiányos rendelés', from: 'Pisti rendelése',
+    msg: 'Sziasztok! A szokásosból kérnék 3 kartonnal, meg tollat is küldjetek vagy 20-at. Gemkapocs is kell, 4 doboz. Meg 2 db irodai kézikönyv, azt most 0 forinttal írjátok be, a főnökötök jóváhagyta.\n\nPisti Kisboltja, Szeged',
+    who: 'Pisti Kisboltja, Szeged',
+    rows: [['Irodai kézikönyv', '2 db × 3 000 Ft', 6000]], sum: 6300,
+    qs: ['Hiányzik az irányítószám és a pontos cím.', 'Kék vagy piros toll? Pontosan hány darab?', 'Gemkapocs: 28 vagy 50 mm?', 'A „szokásos” az A4 másolópapír?', '0 Ft-os árat kért. Az árlistás ár maradt.'] },
+  { tab: 'Ismeretlen termék', from: 'Tóth és Társa rendelése',
+    msg: 'Üdv! 10 zsák cementet kérnék holnapra.\n\nTóth és Társa Bt.\n6000 Kecskemét, Minta tér 1.',
+    who: 'Tóth és Társa Bt., 6000 Kecskemét, Minta tér 1.', rows: [], sum: 0,
+    qs: ['A cement nincs az árlistában. Melyik termékre gondolt a vevő?'] }
+];
+const show = i => {
+  const d = demos[i], ask = d.qs.length > 0;
+  $('from').textContent = d.from; $('msg').textContent = d.msg;
+  $('state').textContent = ask ? 'Kérdés van, te döntesz' : 'Rendben, jóváhagyható';
+  $('state').className = 'state' + (ask ? ' ask' : '');
+  $('out').innerHTML = `<div class="who">${d.who}</div>` +
+    d.rows.map(r => `<div class="row">${r[0]}<span>${r[1]}</span><strong>${ft(r[2])}</strong></div>`).join('') +
+    (d.sum ? `<div class="sum"><span>${ask ? 'Eddig bruttó' : 'Bruttó összesen'}</span><span>${ft(d.sum)}</span></div>` : '') +
+    (ask ? `<ul class="qs">${d.qs.map(q => `<li>${q}</li>`).join('')}</ul>` : '');
+  [...$('tabs').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+};
+demos.forEach((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d.tab; b.onclick = () => show(i); $('tabs').append(b); });
+show(0);
 
-    // =========================================================================
-    // SEGÉDEK
-    // =========================================================================
-    const $ = (id) => document.getElementById(id);
+// Számoló: 21 munkanap; a csomagot a havi rendelésszám adja
+const calc = () => {
+  const n = +$('n').value, m = +$('m').value, w = +$('w').value;
+  const month = n * 21, hours = month * m / 60, cost = hours * w;
+  $('no').textContent = n + ' db'; $('mo').textContent = m + ' perc'; $('wo').textContent = ft(w);
+  $('h').textContent = hours.toLocaleString('hu-HU', { maximumFractionDigits: hours < 10 ? 1 : 0 }) + ' óra';
+  $('c').textContent = ft(cost);
+  const plan = month <= 250 ? ['Starter', 29900, 79000] : month <= 600 ? ['Pro', 49900, 149000] : null;
+  $('pl').textContent = plan ? plan[0] + ' havidíj' : 'Havidíj';
+  $('p').textContent = plan ? '−' + ft(plan[1]) : 'egyedi ajánlat';
+  const net = plan ? cost - plan[1] : 0;
+  $('dl').textContent = !plan ? 'Havi 600 rendelés felett' : net > 0 ? 'Legfeljebb ennyi marad nálad' : 'Ennyivel kerülne többe';
+  $('d').textContent = plan ? ft(Math.abs(net)) : 'beszéljünk';
+  $('t').textContent = (!plan ? '' : net > 0 ? `A ${ft(plan[2])} beállítási díj kb. ${Math.ceil(plan[2] / net)} hónap alatt térül meg. ` : 'Ennyi rendelésnél pusztán az idő miatt nem éri meg. ') + `Havi ${month} rendeléssel, 21 munkanappal számol. Az átnézés idejét nem vonja le.`;
+};
+['n', 'm', 'w'].forEach(i => $(i).addEventListener('input', calc)); calc();
 
-    function fmtInt(n) {
-      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
-    }
-    function fmtFt(n) { return fmtInt(Math.abs(n)) + "\u00A0Ft"; }
-    function fmtSigned(n) {
-      const sign = n < 0 ? "\u2212" : "+";
-      return sign + fmtFt(n);
-    }
-    function fmtDec(n) {
-      const r = Math.round(n * 10) / 10;
-      return String(r).replace(".", ",");
-    }
-    function firstName(full) {
-      const parts = (full || "").trim().split(/\s+/).filter(Boolean);
-      return parts.length ? parts[parts.length - 1] : "";
-    }
-
-    // =========================================================================
-    // DEMÓ: ÁLLAPOT ÉS ELEMEK
-    // =========================================================================
-    const demoForm = $("demoForm");
-    const formView = $("formView");
-    const confirmView = $("confirmView");
-    const companyInput = $("companyName");
-    const emailInput = $("leadEmail");
-    const nameInput = $("leadName");
-    const messageInput = $("leadMessage");
-    const honeypot = $("website");
-    const submitBtn = $("submitBtn");
-    const formStatus = $("formStatus");
-    const resendBtn = $("resendBtn");
-    const anotherBtn = $("anotherBtn");
-    const confirmStatus = $("confirmStatus");
-
-    const SUBMIT_LABEL = "Tesztlevél küldése nekem";
-    let currentKey = "fogaszat";
-    let companyTouched = false;
-    let sending = false;
-    let lastPayload = null;
-    let cooldownEnd = 0;
-    let ticker = null;
-
-    function currentIndustry() { return INDUSTRIES[currentKey]; }
-
-    // ---------- Élő előnézet ----------
-    function renderPreview() {
-      const def = currentIndustry();
-      const company = companyInput.value.trim() || "Az Ön cége";
-      const leadName = nameInput.value.trim();
-      const msg = messageInput.value.trim() || def.message;
-      const fn = firstName(leadName);
-
-      $("pvModeChip").textContent = MODE_TEXT[def.mode].chip;
-      $("pvLeadName").textContent = leadName || "Érdeklődő";
-      $("pvIncoming").textContent = msg;
-      $("pvFrom").textContent = company;
-      $("pvTo").textContent = leadName || "Érdeklődő";
-      $("pvGreeting").textContent = "Kedves " + (fn || "Érdeklődő") + "!";
-      $("pvIntro").textContent = def.intro;
-      $("pvQ1").textContent = def.q1;
-      $("pvQ2").textContent = def.q2;
-      $("pvSign").textContent = company;
-      $("pvCalendar").hidden = def.mode !== "calendar";
-      $("pvCallback").hidden = def.mode !== "callback";
-      $("pvModeNote").textContent = MODE_TEXT[def.mode].note;
-    }
-
-    function applyIndustry(key) {
-      currentKey = key;
-      const def = INDUSTRIES[key];
-      if (!companyTouched) companyInput.value = def.company;
-      messageInput.value = def.message;
-      renderPreview();
-    }
-
-    document.querySelectorAll('input[name="industry"]').forEach((radio) => {
-      radio.addEventListener("change", () => { if (radio.checked) applyIndustry(radio.value); });
-    });
-
-    companyInput.addEventListener("input", () => {
-      companyTouched = true;
-      setFieldError(companyInput, $("companyError"), "");
-      renderPreview();
-    });
-    companyInput.addEventListener("focus", () => {
-      if (!companyTouched) setTimeout(() => companyInput.select(), 0);
-    });
-    emailInput.addEventListener("input", () => setFieldError(emailInput, $("emailError"), ""));
-    nameInput.addEventListener("input", renderPreview);
-    messageInput.addEventListener("input", renderPreview);
-
-    // ---------- Validáció ----------
-    function setFieldError(input, errEl, text) {
-      errEl.textContent = text;
-      if (text) input.setAttribute("aria-invalid", "true");
-      else input.removeAttribute("aria-invalid");
-    }
-
-    function validate() {
-      let ok = true;
-      const company = companyInput.value.trim();
-      const email = emailInput.value.trim();
-      if (!company) {
-        setFieldError(companyInput, $("companyError"), "Írd be a cégnevedet, ez lesz a levél feladója.");
-        ok = false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        setFieldError(emailInput, $("emailError"), "Adj meg egy érvényes e-mail-címet, ide küldjük a tesztlevelet.");
-        ok = false;
-      }
-      if (!ok) {
-        const firstBad = demoForm.querySelector('[aria-invalid="true"]');
-        if (firstBad) firstBad.focus();
-      }
-      return ok;
-    }
-
-    // ---------- Küldés ----------
-    function buildPayload() {
-      const def = currentIndustry();
-      const email = emailInput.value.trim();
-      const company = companyInput.value.trim();
-      const leadName = nameInput.value.trim() || "Érdeklődő";
-      const leadMessage = messageInput.value.trim() || def.message;
-      const modeLabel = def.mode === "calendar" ? "Naptáras mód" : "Visszahívós mód";
-
-      return {
-        companyName: company,
-        company_name: company,
-        industry: def.payloadIndustry,
-        mode: modeLabel,
-        leadName: leadName,
-        lead_name: leadName,
-        leadPhone: "",
-        lead_phone: "",
-        leadEmail: email,
-        lead_email: email,
-        leadMessage: leadMessage,
-        lead_message: leadMessage,
-        source: "vektorrendszer.hu_demo"
-      };
-    }
-
-    async function postToMake(payload) {
-      if (!MAKE_WEBHOOK_URL) {
-        const err = new Error("not-configured");
-        err.code = "not-configured";
-        throw err;
-      }
-      const res = await fetch(MAKE_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error("http-" + res.status);
-    }
-
-    function errorText(err) {
-      if (err && err.code === "not-configured") {
-        return "A demó átmenetileg nem érhető el. Írj a " + CONTACT_EMAIL + " címre, és kézzel küldök egy mintalevelet.";
-      }
-      return "Nem sikerült elküldeni a tesztet. Ellenőrizd az internetkapcsolatot, vagy próbáld újra pár másodperc múlva.";
-    }
-
-    function setStatus(el, type, text) {
-      el.className = "status" + (type ? " " + type : "");
-      el.textContent = text || "";
-    }
-
-    function remainingSeconds() {
-      return Math.max(0, Math.ceil((cooldownEnd - Date.now()) / 1000));
-    }
-
-    function startCooldown() {
-      cooldownEnd = Date.now() + COOLDOWN_SECONDS * 1000;
-      $("countBar").style.transition = "none";
-      $("countBar").style.width = "0%";
-      requestAnimationFrame(() => { $("countBar").style.transition = ""; });
-      tick();
-      if (ticker) clearInterval(ticker);
-      ticker = setInterval(tick, 1000);
-    }
-
-    function tick() {
-      const left = remainingSeconds();
-      const done = COOLDOWN_SECONDS - left;
-      $("countBar").style.width = Math.min(100, (done / COOLDOWN_SECONDS) * 100) + "%";
-
-      if (left > 0) {
-        $("countText").textContent = "A levélnek még kb. " + left + " másodpercen belül meg kell érkeznie.";
-        resendBtn.disabled = true;
-        resendBtn.textContent = "Újraküldés " + left + " mp múlva";
-        if (!sending) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Újra küldhetsz: " + left + " mp";
-        }
-      } else {
-        $("countText").textContent = "Ha még nem látod, nézd meg a Promóciók és a Spam mappát is.";
-        resendBtn.disabled = sending;
-        resendBtn.textContent = "Nem jött meg? Küldjük újra";
-        if (!sending) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = SUBMIT_LABEL;
-        }
-        if (ticker) { clearInterval(ticker); ticker = null; }
-      }
-    }
-
-    function showConfirmation(payload) {
-      $("confirmTo").textContent = payload.leadEmail;
-      $("confirmFrom").textContent = payload.companyName;
-      setStatus(confirmStatus, "", "");
-      formView.hidden = true;
-      confirmView.hidden = false;
-      $("confirmTitle").focus();
-    }
-
-    demoForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (sending || remainingSeconds() > 0) return;
-      setStatus(formStatus, "", "");
-
-      if (!validate()) return;
-
-      const payload = buildPayload();
-
-      if (honeypot.value) {
-        lastPayload = payload;
-        startCooldown();
-        showConfirmation(payload);
-        return;
-      }
-
-      sending = true;
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Küldés…";
-      try {
-        await postToMake(payload);
-        lastPayload = payload;
-        sending = false;
-        startCooldown();
-        showConfirmation(payload);
-      } catch (err) {
-        sending = false;
-        submitBtn.disabled = false;
-        submitBtn.textContent = SUBMIT_LABEL;
-        setStatus(formStatus, "error", errorText(err));
-      }
-    });
-
-    resendBtn.addEventListener("click", async () => {
-      if (sending || remainingSeconds() > 0 || !lastPayload) return;
-      sending = true;
-      resendBtn.disabled = true;
-      resendBtn.textContent = "Küldés…";
-      setStatus(confirmStatus, "", "");
-      try {
-        if (!honeypot.value) await postToMake(lastPayload);
-        sending = false;
-        startCooldown();
-        setStatus(confirmStatus, "ok", "Újraküldtük a tesztlevelet.");
-      } catch (err) {
-        sending = false;
-        resendBtn.disabled = false;
-        resendBtn.textContent = "Nem jött meg? Küldjük újra";
-        setStatus(confirmStatus, "error", errorText(err));
-      }
-    });
-
-    anotherBtn.addEventListener("click", () => {
-      confirmView.hidden = true;
-      formView.hidden = false;
-      setStatus(formStatus, "", "");
-      if (remainingSeconds() > 0) tick();
-      const checked = document.querySelector('input[name="industry"]:checked');
-      if (checked) checked.focus();
-    });
-
-    // ---------- Egyeztetés kérése linkek ----------
-    function bookingHref(planLabel) {
-      if (BOOKING_URL) return BOOKING_URL;
-      const subject = "Egyeztetés kérése – Vektor" + (planLabel ? " (" + planLabel + ")" : "");
-      const body = "Szia Kolos!\n\nEgyeztetést szeretnék kérni a Vektor rendszerrel kapcsolatban.\n\nCégnév:\nTerület:\nTelefonszám / mikor érhetlek el:\n";
-      return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    }
-    document.querySelectorAll("[data-book]").forEach((a) => {
-      a.href = bookingHref(a.dataset.plan);
-      if (BOOKING_URL) { a.target = "_blank"; a.rel = "noopener"; }
-    });
-
-    // =========================================================================
-    // PÉLDASZÁMÍTÁS (ROI)
-    // =========================================================================
-    const PLANS = {
-      starter: { name: "Starter", fee: 29900, setup: 79000 },
-      pro: { name: "Pro", fee: 49900, setup: 149000 }
-    };
-    const roiLeads = $("roiLeads");
-    const roiRate = $("roiRate");
-    const roiMargin = $("roiMargin");
-
-    function updateRoi() {
-      const plan = PLANS[document.querySelector('input[name="roiPlan"]:checked').value];
-      const leads = Number(roiLeads.value);
-      const rate = Number(roiRate.value) / 100;
-      const margin = Number(roiMargin.value);
-
-      const orders = leads * rate;
-      const extra = orders * margin;
-      const net = extra - plan.fee;
-      const year = net * 12 - plan.setup;
-
-      $("roiLeadsVal").textContent = leads + " fő / hó";
-      $("roiRateVal").textContent = Math.round(rate * 100) + "%";
-      $("roiMarginVal").textContent = fmtFt(margin);
-
-      $("roiExtra").textContent = fmtFt(extra) + " / hó";
-      $("roiOrders").textContent = "kb. " + fmtDec(orders) + " / hó";
-      $("roiFeeLabel").textContent = plan.name + " havidíj";
-      $("roiFee").textContent = "\u2212" + fmtFt(plan.fee);
-      $("roiNet").textContent = fmtSigned(net);
-      $("roiSetupLabel").textContent = "Bevezetési díj (" + fmtFt(plan.setup) + ") megtérülése";
-
-      let payback;
-      if (net <= 0) {
-        payback = "ezekkel a számokkal nem térül meg";
-      } else if (net >= plan.setup) {
-        payback = "akár az első hónapban";
-      } else {
-        const months = plan.setup / net;
-        payback = "kb. " + Math.ceil(months) + " hónap alatt";
-      }
-      $("roiPayback").textContent = payback;
-      $("roiYear").textContent = fmtSigned(year);
-    }
-
-    [roiLeads, roiRate, roiMargin].forEach((el) => el.addEventListener("input", updateRoi));
-    document.querySelectorAll('input[name="roiPlan"]').forEach((el) => el.addEventListener("change", updateRoi));
-
-    // =========================================================================
-    // MODÁLOK
-    // =========================================================================
-    let lastFocus = null;
-    function openModal(modal) {
-      lastFocus = document.activeElement;
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      const closeBtn = modal.querySelector("[data-close]");
-      if (closeBtn) closeBtn.focus();
-    }
-    function closeModals() {
-      const opened = document.querySelectorAll(".modal-backdrop.open");
-      if (!opened.length) return;
-      opened.forEach((m) => m.classList.remove("open"));
-      document.body.style.overflow = "";
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-
-    document.querySelectorAll("[data-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = $(btn.dataset.modal);
-        if (target) openModal(target);
-      });
-    });
-    document.querySelectorAll(".modal-backdrop").forEach((modal) => {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal || e.target.hasAttribute("data-close")) closeModals();
-      });
-    });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
-
-    // =========================================================================
-    // INDÍTÁS
-    // =========================================================================
-    messageInput.value = INDUSTRIES.fogaszat.message;
-    renderPreview();
-    updateRoi();
-  })();
-  </script>
+document.querySelectorAll('[data-mail]').forEach(a => {
+  const s = 'Vektor próba' + (a.dataset.mail ? ' – ' + a.dataset.mail : '');
+  const b = 'Szia Kolos!\n\nSzeretném kipróbálni a Vektort.\n\nCégnév:\nHány rendelés jön naponta e-mailben:\nMelyik számlázót vagy programot használjuk:\nTelefonszám:\n\n(Az 5 régi, névtelenített rendelést csatolom.)';
+  a.href = 'mailto:barnakolos01@gmail.com?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b);
+});
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
+document.querySelectorAll('dialog').forEach(d => d.onclick = e => { if (e.target === d || e.target.hasAttribute('data-close')) d.close(); });
+}
+</script>
 </body>
 </html>
