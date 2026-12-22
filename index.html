@@ -177,7 +177,7 @@ dialog>div{padding:clamp(20px,4vw,36px)}dialog p,dialog ul{margin-top:12px}dialo
   <p class="guar">Az árak alanyi adómentesek, áfa nem kerül rájuk. A számlázód saját automatikus számlázási díját te fizeted a szolgáltatónak.</p>
 </div></section>
 <section class="band end" id="kapcsolat"><div class="in">
-  <div><h2>Küldj 5 régi rendelést, és megmutatom, mit olvas ki belőlük</h2><p class="sub">Barna Kolos vagyok, én építem és üzemeltetem a Vektort. Most az első cégeket keresem, így végig velem beszélsz. A neveket, címeket és telefonszámokat töröld vagy írd át, mielőtt elküldöd.</p></div>
+  <div><h2>Próbáljuk ki a te rendeléseiden</h2><p class="sub">Küldj át 5 régi rendelést és az árlistádat. Lefuttatom őket, és megmutatom, mit olvasott ki jól a Vektor, és hol kérdezne vissza. Ingyenes, és nem kötelez semmire.</p><p class="sub">A vevőid nevét, címét és telefonszámát küldés előtt töröld ki. A levelet én kapom meg, és én is válaszolok: Barna Kolos, a Vektor készítője.</p></div>
   <div><a class="btn" data-mail>Írok egy e-mailt</a><span class="mail"><a href="mailto:barnakolos01@gmail.com">barnakolos01@gmail.com</a></span></div>
 </div></section>
 </main>
@@ -316,7 +316,7 @@ const calc = () => {
 
 document.querySelectorAll('[data-mail]').forEach(a => {
   const s = 'Vektor próba' + (a.dataset.mail ? ' – ' + a.dataset.mail : '');
-  const b = 'Szia Kolos!\n\nSzeretném kipróbálni a Vektort.\n\nCégnév:\nHány rendelés jön naponta e-mailben:\nMelyik számlázót vagy programot használjuk:\nTelefonszám:\n\n(Az 5 régi, névtelenített rendelést csatolom.)';
+  const b = 'Szia Kolos!\n\nSzeretném kipróbálni a Vektort.\n\nCégnév:\nHány rendelés jön naponta e-mailben:\nMelyik számlázót vagy programot használjuk:\nTelefonszám:\n\n(Az 5 régi, névtelenített rendelést és az árlistát csatolom.)';
   a.href = 'mailto:barnakolos01@gmail.com?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b);
 });
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
