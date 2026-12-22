@@ -177,7 +177,7 @@ dialog>div{padding:clamp(20px,4vw,36px)}dialog p,dialog ul{margin-top:12px}dialo
   <p class="guar">Az árak alanyi adómentesek, áfa nem kerül rájuk. A számlázód saját automatikus számlázási díját te fizeted a szolgáltatónak.</p>
 </div></section>
 <section class="band end" id="kapcsolat"><div class="in">
-  <div><h2>Próbáljuk ki a te rendeléseiden</h2><p class="sub">Küldj át 5 régi rendelést és az árlistádat. Lefuttatom őket, és megmutatom, mit olvasott ki jól a Vektor, és hol kérdezne vissza. Ingyenes, és nem kötelez semmire.</p><p class="sub">A vevőid nevét, címét és telefonszámát küldés előtt töröld ki. A levelet én kapom meg, és én is válaszolok: Barna Kolos, a Vektor készítője.</p></div>
+  <div><h2>Próbáljuk ki a te rendeléseiden</h2><p class="sub">Küldj át 5 régi rendelést és az árlistádat. Lefuttatom őket, és megmutatom, mit olvasott ki jól a Vektor, és hol kérdezne vissza. Ingyenes, és nem kötelez semmire.</p><p class="sub">A vevőid nevét, címét és telefonszámát küldés előtt írd át kitaláltra, például: Minta Kft., 1111 Budapest, Teszt utca 1. A levelet én kapom meg, és én is válaszolok: Barna Kolos, a Vektor készítője.</p></div>
   <div><a class="btn" data-mail>Írok egy e-mailt</a><span class="mail"><a href="mailto:barnakolos01@gmail.com">barnakolos01@gmail.com</a></span></div>
 </div></section>
 </main>
@@ -189,7 +189,7 @@ dialog>div{padding:clamp(20px,4vw,36px)}dialog p,dialog ul{margin-top:12px}dialo
 <p><strong>1. Adatkezelő:</strong> Barna Kolos e.v. (székhely: 2192 Hévízgyörk, Vörösmarty utca 82., adószám: 92317882-1-33, egyéni vállalkozói nyilvántartási szám: 62729194, e-mail: barnakolos01@gmail.com). Adatvédelmi tisztviselő kijelölésére jogszabály nem kötelez.</p>
 <p><strong>2. Kezelt adatok, cél és jogalap:</strong></p>
 <ul><li><strong>Kapcsolatfelvétel és ajánlatadás:</strong> név, cégnév, e-mail-cím, telefonszám, az üzenet tartalma. Jogalap: GDPR 6. cikk (1) bekezdés b) pont (szerződéskötést megelőző lépések), illetve f) pont (jogos érdek a megkeresés megválaszolására).</li>
-<li><strong>Próba régi rendelésekkel:</strong> az Ön által elküldött, névtelenített rendelések és árlista. Cél: a kiolvasás bemutatása az Ön kérésére. Kérjük, hogy a rendelésekből a személyes adatokat küldés előtt törölje.</li>
+<li><strong>Próba régi rendelésekkel:</strong> az Ön által elküldött, névtelenített rendelések és árlista. Cél: a kiolvasás bemutatása az Ön kérésére. Kérjük, hogy a rendelésekben a személyes adatokat küldés előtt cserélje kitalált adatokra.</li>
 <li><strong>Élő próba a weboldalon:</strong> a beírt próbarendelés szövege. Cél: a kiolvasás bemutatása az Ön kérésére. Jogalap: GDPR 6. cikk (1) bekezdés f) pont (jogos érdek a szolgáltatás kérésre történő bemutatására). Kérjük, hogy kitalált nevet és címet írjon be. A szöveg a technikai naplóban legfeljebb 30 napig marad meg.</li>
 <li><strong>Sütik:</strong> a weboldal nem használ analitikai vagy marketing sütiket, és nem tölt be külső betűtípusokat vagy követőkódokat. A számoló adatai nem hagyják el a böngészőt.</li></ul>
 <p><strong>3. Adatfeldolgozók:</strong></p>
@@ -316,7 +316,7 @@ const calc = () => {
 
 document.querySelectorAll('[data-mail]').forEach(a => {
   const s = 'Vektor próba' + (a.dataset.mail ? ' – ' + a.dataset.mail : '');
-  const b = 'Szia Kolos!\n\nSzeretném kipróbálni a Vektort.\n\nCégnév:\nHány rendelés jön naponta e-mailben:\nMelyik számlázót vagy programot használjuk:\nTelefonszám:\n\n(Az 5 régi, névtelenített rendelést és az árlistát csatolom.)';
+  const b = 'Szia Kolos!\n\nSzeretném kipróbálni a Vektort.\n\nCégnév:\nHány rendelés jön naponta e-mailben:\nMelyik számlázót vagy programot használjuk:\nTelefonszám:\n\n(Csatolom az 5 régi rendelést kitalált nevekkel és címekkel, és az árlistát.)';
   a.href = 'mailto:barnakolos01@gmail.com?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b);
 });
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
