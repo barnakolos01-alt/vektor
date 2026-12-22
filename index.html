@@ -37,6 +37,14 @@ header a{color:#fff;text-decoration:none;font-weight:550;font-size:15.5px;paddin
 .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero h1{font-size:clamp(35px,4.7vw,54px)}
 .hero .sub{color:#d3e6e1;margin:20px 0 28px}
+.hero button.btn{border:0;font:700 16.5px/1.6 Schibsted,sans-serif;cursor:pointer;margin-right:8px}
+.ghost{background:none;color:#fff;border:1.5px solid #7fb0a7;margin-top:10px}.ghost:hover{background:#ffffff1c}
+.letter textarea{display:block;width:100%;min-height:190px;padding:10px;border:1.5px solid #c9b987;border-radius:6px;background:#fffdf6;color:#2c2618;font:16px/1.5 Schibsted,sans-serif;resize:vertical}
+.letter form .btn{width:100%;justify-content:center;margin:10px 0 0}.letter .btn:disabled{opacity:.6;cursor:wait}
+.letter small{display:block;margin-top:10px;font-size:14px;line-height:1.45}.letter.own{transform:none;padding-right:30px}
+.hp{position:absolute;left:-9999px}.sheet .plain{line-height:1.5}.sheet .plain b{display:block;margin-top:12px}
+.note button{background:none;border:0;padding:0;font:inherit;color:#fff;text-decoration:underline;cursor:pointer}
+@media(max-width:560px){.letter.own{padding-right:20px}}
 .mail{display:block;margin-top:14px;color:#d3e6e1;font-size:15px}.mail a{color:#fff}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tabs button{min-height:44px;padding:8px 16px;border:1.5px solid #7fb0a7;border-radius:99px;background:none;color:#fff;font:600 15px Schibsted,sans-serif;cursor:pointer}
@@ -63,7 +71,8 @@ header a{color:#fff;text-decoration:none;font-weight:550;font-size:15.5px;paddin
   <div>
     <h1>Ne gépeld be kézzel az <span style="white-space:nowrap">e-mailben</span> jövő rendeléseket</h1>
     <p class="sub">A Vektor kiolvassa a rendelést, megkeresi a termékeket az árlistádban, és kész tervezetet tesz eléd. Te csak átnézed és jóváhagyod.</p>
-    <a class="btn" data-mail>Próbáljuk ki 5 régi rendeléseden</a>
+    <button class="btn" type="button" id="tryBtn">Próbáld ki most, élőben</button>
+    <a class="btn ghost" data-mail>Küldök 5 régi rendelést</a>
     <span class="mail">vagy írj ide: <a href="mailto:barnakolos01@gmail.com">barnakolos01@gmail.com</a></span>
   </div>
   <div>
@@ -74,10 +83,16 @@ header a{color:#fff;text-decoration:none;font-weight:550;font-size:15.5px;paddin
 5 doboz gemkapocs (a 28 mm-es)
 
 Kitalált Virágbolt Kft.
-6720 Szeged, Példa utca 4.</p></div>
+6720 Szeged, Példa utca 4.</p>
+        <form id="own" hidden>
+          <label class="hp" aria-hidden="true">Ezt hagyd üresen <input id="hp" tabindex="-1" autocomplete="off"></label>
+          <textarea id="txt" maxlength="600" aria-label="A próbarendelés szövege"></textarea>
+          <button class="btn" id="send">Olvasd ki</button>
+          <small>Kitalált nevet és címet írj, valódi személyes adatot ne.</small>
+        </form></div>
       <div class="sheet"><div class="state" id="state">Rendben, jóváhagyható</div><div class="pad" id="out"></div></div>
     </div>
-    <p class="note">Kitalált rendelések és árak, a rendszer valódi próbafutásainak eredményével. A szövegeket rövidítettem.</p>
+    <p class="note" id="note">Kitalált rendelések és árak, a rendszer valódi próbafutásainak eredményével. A szövegeket rövidítettem.</p>
   </div>
 </div></section>
 
@@ -175,7 +190,8 @@ dialog>div{padding:clamp(20px,4vw,36px)}dialog p,dialog ul{margin-top:12px}dialo
 <p><strong>2. Kezelt adatok, cél és jogalap:</strong></p>
 <ul><li><strong>Kapcsolatfelvétel és ajánlatadás:</strong> név, cégnév, e-mail-cím, telefonszám, az üzenet tartalma. Jogalap: GDPR 6. cikk (1) bekezdés b) pont (szerződéskötést megelőző lépések), illetve f) pont (jogos érdek a megkeresés megválaszolására).</li>
 <li><strong>Próba régi rendelésekkel:</strong> az Ön által elküldött, névtelenített rendelések és árlista. Cél: a kiolvasás bemutatása az Ön kérésére. Kérjük, hogy a rendelésekből a személyes adatokat küldés előtt törölje.</li>
-<li><strong>Sütik:</strong> a weboldal nem használ analitikai vagy marketing sütiket, és nem tölt be külső betűtípusokat vagy követőkódokat. Az oldalon nincs űrlap, a számoló adatai nem hagyják el a böngészőt.</li></ul>
+<li><strong>Élő próba a weboldalon:</strong> a beírt próbarendelés szövege. Cél: a kiolvasás bemutatása az Ön kérésére. Jogalap: GDPR 6. cikk (1) bekezdés f) pont (jogos érdek a szolgáltatás kérésre történő bemutatására). Kérjük, hogy kitalált nevet és címet írjon be. A szöveg a technikai naplóban legfeljebb 30 napig marad meg.</li>
+<li><strong>Sütik:</strong> a weboldal nem használ analitikai vagy marketing sütiket, és nem tölt be külső betűtípusokat vagy követőkódokat. A számoló adatai nem hagyják el a böngészőt.</li></ul>
 <p><strong>3. Adatfeldolgozók:</strong></p>
 <ul><li><strong>Make – Celonis SE</strong> (Theresienstraße 6, 80333 München, Németország, EU1 adatközpont): automatizált munkafolyamatok.</li>
 <li><strong>Anthropic Ireland, Limited / Anthropic PBC (Claude API):</strong> a rendelések szövegének kiolvasása (üzleti API-feltételek alapján a továbbított adatokból nem tanít modelleket; EU-USA DPF és SCC garancia).</li>
@@ -213,8 +229,10 @@ const demos = [
     who: 'Tóth és Társa Bt., 6000 Kecskemét, Minta tér 1.', rows: [], sum: 0,
     qs: ['A cement nincs az árlistában. Melyik termékre gondolt a vevő?'] }
 ];
+const noteDemo = $('note').textContent;
 const show = i => {
   const d = demos[i], ask = d.qs.length > 0;
+  $('own').hidden = true; $('msg').hidden = false; $('msg').closest('.letter').classList.remove('own'); $('note').textContent = noteDemo;
   $('from').textContent = d.from; $('msg').textContent = d.msg;
   $('state').textContent = ask ? 'Kérdés van, te döntesz' : 'Rendben, jóváhagyható';
   $('state').className = 'state' + (ask ? ' ask' : '');
@@ -225,6 +243,58 @@ const show = i => {
   [...$('tabs').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 };
 demos.forEach((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d.tab; b.onclick = () => show(i); $('tabs').append(b); });
+
+// Élő próba: a szöveg a Make "Vektor WEB" automatizációjához megy, az a minta-árlistával olvassa ki
+const HOOK = 'https://hook.eu1.make.com/hvpype410k2vyngadepewrighes5hdj9';
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const dec = b => new TextDecoder().decode(Uint8Array.from(atob(b || ''), c => c.charCodeAt(0)));
+const panel = (title, cls, html) => { $('state').textContent = title; $('state').className = 'state ' + cls; $('out').innerHTML = html; };
+const intro = `<div class="plain">Írj be egy rendelést úgy, ahogy egy vevőd írná, akár hiányosan is.<b>Amit a minta-árlistában megtalál</b>A4 másolópapír, 8900 Ft / karton<br>Golyóstoll, kék vagy piros, 120 Ft / db<br>Gemkapocs, 28 mm, 210 Ft / doboz<br>Gemkapocs, 50 mm, 390 Ft / doboz<br>Irodai kézikönyv, 3000 Ft / db</div>`;
+let run = 0;
+const ownBtn = document.createElement('button'); ownBtn.type = 'button'; ownBtn.id = 'ownTab'; ownBtn.textContent = 'Írd be a sajátod';
+const openOwn = () => {
+  $('own').hidden = false; $('msg').hidden = true; $('own').closest('.letter').classList.add('own');
+  $('from').textContent = 'A te próbarendelésed';
+  if (!$('txt').value) $('txt').value = 'Szia! Kérek 4 karton A4 papírt, 25 kék tollat és gemkapcsot is.\n\nPróba Papírbolt Kft.\n1111 Budapest, Teszt utca 2.';
+  [...$('tabs').children].forEach(b => b.setAttribute('aria-pressed', b === ownBtn));
+  $('note').innerHTML = 'Élő próba: a szöveget az AI most olvassa ki. A technikai naplóban legfeljebb 30 napig marad meg. <button type="button">Adatkezelés</button>';
+  $('note').querySelector('button').onclick = () => $('priv').showModal();
+  panel('Írd be, és nyomd meg a gombot', '', intro);
+};
+ownBtn.onclick = openOwn; $('tabs').append(ownBtn);
+[...$('tabs').children].forEach(b => b !== ownBtn && b.addEventListener('click', () => { run++; $('send').disabled = false; $('send').textContent = 'Olvasd ki'; ownBtn.setAttribute('aria-pressed', false); }));
+$('tryBtn').onclick = () => { openOwn(); $('tabs').scrollIntoView({ block: 'start' }); $('txt').focus({ preventScroll: true }); };
+$('own').onsubmit = async e => {
+  e.preventDefault();
+  const t = $('txt').value.trim();
+  if (t.length < 8) return panel('Írj be egy rövid rendelést', 'ask', intro);
+  const id = ++run, fail = (title, text) => panel(title, 'ask', `<div class="plain">${text} Írj a barnakolos01@gmail.com címre, és megmutatom a saját rendeléseiden.</div>`);
+  $('send').disabled = true; $('send').textContent = 'Olvasom...';
+  if (innerWidth <= 560) $('state').scrollIntoView({ block: 'center' });
+  panel('Olvasom a rendelést...', '', '<div class="plain">Ez általában néhány másodperc.</div>');
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 40000);
+  try {
+    const res = await fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ szoveg: t, weboldal: $('hp').value }), signal: stop.signal });
+    const d = JSON.parse(await res.text());
+    if (id !== run) return;
+    if (!d.ok) return d.ok_kod === 'keret' ? fail('A mai próbák elfogytak', 'Naponta 20 élő próba fér bele, holnap újra lehet.') : fail('Most nem sikerült', 'Próbáld újra egy perc múlva.');
+    const qs = dec(d.kerdesek).split('\n').filter(Boolean), ask = !dec(d.statusz).startsWith('RENDBEN');
+    const who = [dec(d.vevo), [dec(d.irsz), dec(d.varos)].filter(Boolean).join(' '), dec(d.cim)].filter(Boolean).join(', ');
+    const rows = dec(d.tetelek).split('\n').filter(Boolean).map(l => {
+      const [, name, rest = ''] = l.split(' | '), m = rest.match(/^(.*?) x (\S+) Ft = (\d+) Ft/);
+      return m ? `<div class="row">${esc(name)}<span>${esc(m[1])} × ${ft(+m[2])}</span><strong>${ft(+m[3])}</strong></div>` : `<div class="row">${esc(l)}</div>`;
+    }).join('');
+    panel(ask ? 'Kérdés van, te döntesz' : 'Rendben, jóváhagyható', ask ? 'ask' : '',
+      `<div class="who">${who ? esc(who) : 'A vevő adatai hiányoznak'}</div>` + rows +
+      (d.brutto ? `<div class="sum"><span>${ask ? 'Eddig bruttó' : 'Bruttó összesen'}</span><span>${ft(d.brutto)}</span></div>` : '') +
+      (qs.length ? `<ul class="qs">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''));
+  } catch (err) {
+    if (id === run) fail('Most nem sikerült', 'Nem érkezett válasz. Próbáld újra egy perc múlva.');
+  } finally {
+    clearTimeout(timer);
+    if (id === run) { $('send').disabled = false; $('send').textContent = 'Olvasd ki'; }
+  }
+};
 show(0);
 
 // Számoló: 21 munkanap; a csomagot a havi rendelésszám adja
