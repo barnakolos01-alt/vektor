@@ -174,7 +174,7 @@ dialog>div{padding:clamp(20px,4vw,36px)}dialog p,dialog ul{margin-top:12px}dialo
       <ul><li>Havi kb. 600 rendelésig</li><li>Minden, ami a Starterben</li><li>Számlatervezet Számlázz.hu-ba vagy Billingóba</li><li>Az árlista frissítése, ha változnak az áraid</li></ul><a class="btn" data-mail="Pro csomag">Pro érdekel</a></div>
   </div>
   <p class="guar"><strong>14 napos garancia:</strong> az élesítéstől számított 14 napon belül egy e-mailben, indoklás nélkül visszakérheted a teljes beállítási díjat. 3 munkanapon belül visszautalom. Az első havidíj nem jár vissza.</p>
-  <p class="guar">Az árak alanyi adómentesek, áfa nem kerül rájuk. A számlázód saját automatikus számlázási díját te fizeted a szolgáltatónak.</p>
+  <p class="guar">Az árak alanyi adómentesek, áfa nem kerül rájuk. A Make-előfizetést (ezen fut a rendszer) és a számlázód saját automatikus számlázási díját közvetlenül a szolgáltatónak fizeted.</p>
 </div></section>
 <section class="band end" id="kapcsolat"><div class="in">
   <div><h2>Próbáljuk ki a te rendeléseiden</h2><p class="sub">Küldj át 5 régi rendelést és az árlistádat. Lefuttatom őket, és megmutatom, mit olvasott ki jól a Vektor, és hol kérdezne vissza. Ingyenes, és nem kötelez semmire.</p><p class="sub">A vevőid nevét, címét és telefonszámát küldés előtt írd át kitaláltra, például: Minta Kft., 1111 Budapest, Teszt utca 1. A levelet én kapom meg, és én is válaszolok: Barna Kolos, a Vektor készítője.</p></div>
@@ -310,7 +310,7 @@ const calc = () => {
   const net = plan ? cost - plan[1] : 0;
   $('dl').textContent = !plan ? 'Havi 600 rendelés felett' : net > 0 ? 'Legfeljebb ennyi marad nálad' : 'Ennyivel kerülne többe';
   $('d').textContent = plan ? ft(Math.abs(net)) : 'beszéljünk';
-  $('t').textContent = (!plan ? '' : net > 0 ? `A ${ft(plan[2])} beállítási díj kb. ${Math.ceil(plan[2] / net)} hónap alatt térül meg. ` : 'Ennyi rendelésnél pusztán az idő miatt nem éri meg. ') + `Havi ${month} rendeléssel, 21 munkanappal számol. Az átnézés idejét nem vonja le.`;
+  $('t').textContent = (!plan ? '' : net > 0 ? `A ${ft(plan[2])} beállítási díj kb. ${Math.ceil(plan[2] / net)} hónap alatt térül meg. ` : 'Ennyi rendelésnél pusztán az idő miatt nem éri meg. ') + `Havi ${month} rendeléssel, 21 munkanappal számol. Az átnézés idejét és a Make-előfizetés díját nem vonja le.`;
 };
 ['n', 'm', 'w'].forEach(i => $(i).addEventListener('input', calc)); calc();
 
